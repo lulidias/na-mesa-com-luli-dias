@@ -44,12 +44,13 @@ input{width:100%;padding:15px;border:1px solid rgba(255,255,255,.6);background:r
   <div id="ident" class="hidden">
     <div class="card" style="text-align:center">
       <h2>Quem vota?</h2>
-      <div class="ct" style="margin-top:4px">Entre no site com o seu WhatsApp — depois você volta direto para a urna</div>
+      <div class="ct" style="margin-top:4px">Digite o seu WhatsApp, o mesmo do grupo da Wine Lovers Recife</div>
+      <input id="urna-zap" inputmode="tel" autocomplete="tel" placeholder="(81) 9 0000-0000" style="width:100%;margin-top:14px;padding:14px;border:1px solid #CFC3CA;font-family:inherit;font-size:18px;text-align:center" onkeydown="if(event.key==='Enter')entrar()">
       <button class="btn" id="btn-entrar" onclick="entrar()">Entrar na urna</button>
     </div>
   </div>
   <div id="urna" class="hidden"></div>
-  <div id="fechada" class="fechada hidden">A urna está fechada. 🗳️<br>Os resultados saem no telão!</div>
+  <div id="fechada" class="fechada hidden">A urna está fechada.<br>Os resultados saem no telão!</div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -82,7 +83,31 @@ function rpc(fn, args) {
 }
 function view(n) { return fetch(SB + '/rest/v1/' + n + '?select=*', { headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY } }).then(function (r) { return r.json(); }); }
 
-function entrar() { location.href = '../magnumfest/?voltar=votar'; }
+// urna da festa: o confrade confirmado entra só com o WhatsApp (sem e-mail nem código) — Luli, 02/12/2026
+function meuDisp() {
+  var d = ''; try { d = localStorage.getItem('wlr_disp') || ''; } catch (e) { }
+  if (d.length < 40) {
+    var b = new Uint8Array(24); (window.crypto || window.msCrypto).getRandomValues(b);
+    d = Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    try { localStorage.setItem('wlr_disp', d); } catch (e) { }
+  }
+  return d;
+}
+function entrar() {
+  var el = document.getElementById('urna-zap'), zap = el ? el.value.trim() : '';
+  if (!zap) { try { zap = localStorage.getItem('wlr_zap') || ''; } catch (e) { } }
+  if (!zap) { toast(T('Digite o seu WhatsApp.'), true); if (el) el.focus(); return; }
+  var b = document.getElementById('btn-entrar'); b.disabled = true; b.textContent = T('Entrando…');
+  var u = navigator.userAgent, ap = (/iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? 'Android' : 'Celular') + ' · urna';
+  rpc('wlr_urna_entrar', { p_whatsapp: zap, p_disp: meuDisp(), p_aparelho: ap }).then(function (r) {
+    meuId = r.id;
+    try { localStorage.setItem('wlr_id', r.id); localStorage.setItem('wlr_zap', zap); } catch (e) { }
+    document.getElementById('ident').classList.add('hidden');
+    toast(T('Bem-vindo, {n}!', { n: String(r.nome || '').split(' ')[0] }));
+    carrega();
+  }).catch(function (e) { toast(T(e.message), true); })
+    .then(function () { b.disabled = false; b.textContent = T('Entrar na urna'); });
+}
 
 function carrega() {
   Promise.all([
