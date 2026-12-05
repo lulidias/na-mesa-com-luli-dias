@@ -473,5 +473,72 @@ Chart.defaults.font.size=9;
 Chart.defaults.color='#5A5045';
 Chart.defaults.borderColor='rgba(0,0,0,.07)';
 </script>
+<!-- ── Adicionar estadia (05/12/2026): grava pelo celular, com a mesma chave do BI ── -->
+<button id="btnEst" type="button" style="position:fixed;right:16px;bottom:16px;z-index:50;background:#1a1a1a;color:#fff;border:0;border-radius:24px;padding:12px 18px;font:600 14px/1 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25)">+ Estadia</button>
+<dialog id="dlgEst" style="border:0;border-radius:14px;padding:20px;max-width:360px;width:92vw;font:14px/1.4 system-ui,sans-serif">
+  <form id="fEst" method="dialog" style="display:grid;gap:10px">
+    <b style="font-size:16px">Adicionar estadia</b>
+    <div id="estAtalhos" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+    <input name="hotel" placeholder="Hotel" required style="padding:9px;border:1px solid #ccc;border-radius:8px">
+    <input name="city" placeholder="Cidade" required style="padding:9px;border:1px solid #ccc;border-radius:8px">
+    <input name="country" placeholder="País (em inglês: Brazil, Chile…)" required list="estPaises" style="padding:9px;border:1px solid #ccc;border-radius:8px">
+    <datalist id="estPaises"></datalist>
+    <label>Check-in <input name="checkin" type="date" required style="padding:8px;border:1px solid #ccc;border-radius:8px;width:100%"></label>
+    <label>Check-out <input name="checkout" type="date" required style="padding:8px;border:1px solid #ccc;border-radius:8px;width:100%"></label>
+    <div id="estMsg" style="color:#8f1d24;min-height:1em"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button value="cancel" formnovalidate style="padding:10px 14px;border:1px solid #ccc;background:#fff;border-radius:8px">Cancelar</button>
+      <button id="estSalvar" value="ok" style="padding:10px 14px;border:0;background:#1a1a1a;color:#fff;border-radius:8px">Salvar</button>
+    </div>
+  </form>
+</dialog>
+<script>
+(function(){
+  const dlg=document.getElementById('dlgEst'), f=document.getElementById('fEst'), msg=document.getElementById('estMsg');
+  // reservas achadas no e-mail em 05/12/2026 — um toque preenche
+  const ATALHOS=[
+    {rot:'Hyatt Centric Las Condes · 8–10/12',hotel:'Hyatt Centric Las Condes Santiago',city:'Santiago',country:'Chile',checkin:'2026-12-08',checkout:'2026-12-10'},
+    {rot:'Novotel Recife Marina · 11/12',hotel:'Novotel Recife Marina',city:'Recife',country:'Brazil',checkin:'2026-12-11',checkout:''},
+  ];
+  const at=document.getElementById('estAtalhos');
+  ATALHOS.forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a.rot;
+    b.style.cssText='padding:6px 10px;border:1px solid #b08a3a;background:#fbf6ea;border-radius:16px;font-size:12px';
+    b.onclick=()=>{['hotel','city','country','checkin','checkout'].forEach(k=>f.elements[k].value=a[k]);msg.textContent=a.checkout?'':'Falta o check-out.';};
+    at.appendChild(b);});
+  const chave=()=>localStorage.getItem('worker_key')||sessionStorage.getItem('LULI_ADMIN_KEY')||'';
+  document.getElementById('btnEst').onclick=()=>{
+    if(!chave()){alert('Entre no BI com a chave primeiro.');return;}
+    try{const ps=[...new Set((((typeof D!=='undefined'&&D)||{}).stays||[]).map(s=>s.country).filter(Boolean))].sort();
+      document.getElementById('estPaises').innerHTML=ps.map(p=>'<option value="'+p+'">').join('');}catch(_){}
+    msg.textContent='';dlg.showModal();
+  };
+  f.addEventListener('submit',async ev=>{
+    if(ev.submitter&&ev.submitter.value==='cancel')return;
+    ev.preventDefault();
+    const v=Object.fromEntries(new FormData(f));
+    for(const k in v)v[k]=String(v[k]).trim();
+    if(!(v.checkout>v.checkin)){msg.textContent='O check-out precisa ser depois do check-in.';return;}
+    const btn=document.getElementById('estSalvar');btn.disabled=true;msg.style.color='#555';msg.textContent='Gravando…';
+    try{
+      const k=chave(), H={'X-Admin-Key':k};
+      // lê o dado MAIS RECENTE do banco na hora de gravar — nunca a cópia carregada na tela
+      const r=await fetch(WORKER+'/viagens',{headers:H});
+      if(!r.ok)throw new Error('leitura '+r.status);
+      const d=await r.json();
+      const nights=Math.round((new Date(v.checkout)-new Date(v.checkin))/864e5);
+      const mesmo=x=>x.checkin===v.checkin&&(x.hotel||'').toLowerCase()===v.hotel.toLowerCase();
+      if((d.stays||[]).some(mesmo)||((d.upcoming||{}).hotels||[]).some(mesmo)){msg.style.color='#8f1d24';msg.textContent='Essa estadia já está no BI.';btn.disabled=false;return;}
+      d.upcoming=d.upcoming||{};d.upcoming.hotels=d.upcoming.hotels||[];
+      d.upcoming.hotels.push({hotel:v.hotel,city:v.city,country:v.country,checkin:v.checkin,checkout:v.checkout,nights,source:'manual'});
+      const w=await fetch(WORKER+'/viagens',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(d)});
+      if(!w.ok)throw new Error('gravação '+w.status);
+      // estadia já terminada vai direto para o histórico (mesma regra do cron)
+      await fetch(WORKER+'/viagens-promover',{method:'POST',headers:H}).catch(()=>{});
+      msg.style.color='#2e6b2e';msg.textContent='Gravado. Atualizando…';
+      setTimeout(()=>location.reload(),700);
+    }catch(e){msg.style.color='#8f1d24';msg.textContent='Não gravou ('+e.message+').';btn.disabled=false;}
+  });
+})();
+</script>
 </body>
 </html>
