@@ -35,6 +35,24 @@
         ],
         "createdAt": "2026-12-06T19:09:52.809Z",
         "reason": "Creme #F7F3EE é a terceira cor da paleta CDC (azul/dourado/creme) escolhida pelo Luli em 08/2026; mesma base de todas as páginas do Confras"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "confras/admin.html"
+        ],
+        "createdAt": "2026-12-06T19:52:13.522Z",
+        "reason": "Paleta CDC dourado/creme aprovada pelo Luli; painel interno, mesma exceção das demais páginas do Confras"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "confras/admin.html"
+        ],
+        "createdAt": "2026-12-06T19:52:13.538Z",
+        "reason": "Rótulos numéricos de barras e chips de status em painel interno denso; mesmo padrão do painel Black Sigs aprovado"
       }
     ]
   }

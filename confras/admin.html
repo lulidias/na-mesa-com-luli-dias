@@ -684,8 +684,9 @@ function renderBI() {
       '</svg>';
   }
   // funil do rateio (cores de status, com rótulo e ícone — nunca só cor)
+  // o pago é por pessoa, não por edição: na edição atual sem rateio, o resíduo de 2026 não conta
   var valor = Number(cfg.valor_rateio || 0);
-  var mostraRateio = !!valor || pe.some(function (p) { return p.pago || p.comprovante_url; });
+  var mostraRateio = !!valor || (ED !== ((cfg && cfg.edicao_atual) || 2027) && pe.some(function (p) { return p.pago || p.comprovante_url; }));
   document.getElementById('bi-rateio-card').classList.toggle('hidden', !mostraRateio);
   if (mostraRateio) {
     var nPag = pe.filter(function (p) { return p.pago; }).length;
