@@ -485,7 +485,7 @@ function badgeAssento(f){const r=ladoAssento(f),vi=_VISTA[f.to];if(!r&&!vi)retur
   else if(r.s==='Esquerda'){ic='◀ ';tx='Assento à <b>ESQUERDA</b>';}
   else{ic=(r.s==='noturno'?'🌙 ':'💺 ');tx='Lado indiferente';cor='#8a8a8a';}
   h+=`<div style="font-size:11px;margin-top:2px;color:${cor}">✈︎ ${ic}${tx} <span style="color:#9a8a63">· ${r.m}</span></div>`;}
- if(vi)h+=`<div style="font-size:10.5px;margin-top:1px;color:#8a5a1f">🛬 Na descida: lado <b>${vi.s==='D'?'DIREITO':'ESQUERDO'}</b> — ${vi.v} <span style="color:#b0a080">(aprox. mais comum${vi.p?', pista '+vi.p:''}; varia com o vento)</span></div>`;
+ if(vi)h+=`<div style="font-size:11px;margin-top:1px;color:#8a5a1f">🛬 Na descida: lado <b>${vi.s==='D'?'DIREITO':'ESQUERDO'}</b> — ${vi.v} <span style="color:#b0a080">(aprox. mais comum${vi.p?', pista '+vi.p:''}; varia com o vento)</span></div>`;
  return `<div class="assento" style="flex-basis:100%;width:100%">${h}</div>`;}
 function proximas(){
   const up=D.upcoming||{}; const hoje=new Date().toISOString().slice(0,10);
