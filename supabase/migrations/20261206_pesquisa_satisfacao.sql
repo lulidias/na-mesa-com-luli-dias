@@ -101,6 +101,7 @@ insert into confras_pesquisa_perguntas (ordem, bloco, chave, rotulo, ajuda, tipo
  (20,  'A festa',    'local',      'O local — PSG Academy', null, 'nota', 'fraco', 'ótimo'),
  (30,  'A festa',    'churrasco',  'O churrasco e a comida', null, 'nota', 'fraco', 'ótimo'),
  (40,  'A festa',    'servico',    'O serviço dos sommeliers', 'Ângelo e Givanildo abrindo, decantando e servindo as garrafas.', 'nota', 'fraco', 'ótimo'),
+ (45,  'A festa',    'musica',     'A música', null, 'nota', 'fraca', 'ótima'),
  (50,  'Os vinhos',  'carta',      'A carta — variedade e nível das garrafas', null, 'nota', 'fraca', 'ótima'),
  (60,  'Os vinhos',  'mesa_unica', 'A mesa única, com todas as garrafas abertas', 'O sistema de circular com a taça e provar o que quiser.', 'nota', 'fraco', 'ótimo'),
  (70,  'A votação',  'votacao',    'Votar pelo celular', 'Apontar a câmera no QR e escolher os campeões.', 'nota', 'difícil', 'fácil'),
