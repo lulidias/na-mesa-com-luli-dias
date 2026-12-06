@@ -106,6 +106,8 @@ insert into confras_pesquisa_perguntas (ordem, bloco, chave, rotulo, ajuda, tipo
  (60,  'Os vinhos',  'mesa_unica', 'A mesa única, com todas as garrafas abertas', 'O sistema de circular com a taça e provar o que quiser.', 'nota', 'fraco', 'ótimo'),
  (70,  'A votação',  'votacao',    'Votar pelo celular', 'Apontar a câmera no QR e escolher os campeões.', 'nota', 'difícil', 'fácil'),
  (80,  'A votação',  'telao',      'Os telões e a revelação dos campeões', null, 'nota', 'fracos', 'ótimos'),
+ (82,  'Antes da festa', 'comunicacao', 'A comunicação até o dia', 'Convite, avisos e e-mails: você ficou sabendo de tudo na hora certa?', 'nota', 'confusa', 'clara'),
+ (84,  'Antes da festa', 'site',        'O site', 'Se cadastrar, registrar a garrafa e acompanhar tudo pelo painel.', 'nota', 'difícil', 'fácil'),
  (90,  '2027',       'volta2027',  'O quanto é provável você vir em 2027?', 'Sexta, 26 de novembro de 2027, de novo na PSG Academy.', 'nota', 'não venho', 'com certeza'),
  (100, 'Nas suas palavras', 'ponto_alto', 'Qual foi o ponto alto?', null, 'texto', null, null),
  (110, 'Nas suas palavras', 'melhorar',   'O que faltou ou pode melhorar?', null, 'texto', null, null),
