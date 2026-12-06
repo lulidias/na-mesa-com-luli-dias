@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Como foi a 1ª Confra das Confras?</title>
+<meta name="description" content="Três minutos para dizer como foi, de verdade. É anônimo.">
+<meta property="og:title" content="Como foi a 1ª Confra das Confras?">
+<meta property="og:description" content="Três minutos, anônimo de verdade. O que você disser faz a 2ª edição ser melhor.">
+<meta property="og:image" content="https://confradasconfras.com/og-2026.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://confradasconfras.com/pesquisa/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/confras/favicon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital@1&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#101F38;--wine-md:#1A2F4E;--wine-lt:#2A4468;--cream:#F7F3EE;--gold:#B8922A;--gold-lt:#D4AE5C;--border:#E5DED2;--ink:#1A1A1A;--ink-lt:#6b6257;--white:#fff;--ok:#2E7D4F}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);font-family:Georgia,serif;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+header{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wine-md) 45%,var(--wine) 100%);color:var(--cream);text-align:center;padding:40px 20px 34px}
+.cdc-emblema{width:58px;height:58px;margin:0 auto 8px;display:block}
+.cdc-nome{font-family:Didot,'Bodoni 72','Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(22px,5vw,30px);letter-spacing:7px;text-transform:uppercase}
+.cdc-filete{width:100px;height:1.5px;background:var(--gold-lt);margin:12px auto 10px}
+.cdc-cena{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--gold-lt)}
+main{flex:1;padding:34px 0 60px}
+.wrap{width:100%;max-width:640px;margin:0 auto;padding:0 6vw}
+h1{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(26px,6vw,34px);line-height:1.2;margin-bottom:10px}
+.sub{color:var(--ink-lt);margin-bottom:20px;font-size:16px}
+.promessa{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border:1.5px solid var(--gold);background:var(--white);margin-bottom:30px;font-size:15px;color:var(--ink-lt)}
+.promessa svg{flex:0 0 auto;width:22px;height:22px;margin-top:2px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.promessa strong{color:var(--ink)}
+.progresso{position:sticky;top:0;z-index:10;background:var(--cream);padding:12px 0 10px;border-bottom:1px solid var(--border);margin-bottom:26px}
+.progresso-trilho{height:5px;background:#E9E2D6;overflow:hidden}
+.progresso-barra{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-lt));transition:width .25s ease}
+.progresso-texto{display:block;margin-top:7px;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:1px;color:var(--ink-lt)}
+.secao{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin:36px 0 18px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.secao:first-of-type{margin-top:0}
+.q{margin-bottom:28px}
+.q-texto{display:block;font-family:'Playfair Display',serif;font-size:19px;line-height:1.35;margin-bottom:4px}
+.q-ajuda{font-size:14px;color:var(--ink-lt);margin-bottom:12px;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:16px}
+textarea{width:100%;padding:14px 16px;border:1px solid var(--border);background:var(--white);color:var(--ink);font-family:Georgia,serif;font-size:16px;min-height:96px;resize:vertical;line-height:1.55}
+textarea:focus{outline:none;border-color:var(--gold)}
+.escala{display:flex;gap:6px;margin-top:8px}
+.escala label{flex:1}
+.escala input{position:absolute;opacity:0;width:0;height:0}
+.escala span{display:block;text-align:center;padding:13px 2px;border:1px solid var(--border);cursor:pointer;font-family:Didot,'Playfair Display',serif;font-size:18px;background:var(--white)}
+.escala span:hover{border-color:var(--gold)}
+.escala input:checked + span{background:var(--wine);border-color:var(--wine);color:var(--gold-lt);font-weight:600}
+.escala input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px}
+.escala-legenda{display:flex;justify-content:space-between;font-size:12px;font-family:'Montserrat',sans-serif;color:var(--ink-lt);margin-top:7px}
+.limpar{background:none;border:0;padding:0;font-family:'Montserrat',sans-serif;font-size:11px;color:var(--ink-lt);text-decoration:underline;cursor:pointer}
+.btn{padding:16px 40px;border:0;background:var(--gold);color:#fff;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;cursor:pointer;display:inline-block;text-align:center;text-decoration:none}
+.btn:hover{background:#A07E20}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.fantasma{background:transparent;border:1.5px solid var(--border);color:var(--ink-lt)}
+.acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px;padding-top:26px;border-top:1px solid var(--border)}
+.aviso{padding:15px 18px;font-size:15px;margin-bottom:20px;background:var(--white);border:1px solid var(--border);color:var(--ink-lt)}
+.aviso.erro{border-color:#8A2A2A;color:#8A2A2A}
+.fim{text-align:center;padding:50px 0}
+.fim .tacas{font-family:Didot,'Playfair Display',serif;font-size:44px;color:var(--gold);line-height:1;margin-bottom:16px}
+.fim h2{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:10px}
+.fim p{color:var(--ink-lt);margin-bottom:26px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:14px 26px;background:var(--wine);color:var(--cream);font-family:'Montserrat',sans-serif;font-size:13px;z-index:40;max-width:88vw;text-align:center}
+.toast.erro{background:#8A2A2A}
+footer{background:var(--wine);color:rgba(247,243,238,.7);padding:20px 0;font-size:13px;text-align:center;font-family:'Montserrat',sans-serif;letter-spacing:1px}
+[hidden]{display:none !important}
+@media (max-width:560px){ .escala span{padding:12px 1px;font-size:16px} .acoes .btn{width:100%} }
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="cdc-emblema" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="56" stroke="#B8922A" stroke-width="1" opacity=".6"/><g stroke="#D4AE5C" stroke-width="1.6" fill="rgba(212,174,92,.08)"><circle cx="60" cy="38" r="16"/><circle cx="81" cy="53" r="16"/><circle cx="73" cy="78" r="16"/><circle cx="47" cy="78" r="16"/><circle cx="39" cy="53" r="16"/></g><path d="M60 55l5 5-5 5-5-5z" fill="#D4AE5C"/></svg>
+  <div class="cdc-nome">Confra das Confras</div>
+  <div class="cdc-filete"></div>
+  <div class="cdc-cena">Pesquisa · 1ª Edição</div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div id="carregando" class="sub">Abrindo…</div>
+    <div id="erro-abrir" class="aviso erro" hidden></div>
+
+    <div id="tudo" hidden>
+      <h1>Como foi, de verdade?</h1>
+      <p class="sub">Três minutos. Nota de 1 a 5 em cada coisa e, no fim, três campos para
+      escrever o que quiser. Não precisa responder tudo.</p>
+
+      <div class="promessa">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>
+        <div><strong>É anônimo.</strong> Não gravamos nome, telefone nem de que aparelho veio
+        a resposta. Nem a hora: só o dia. Dê a nota que achar justa — ninguém vai saber que
+        foi você.</div>
+      </div>
+
+      <div class="progresso">
+        <span class="progresso-trilho"><span class="progresso-barra" id="barra" style="width:0"></span></span>
+        <span class="progresso-texto" id="progresso-texto"></span>
+      </div>
+
+      <form id="form"></form>
+
+      <div class="acoes">
+        <button type="button" class="btn" id="enviar">Enviar</button>
+      </div>
+    </div>
+
+    <div id="fim" class="fim" hidden>
+      <div class="tacas">🥂</div>
+      <h2>Obrigado, confrade.</h2>
+      <p>É isso que faz a 2ª edição ser ainda melhor que a primeira.</p>
+      <a href="/confras/2026/" class="btn fantasma">Rever a 1ª edição</a>
+    </div>
+  </div>
+</main>
+
+<footer>CONFRADASCONFRAS.COM · GRANDES VINHOS, GRANDES GARRAFAS, GRANDES AMIGOS</footer>
+
+<script>
+(function(){
+  "use strict";
+  var SB = 'https://saotncritqxuchsvvnzi.supabase.co';
+  var KEY = 'sb_publishable_EwpsjtLlSrPhSJfrJG6Qvw_qUtE0aL5';
+  var perguntas = [], notas = {}, textos = {};
+  var MARCA = "confras_pesquisa_2026";
+
+  function $(x){ return document.getElementById(x); }
+  function esc(s){ return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function api(caminho, opcoes){
+    return fetch(SB + caminho, Object.assign({
+      headers:{ apikey:KEY, Authorization:"Bearer "+KEY, "Content-Type":"application/json" }
+    }, opcoes || {})).then(function(r){
+      return r.text().then(function(t){
+        var d = t ? JSON.parse(t) : null;
+        if(!r.ok) throw new Error((d && d.message) || "Não consegui completar agora.");
+        return d;
+      });
+    });
+  }
+  function rpc(nome, args){ return api("/rest/v1/rpc/" + nome, {method:"POST", body:JSON.stringify(args)}); }
+  function toast(t, ruim){
+    var e = document.createElement("div");
+    e.className = "toast" + (ruim ? " erro" : "");
+    e.textContent = t;
+    document.body.appendChild(e);
+    setTimeout(function(){ e.remove(); }, 3400);
+  }
+
+  function desenhar(){
+    var html = "", bloco = null;
+    perguntas.forEach(function(q){
+      if(q.bloco !== bloco){ bloco = q.bloco; html += '<p class="secao">'+esc(bloco)+'</p>'; }
+      html += '<div class="q"><span class="q-texto">'+esc(q.rotulo)+'</span>';
+      if(q.ajuda) html += '<p class="q-ajuda">'+esc(q.ajuda)+'</p>';
+      if(q.tipo === "nota"){
+        html += '<div class="escala" role="radiogroup" aria-label="'+esc(q.rotulo)+'">';
+        for(var n = 1; n <= 5; n++){
+          var id = "n-"+q.chave+"-"+n;
+          html += '<label for="'+id+'"><input type="radio" id="'+id+'" name="'+esc(q.chave)+'" '+
+                  'data-nota="'+esc(q.chave)+'" value="'+n+'"><span>'+n+'</span></label>';
+        }
+        html += '</div><div class="escala-legenda"><span>1 · '+esc(q.legenda_min || "fraco")+'</span>'+
+                '<button type="button" class="limpar" data-limpa="'+esc(q.chave)+'" hidden>limpar</button>'+
+                '<span>5 · '+esc(q.legenda_max || "ótimo")+'</span></div>';
+      } else {
+        html += '<textarea data-texto="'+esc(q.chave)+'" maxlength="2000"></textarea>';
+      }
+      html += '</div>';
+    });
+    $("form").innerHTML = html;
+    progresso();
+  }
+
+  function progresso(){
+    var total = perguntas.filter(function(q){ return q.tipo === "nota"; }).length;
+    var feitas = Object.keys(notas).length;
+    $("barra").style.width = (total ? Math.round(feitas / total * 100) : 0) + "%";
+    $("progresso-texto").textContent = feitas + " de " + total + " notas dadas";
+  }
+
+  $("form").addEventListener("change", function(e){
+    var alvo = e.target;
+    if(alvo.dataset.nota){
+      notas[alvo.dataset.nota] = +alvo.value;
+      var limpa = document.querySelector('[data-limpa="'+alvo.dataset.nota+'"]');
+      if(limpa) limpa.hidden = false;
+      progresso();
+    }
+  });
+  $("form").addEventListener("input", function(e){
+    if(e.target.dataset.texto) textos[e.target.dataset.texto] = e.target.value;
+  });
+  $("form").addEventListener("click", function(e){
+    var b = e.target.closest("[data-limpa]");
+    if(!b) return;
+    var chave = b.dataset.limpa;
+    delete notas[chave];
+    Array.prototype.forEach.call(document.getElementsByName(chave), function(i){ i.checked = false; });
+    b.hidden = true;
+    progresso();
+  });
+
+  $("enviar").addEventListener("click", function(){
+    var algumTexto = Object.keys(textos).some(function(k){ return textos[k].trim() !== ""; });
+    if(!Object.keys(notas).length && !algumTexto) return toast("Responda ao menos uma pergunta.", true);
+    var btn = this;
+    btn.disabled = true; btn.textContent = "Enviando…";
+    rpc("confras_pesquisa_responder", { p_notas: notas, p_texto: textos })
+      .then(function(){
+        try{ localStorage.setItem(MARCA, "1"); }catch(e){}
+        $("tudo").hidden = true;
+        $("fim").hidden = false;
+        window.scrollTo(0, 0);
+      })
+      .catch(function(err){
+        btn.disabled = false; btn.textContent = "Enviar";
+        toast(err.message || "Não consegui enviar agora.", true);
+      });
+  });
+
+  var jaRespondeu = false;
+  try{ jaRespondeu = localStorage.getItem(MARCA) === "1"; }catch(e){}
+
+  Promise.all([
+    api("/rest/v1/confras_config_publica?select=pesquisa_aberta"),
+    api("/rest/v1/confras_pesquisa_perguntas_publica?select=*&order=ordem")
+  ]).then(function(r){
+    var aberta = r[0] && r[0][0] && r[0][0].pesquisa_aberta;
+    perguntas = r[1] || [];
+    $("carregando").hidden = true;
+    if(!aberta){
+      $("erro-abrir").hidden = false;
+      $("erro-abrir").className = "aviso";
+      $("erro-abrir").textContent = "A pesquisa já está encerrada. Obrigado a quem respondeu — o que veio daqui vai para a 2ª edição.";
+      return;
+    }
+    if(jaRespondeu){
+      $("fim").hidden = false;
+      $("fim").querySelector("h2").textContent = "Você já respondeu.";
+      $("fim").querySelector("p").textContent = "Obrigado. Se quiser acrescentar algo, fale com o Luli.";
+      return;
+    }
+    if(!perguntas.length){
+      $("erro-abrir").hidden = false;
+      $("erro-abrir").textContent = "A pesquisa ainda não tem perguntas.";
+      return;
+    }
+    $("tudo").hidden = false;
+    desenhar();
+  }).catch(function(err){
+    $("carregando").hidden = true;
+    $("erro-abrir").hidden = false;
+    $("erro-abrir").textContent = err.message || "Não consegui abrir a pesquisa agora.";
+  });
+})();
+</script>
+</body>
+</html>

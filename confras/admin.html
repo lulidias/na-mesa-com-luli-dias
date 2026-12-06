@@ -105,6 +105,36 @@ a{color:var(--wine-md)}
     <div class="bi-card hidden" id="bi-acessos-card"><h3>Acessos por dia (só você vê)</h3><div id="bi-acessos"></div></div>
   </div>
 
+  <h2>Pesquisa de satisfação — 1ª edição</h2>
+  <p style="font-size:13px;color:var(--ink-lt);max-width:680px;margin:-6px 0 14px">Notas de 1 a 5 e três campos
+  abertos, em <code>confradasconfras.com/pesquisa</code>. <b>É anônima:</b> a tabela não guarda nome, telefone,
+  IP nem o horário — só o dia. Não dá para saber quem respondeu, nem cobrar quem não respondeu.</p>
+  <div style="margin-bottom:14px">
+    <label style="display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer">
+      <input type="checkbox" id="sat-aberta"> A pesquisa está aberta para respostas
+    </label>
+  </div>
+  <div id="sat-numeros" style="font-family:Didot,'Playfair Display',serif;font-size:26px;color:var(--gold);margin-bottom:14px"></div>
+  <div id="sat-notas"></div>
+  <div id="sat-textos" style="margin-top:18px"></div>
+  <style>
+    .sat-grupo{margin-bottom:22px}
+    .sat-grupo h3{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin:14px 0 8px}
+    .sat-linha{display:grid;grid-template-columns:1fr 64px 190px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+    .sat-rotulo{font-size:14px}
+    .sat-rotulo small{display:block;color:var(--ink-lt);font-size:11px}
+    .sat-media{font-family:Didot,'Playfair Display',serif;font-size:24px;text-align:center}
+    .sat-media.baixa{color:#8A2A2A;font-weight:700}
+    .sat-media.vazia{font-size:12px;color:var(--ink-lt);font-family:'Montserrat',sans-serif}
+    .sat-barras{display:flex;gap:5px;align-items:flex-end;height:44px}
+    .sat-barra{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+    .sat-barra i{display:block;width:100%;background:linear-gradient(180deg,var(--gold-lt),var(--gold));min-height:2px}
+    .sat-barra b{font-size:9px;color:var(--ink-lt);font-weight:500;font-family:'Montserrat',sans-serif}
+    .sat-texto{margin-bottom:16px}
+    .sat-texto h3{font-size:14px;margin-bottom:6px}
+    .sat-texto blockquote{border-left:3px solid var(--gold);padding:6px 12px;margin:6px 0;background:var(--white);font-style:italic;font-size:14px;color:var(--ink-lt)}
+  </style>
+
   <h2>Configuração</h2>
   <div class="cfg">
     <div><label>Chave Pix</label><input id="c-chave" placeholder="chave@pix.com"></div>
@@ -225,6 +255,7 @@ function boot() {
   var cs = document.getElementById('cs-conf');
   Object.keys(CONFRARIAS).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = CONFRARIAS[k]; cs.appendChild(o); });
   refresh();
+  carregarPesquisa();
 }
 
 // ── censo das confrarias ──────────────────────────────────────────────────
@@ -280,6 +311,59 @@ function censoDel(nome, conf) {
     .then(function () { toast('Removido.'); return loadCenso(); })
     .catch(function (e) { toast(e.message, true); });
 }
+function carregarPesquisa() {
+  rpc('confras_pesquisa_resumo', { p_token: TOKEN }).then(function (r) {
+    document.getElementById('sat-aberta').checked = !!r.aberta;
+    document.getElementById('sat-numeros').textContent =
+      r.total + (r.total === 1 ? ' resposta' : ' respostas');
+    if (!r.total) {
+      document.getElementById('sat-notas').innerHTML =
+        '<p style="font-size:13px;color:var(--ink-lt)">Ninguém respondeu ainda. O link é <code>confradasconfras.com/pesquisa</code> — só funciona com a pesquisa aberta.</p>';
+      document.getElementById('sat-textos').innerHTML = '';
+      return;
+    }
+    var html = '', bloco = null;
+    (r.notas || []).forEach(function (n) {
+      if (n.bloco !== bloco) {
+        if (bloco !== null) html += '</div>';
+        bloco = n.bloco;
+        html += '<div class="sat-grupo"><h3>' + esc(bloco) + '</h3>';
+      }
+      var maior = Math.max(1, n.dist['1'], n.dist['2'], n.dist['3'], n.dist['4'], n.dist['5']);
+      var barras = '';
+      for (var i = 1; i <= 5; i++) {
+        var q = n.dist[String(i)] || 0;
+        barras += '<span class="sat-barra" title="' + q + ' deu nota ' + i + '"><i style="height:' +
+          Math.round(q / maior * 100) + '%"></i><b>' + (q || '') + '</b></span>';
+      }
+      var media = n.media == null ? null : +n.media;
+      html += '<div class="sat-linha"><div class="sat-rotulo">' + esc(n.rotulo) +
+        '<small>' + n.n + (n.n === 1 ? ' resposta' : ' respostas') + '</small></div>' +
+        (media == null ? '<div class="sat-media vazia">sem nota</div>'
+          : '<div class="sat-media' + (media < 3.5 ? ' baixa' : '') + '">' + media.toFixed(1).replace('.', ',') + '</div>') +
+        '<div class="sat-barras">' + barras + '</div></div>';
+    });
+    if (bloco !== null) html += '</div>';
+    document.getElementById('sat-notas').innerHTML = html;
+    var ht = '';
+    (r.texto || []).forEach(function (c) {
+      if (!c.itens.length) return;
+      ht += '<div class="sat-texto"><h3>' + esc(c.rotulo) + ' (' + c.itens.length + ')</h3>' +
+        c.itens.map(function (i) { return '<blockquote>' + esc(i) + '</blockquote>'; }).join('') + '</div>';
+    });
+    document.getElementById('sat-textos').innerHTML = ht ||
+      '<p style="font-size:13px;color:var(--ink-lt)">Ninguém escreveu nos campos abertos ainda.</p>';
+  }).catch(function (e) {
+    document.getElementById('sat-notas').innerHTML = '<p style="font-size:13px;color:#8A2A2A">' + esc(e.message || 'Não consegui ler a pesquisa.') + '</p>';
+  });
+}
+document.getElementById('sat-aberta').addEventListener('change', function () {
+  var m = this; m.disabled = true;
+  rpc('confras_pesquisa_abrir', { p_token: TOKEN, p_aberta: m.checked })
+    .then(function () { m.disabled = false; toast(m.checked ? 'Pesquisa aberta.' : 'Pesquisa encerrada.'); })
+    .catch(function (e) { m.disabled = false; m.checked = !m.checked; toast(e.message, true); });
+});
+
 function refresh() {
   return Promise.all([
     rpc('confras_admin_lista', { p_token: TOKEN }),
@@ -580,7 +664,7 @@ if (TOKEN) {
   tryToken();
 }
 document.getElementById('tok-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryToken(); });
-setInterval(function () { if (TOKEN && !document.getElementById('app').classList.contains('hidden')) refresh(); }, 60000);
+setInterval(function () { if (TOKEN && !document.getElementById('app').classList.contains('hidden')) { refresh(); carregarPesquisa(); } }, 60000);
 </script>
 </body>
 </html>
