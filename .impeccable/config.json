@@ -17,6 +17,15 @@
         ],
         "createdAt": "2026-12-06T17:54:26.278Z",
         "reason": "Marca CDC: títulos Didot caps com tracking largo são a identidade aprovada pelo Luli (manual /confras/marca)"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "confras/pesquisa/index.html"
+        ],
+        "createdAt": "2026-12-06T19:09:25.277Z",
+        "reason": "Paleta CDC dourado/azul aprovada pelo Luli; mesma exceção das demais páginas do Confras"
       }
     ]
   }
