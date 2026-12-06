@@ -1,6 +1,6 @@
 {
   "totals": {
-    "restaurants": 1111,
+    "restaurants": 1113,
     "hotels": 196,
     "markets": 29,
     "cities": 223,
@@ -19,7 +19,7 @@
     "countries": 42,
     "totalStars": 73,
     "totalKeys": 71,
-    "total": 1351,
+    "total": 1353,
     "michelin": 92,
     "keysEntries": 46
   },
@@ -927,7 +927,7 @@
       "keysEntries": 1
     },
     "brasil": {
-      "restaurants": 544,
+      "restaurants": 546,
       "hotels": 76,
       "markets": 4,
       "cities": 61,
@@ -993,7 +993,7 @@
       "keysEntries": 3
     },
     "brasil-sudeste": {
-      "restaurants": 326,
+      "restaurants": 328,
       "hotels": 39,
       "markets": 0,
       "cities": 26,
@@ -1099,7 +1099,7 @@
       "cities": 6
     },
     "São Paulo": {
-      "restaurants": 524,
+      "restaurants": 528,
       "hotels": 46,
       "cities": 38
     },
