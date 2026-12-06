@@ -439,6 +439,47 @@ function renderVoos(){
   document.getElementById('lVoo').innerHTML=sg.map(s=>`<div class="item"><div class="l1"><b>${flag(s.from)}${aeroTxt(s.from)} → ${flag(s.to)}${aeroTxt(s.to)}</b><span class="n">${fmt(kmSeg(s.from,s.to))} km</span></div><div class="l2">${dataBR(s.date)}${s.cia&&s.cia!=='?'?' · '+s.cia:''}${s.aviao?' · '+s.aviao:''}</div></div>`).join('')||'<div style="color:var(--txt3);padding:12px 0">nada encontrado</div>';
 }
 
+/* ── Lado do assento: fuso + época do ano (sol) + vista na aproximação ── */
+const _TZ=(()=>{const t={},s=(o,d,l)=>l.split(' ').forEach(c=>t[c]={o,d});
+ s(-3,'','CGH GRU SAO VCP CAM REC GYN GOI FLN FLO CWB CUR BSB BRA SDU RIO GIG SSA SAL POA AJU FOR CNF BHZ IGU CGB NAT MCZ SLZ LDB NVT MGF UDI BEL BPS BVB FEN IOS MAO PLU PMW PVH RAO SJP THE VIX VIT XAP PAL TER EZE AEP MVD');
+ s(-4,'S','SCL SAN'); s(-5,'','LIM CUZ AQP BOG PTY CUN'); s(-6,'','MEX'); s(-5,'N','JFK MIA');
+ s(0,'N','LIS OPO POR LHR LON EDI DUB PIK');
+ s(1,'N','ORY PAR CDG LYS NCE BOD BOR MRS MPL BVA MAD BCN FCO MXP MIL AMS FRA DUS MUC TXL ZRH CPH COP MLA');
+ s(2,'N','ATH OTP'); s(3,'','IST SVO DOH'); s(1,'','CMN'); s(4,'','DXB');
+ s(7,'','BKK HAN'); s(8,'','SIN HKG PVG SHA PEK TPE'); s(9,'','KIX HND NRT ICN');
+ return t;})();
+/* vista na aproximação (curado, cresce com o tempo): s=lado, v=o que vê, p=pista mais comum */
+const _VISTA={NCE:{s:'D',v:'orla e cidade de Nice (Baie des Anges)',p:'04'}};
+function _off(code,m){const t=_TZ[code];if(!t){const c=COORD[code];return c?Math.round(c[1]/15):0;}let o=t.o;if(t.d==='N'&&m>=4&&m<=10)o+=1;if(t.d==='S'&&(m<=3||m>=10))o+=1;return o;}
+function _sun(lat,lon,dt){const R=Math.PI/180,G=180/Math.PI,jd=dt/864e5+2440587.5,n=jd-2451545;
+ let L=(280.460+.9856474*n)%360;if(L<0)L+=360;let g=(357.528+.9856003*n)%360;if(g<0)g+=360;
+ const lm=(L+1.915*Math.sin(g*R)+.02*Math.sin(2*g*R))%360,ep=23.439-4e-7*n;
+ const de=Math.asin(Math.sin(ep*R)*Math.sin(lm*R));let al=Math.atan2(Math.cos(ep*R)*Math.sin(lm*R),Math.cos(lm*R))*G;
+ let gm=(280.46061837+360.98564736629*n)%360;if(gm<0)gm+=360;let ls=(gm+lon)%360;if(ls<0)ls+=360;
+ let H=ls-al;H=((H+180)%360+360)%360-180;const la=lat*R,ha=H*R;
+ const el=Math.asin(Math.sin(la)*Math.sin(de)+Math.cos(la)*Math.cos(de)*Math.cos(ha))*G;
+ let az=Math.atan2(-Math.sin(ha),Math.tan(de)*Math.cos(la)-Math.sin(la)*Math.cos(ha))*G;return{az:(az+360)%360,el};}
+function _bear(A,B){const R=Math.PI/180,y=Math.sin((B[1]-A[1])*R)*Math.cos(B[0]*R),x=Math.cos(A[0]*R)*Math.sin(B[0]*R)-Math.sin(A[0]*R)*Math.cos(B[0]*R)*Math.cos((B[1]-A[1])*R);return(Math.atan2(y,x)*180/Math.PI+360)%360;}
+function _mid(A,B){const R=Math.PI/180,G=180/Math.PI,la1=A[0]*R,lo1=A[1]*R,la2=B[0]*R,dlo=(B[1]-A[1])*R,bx=Math.cos(la2)*Math.cos(dlo),by=Math.cos(la2)*Math.sin(dlo);const la3=Math.atan2(Math.sin(la1)+Math.sin(la2),Math.sqrt((Math.cos(la1)+bx)**2+by**2)),lo3=lo1+Math.atan2(by,Math.cos(la1)+bx);return[la3*G,lo3*G];}
+function _kmAB(A,B){const p=Math.PI/180,x=.5-Math.cos((B[0]-A[0])*p)/2+Math.cos(A[0]*p)*Math.cos(B[0]*p)*(1-Math.cos((B[1]-A[1])*p))/2;return 12742*Math.asin(Math.sqrt(x));}
+function ladoAssento(f){const A=COORD[f.from],B=COORD[f.to];if(!A||!B||!f.dep||!/^\d\d?:\d\d/.test(f.dep))return null;
+ const p=f.date.split('-').map(Number),q=f.dep.split(':').map(Number),off=_off(f.from,p[1]);
+ const dep=new Date(Date.UTC(p[0],p[1]-1,p[2],q[0]-off,q[1]));if(isNaN(dep))return null;
+ const dur=_kmAB(A,B)/800+.4,midT=new Date(dep.getTime()+dur/2*36e5),mp=_mid(A,B),br=_bear(A,B),S=_sun(mp[0],mp[1],midT);
+ let rel=((S.az-br)%360+360)%360;const rc=rel>180?rel-360:rel;
+ if(S.el<-6)return{s:'noturno',m:'voo noturno'};
+ const ab=Math.abs(rc)<18||Math.abs(rc)>162,ss=rel<180?'Direita':'Esquerda';
+ if(ab)return{s:'indiferente',m:(Math.abs(rc)<18?'sol de frente':'sol pelas costas')};
+ if(S.el<=18)return{s:ss,m:(q[0]<12?'nascer do sol':'pôr do sol')+' à vista'};
+ return{s:ss==='Direita'?'Esquerda':'Direita',m:'lado da sombra, sem ofuscar'};}
+function badgeAssento(f){const r=ladoAssento(f),vi=_VISTA[f.to];if(!r&&!vi)return '';let h='';
+ if(r){let ic,tx,cor='#1f6f54';
+  if(r.s==='Direita'){ic='';tx='Assento à <b>DIREITA</b> ▶';}
+  else if(r.s==='Esquerda'){ic='◀ ';tx='Assento à <b>ESQUERDA</b>';}
+  else{ic=(r.s==='noturno'?'🌙 ':'💺 ');tx='Lado indiferente';cor='#8a8a8a';}
+  h+=`<div style="font-size:11px;margin-top:3px;color:${cor}">✈︎ ${ic}${tx} <span style="color:#9a8a63">· ${r.m}</span></div>`;}
+ if(vi)h+=`<div style="font-size:10.5px;margin-top:1px;color:#8a5a1f">🛬 Na descida: lado <b>${vi.s==='D'?'DIREITO':'ESQUERDO'}</b> — ${vi.v} <span style="color:#b0a080">(aprox. mais comum${vi.p?', pista '+vi.p:''}; varia com o vento)</span></div>`;
+ return `<div class="assento" style="width:100%">${h}</div>`;}
 function proximas(){
   const up=D.upcoming||{}; const hoje=new Date().toISOString().slice(0,10);
   const voos=(up.flights||[]).filter(f=>f.date>=hoje).map(f=>({tipo:'voo',data:f.date,item:f}));
@@ -457,7 +498,7 @@ function proximas(){
     html+=`<div class="trip"><div class="trip-h"><b>${fdata(t.ini)} → ${fdata(t.fim)}</b><span>${dd<=0?'em curso':'em '+dd+' dias'}</span></div>`;
     for(const e of t.itens){
       if(e.tipo==='voo'){const f=e.item;
-        html+=`<div class="trow"><span class="ic">${logoVoo(f)}</span><div class="mid"><div class="r1">${flag(f.from)}${f.from} → ${flag(f.to)}${f.to}</div><div class="r2">${fdata(f.date)}${f.dep?' · '+f.dep:''}${f.airline?' · '+f.airline:''} ${f.flight||''}</div></div>${f.pnr?`<span class="pnr">${f.pnr}</span>`:''}</div>`;
+        html+=`<div class="trow"><span class="ic">${logoVoo(f)}</span><div class="mid"><div class="r1">${flag(f.from)}${f.from} → ${flag(f.to)}${f.to}</div><div class="r2">${fdata(f.date)}${f.dep?' · '+f.dep:''}${f.airline?' · '+f.airline:''} ${f.flight||''}</div>${badgeAssento(f)}</div>${f.pnr?`<span class="pnr">${f.pnr}</span>`:''}</div>`;
       }else{const h=e.item;
         html+=`<div class="trow"><span class="ic">${logoHotel(redeDe(h.hotel))}</span><div class="mid"><div class="r1">${h.hotel}</div><div class="r2">${fdata(h.checkin)} → ${fdata(h.checkout)}${h.room?' · '+h.room:''}</div></div>${h.conf?`<span class="pnr">${h.conf}</span>`:''}</div>`;
       }
