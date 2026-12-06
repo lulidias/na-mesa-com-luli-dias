@@ -456,7 +456,7 @@ const _TZ=(()=>{const t={},s=(o,d,l)=>l.split(' ').forEach(c=>t[c]={o,d});
  s(7,'','BKK HAN'); s(8,'','SIN HKG PVG SHA PEK TPE'); s(9,'','KIX HND NRT ICN');
  return t;})();
 /* vista na aproximação (curado, cresce com o tempo): s=lado, v=o que vê, p=pista mais comum */
-const _VISTA={NCE:{s:'D',v:'orla e cidade de Nice (Baie des Anges)',p:'04'}};
+const _VISTA={NCE:{s:'D',v:'orla e cidade de Nice (Baie des Anges)',p:'04'},SCL:{s:'D',v:'Cordilheira dos Andes / Aconcágua'}};
 function _off(code,m){const t=_TZ[code];if(!t){const c=COORD[code];return c?Math.round(c[1]/15):0;}let o=t.o;if(t.d==='N'&&m>=4&&m<=10)o+=1;if(t.d==='S'&&(m<=3||m>=10))o+=1;return o;}
 function _sun(lat,lon,dt){const R=Math.PI/180,G=180/Math.PI,jd=dt/864e5+2440587.5,n=jd-2451545;
  let L=(280.460+.9856474*n)%360;if(L<0)L+=360;let g=(357.528+.9856003*n)%360;if(g<0)g+=360;
