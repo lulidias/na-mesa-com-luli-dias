@@ -8,6 +8,15 @@
         "value": "montserrat",
         "createdAt": "2026-12-06T17:49:47.970Z",
         "reason": "Luli escolheu Montserrat como fonte de apoio da marca Confra das Confras (manual /confras/marca)"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "confras/index.html"
+        ],
+        "createdAt": "2026-12-06T17:54:26.278Z",
+        "reason": "Marca CDC: títulos Didot caps com tracking largo são a identidade aprovada pelo Luli (manual /confras/marca)"
       }
     ]
   }
