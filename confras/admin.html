@@ -3,24 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin — Confra das Confras 2026</title>
+<title>Admin — Confra das Confras</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/confras/favicon.png?v=2"><link rel="apple-touch-icon" href="/confras/favicon.png?v=2">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#101F38;--wine-md:#1A2F4E;--cream:#F7F3EE;--white:#fff;--ink:#1A1A1A;--ink-lt:#5A5A5A;
---gold:#B8922A;--gold-bg:#FAF5EB;--border:#E8E0D5;--ok:#2E7D4F;--warn:#B85C2A}
+--gold:#B8922A;--gold-lt:#D4AE5C;--gold-bg:#FAF5EB;--border:#E8E0D5;--ok:#2E7D4F;--warn:#B85C2A}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--cream);color:var(--ink);font-family:'Montserrat',sans-serif;font-size:13px}
 .top{background:var(--wine);color:var(--cream);padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .top h1{font-family:'Playfair Display',serif;font-weight:400;font-size:19px}
-.top .sub{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#D4AE5C}
-.wrap{max-width:1360px;margin:0 auto;padding:26px 20px 80px}
+.top .sub{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-lt)}
+.wrap{max-width:1400px;margin:0 auto;padding:26px 20px 80px}
+
+/* ── layout com menu lateral (padrão do painel Black Sigs) ── */
+.layout{display:grid;grid-template-columns:212px 1fr;gap:28px;align-items:start}
+.menu{position:sticky;top:16px}
+.menu-secao{margin:18px 0 6px;padding:0 10px;font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-lt)}
+.menu-secao:first-child{margin-top:0}
+.menu-grupo{display:flex;flex-direction:column;gap:2px}
+.aba{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:1px solid transparent;background:none;
+  font-family:'Montserrat',sans-serif;font-size:12.5px;color:var(--ink-lt);cursor:pointer;text-align:left}
+.aba svg{width:15px;height:15px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.aba:hover{color:var(--ink);background:rgba(16,31,56,.06)}
+.aba.ativa{background:var(--wine);color:var(--cream);font-weight:600}
+.aba.ativa svg{opacity:1;stroke:var(--gold-lt)}
+.aba .ct{margin-left:auto;font-size:10px;color:inherit;opacity:.65}
+.menu-abrir{display:none}
+.painel{display:none}
+.painel.ativa{display:block}
+@media (max-width:900px){
+  .layout{display:block}
+  .menu{position:static;margin-bottom:18px}
+  .menu-abrir{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;background:var(--white);
+    border:1px solid var(--border);font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+  .menu-corpo{display:none;margin-top:10px;background:var(--white);border:1px solid var(--border);padding:12px}
+  .menu.aberto .menu-corpo{display:block}
+}
+
+/* ── seletor de edição ── */
+.ed-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.ed-row h2{margin:0}
+.ed-sel{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-lt)}
+
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:26px}
 .kpi{background:var(--white);border:1px solid var(--border);padding:18px;text-align:center}
 .kpi .n{font-family:'Playfair Display',serif;font-size:28px;color:var(--wine-md)}
 .kpi .k{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-lt);margin-top:4px}
-h2{font-family:'Playfair Display',serif;font-weight:400;font-size:19px;margin:30px 0 12px}
+h2{font-family:'Playfair Display',serif;font-weight:400;font-size:19px;margin:0 0 12px}
 .bi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 .bi-card{background:var(--white);border:1px solid var(--border);padding:18px 18px 14px}
 .bi-card h3{font-family:'Playfair Display',serif;font-weight:400;font-size:15px;margin-bottom:14px;color:var(--ink)}
@@ -47,6 +78,7 @@ tr:last-child td{border-bottom:none}
 .btn{display:inline-block;padding:11px 24px;background:var(--wine-md);color:var(--cream);border:none;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
 .btn.gold{background:var(--gold)}
 .btn.ghost{background:none;border:1px solid var(--border);color:var(--ink-lt)}
+.top .btn.ghost{color:var(--cream);border-color:rgba(247,243,238,.35)}
 input,select{padding:10px 12px;border:1px solid var(--border);background:var(--white);font-family:'Montserrat',sans-serif;font-size:13px;outline:none;border-radius:0}
 input:focus{border-color:var(--gold)}
 .cfg{background:var(--white);border:1px solid var(--border);padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:end}
@@ -64,6 +96,21 @@ a{color:var(--wine-md)}
 .del{background:none;border:none;color:#B85C2A;cursor:pointer;font-size:10px;letter-spacing:1px;text-transform:uppercase;text-decoration:underline}
 .zap{display:inline-block;font-size:9px;letter-spacing:1px;text-transform:uppercase;border:1px solid #25D366;color:#1DA851;padding:4px 9px;text-decoration:none;margin:1px 0;white-space:nowrap}
 .zap:hover{background:#25D366;color:#fff}
+.sat-grupo{margin-bottom:22px}
+.sat-grupo h3{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin:14px 0 8px}
+.sat-linha{display:grid;grid-template-columns:1fr 64px 190px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.sat-rotulo{font-size:14px}
+.sat-rotulo small{display:block;color:var(--ink-lt);font-size:11px}
+.sat-media{font-family:Didot,'Playfair Display',serif;font-size:24px;text-align:center}
+.sat-media.baixa{color:#8A2A2A;font-weight:700}
+.sat-media.vazia{font-size:12px;color:var(--ink-lt);font-family:'Montserrat',sans-serif}
+.sat-barras{display:flex;gap:5px;align-items:flex-end;height:44px}
+.sat-barra{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.sat-barra i{display:block;width:100%;background:linear-gradient(180deg,var(--gold-lt),var(--gold));min-height:2px}
+.sat-barra b{font-size:9px;color:var(--ink-lt);font-weight:500;font-family:'Montserrat',sans-serif}
+.sat-texto{margin-bottom:16px}
+.sat-texto h3{font-size:14px;margin-bottom:6px}
+.sat-texto blockquote{border-left:3px solid var(--gold);padding:6px 12px;margin:6px 0;background:var(--white);font-style:italic;font-size:14px;color:var(--ink-lt)}
 </style>
 </head>
 <body>
@@ -77,7 +124,7 @@ a{color:var(--wine-md)}
 
 <div id="app" class="hidden">
 <div class="top">
-  <div><h1>Confra das Confras 2026</h1><div class="sub">Painel de administração</div></div>
+  <div><h1 id="top-titulo">Confra das Confras</h1><div class="sub">Painel de administração</div></div>
   <div style="display:flex;gap:8px">
     <a class="btn ghost" href="index.html" style="text-decoration:none">Ver site</a>
     <button class="btn ghost" onclick="exportCSV()">Exportar CSV</button>
@@ -85,135 +132,190 @@ a{color:var(--wine-md)}
   </div>
 </div>
 <div class="wrap">
+<div class="layout">
 
-  <div class="kpis">
-    <div class="kpi"><div class="n" id="k-conf">—</div><div class="k">confirmados</div></div>
-    <div class="kpi"><div class="n" id="k-pagos">—</div><div class="k">pagos</div></div>
-    <div class="kpi"><div class="n" id="k-arrec">—</div><div class="k">arrecadado</div></div>
-    <div class="kpi"><div class="n" id="k-gar">—</div><div class="k">garrafas</div></div>
-    <div class="kpi"><div class="n" id="k-lit">—</div><div class="k">litros</div></div>
-  </div>
+  <nav class="menu" id="menu" aria-label="Seções do painel">
+    <button class="menu-abrir" id="menu-abrir" type="button"><span id="menu-atual">Visão geral</span><span>☰</span></button>
+    <div class="menu-corpo">
+      <p class="menu-secao">O evento</p>
+      <div class="menu-grupo">
+        <button class="aba ativa" data-aba="visao"><svg viewBox="0 0 24 24"><path d="M3.5 19.5h17"/><path d="m5 15.5 4.3-4.6 3.3 2.6 5.9-6.1"/><path d="M14.8 7.2h3.9v3.9"/></svg><span>Visão geral</span></button>
+        <button class="aba" data-aba="participantes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.4 19.5c.5-3.3 2.9-5.4 5.6-5.4s5.1 2.1 5.6 5.4"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.4c2.6.2 4.4 2 4.9 4.6"/></svg><span>Participantes</span><span class="ct" id="ct-parts"></span></button>
+        <button class="aba" data-aba="garrafas"><svg viewBox="0 0 24 24"><path d="M10.3 3h3.4v4.2c1.9 1 3 2.6 3 5V21h-9.4v-8.8c0-2.4 1.1-4 3-5z"/><path d="M8.5 15.5h7"/></svg><span>Garrafas</span><span class="ct" id="ct-gar"></span></button>
+      </div>
+      <p class="menu-secao">Acompanhar</p>
+      <div class="menu-grupo">
+        <button class="aba" data-aba="pesquisa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.6 14.2a4.4 4.4 0 0 0 6.8 0"/><path d="M9.3 9.6h.01M14.7 9.6h.01"/></svg><span>Pesquisa de satisfação</span><span class="ct" id="ct-sat"></span></button>
+        <button class="aba hidden" data-aba="acessos" id="aba-acessos"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="3.5"/><path d="M12 12h8.5M17.5 12v3M20.5 12v2.2"/></svg><span>Acessos</span></button>
+      </div>
+      <p class="menu-secao">Votação</p>
+      <div class="menu-grupo">
+        <button class="aba" data-aba="categorias"><svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.5a3 3 0 0 0 3 4.3M17 5.5h2.5a3 3 0 0 1-3 4.3"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg><span>Categorias</span></button>
+        <button class="aba" data-aba="apuracao"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.5"/><path d="M12 3v6M9.5 5.5 12 3l2.5 2.5"/><path d="M8 14.5h8"/></svg><span>Apuração · 2026</span></button>
+      </div>
+      <p class="menu-secao">Confrarias</p>
+      <div class="menu-grupo">
+        <button class="aba" data-aba="censo"><svg viewBox="0 0 24 24"><path d="M5 20V9.5L12 4l7 5.5V20"/><path d="M9.5 20v-5h5v5"/></svg><span>Censo</span></button>
+      </div>
+      <p class="menu-secao">Sistema</p>
+      <div class="menu-grupo">
+        <button class="aba" data-aba="config"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 4.5V3M12 21v-1.5M19.5 12H21M3 12h1.5M17.3 6.7l1.1-1.1M5.6 18.4l1.1-1.1M17.3 17.3l1.1 1.1M5.6 5.6l1.1 1.1"/></svg><span>Configuração</span></button>
+      </div>
+    </div>
+  </nav>
 
-  <h2>BI do evento</h2>
-  <div class="bi-grid">
-    <div class="bi-card" style="grid-column:1/-1"><h3>Confirmações acumuladas por dia</h3><div id="bi-linha"></div></div>
-    <div class="bi-card"><h3>Rateio — funil de pagamento</h3><div id="bi-rateio"></div></div>
-    <div class="bi-card"><h3>Confrades por confraria</h3><div id="bi-confrarias"></div></div>
-    <div class="bi-card"><h3>Vinhos por categoria</h3><div id="bi-tipos"></div></div>
-    <div class="bi-card"><h3>Vinhos por país</h3><div id="bi-paises"></div></div>
-    <div class="bi-card"><h3>Garrafas por formato</h3><div id="bi-formatos"></div></div>
-    <div class="bi-card hidden" id="bi-acessos-card"><h3>Acessos por dia (só você vê)</h3><div id="bi-acessos"></div></div>
-  </div>
+  <div class="conteudo">
 
-  <h2>Pesquisa de satisfação — 1ª edição</h2>
-  <p style="font-size:13px;color:var(--ink-lt);max-width:680px;margin:-6px 0 14px">Notas de 1 a 5 e três campos
-  abertos, em <code>confradasconfras.com/pesquisa</code>. <b>É anônima:</b> a tabela não guarda nome, telefone,
-  IP nem o horário — só o dia. Não dá para saber quem respondeu, nem cobrar quem não respondeu.</p>
-  <div style="margin-bottom:14px">
-    <label style="display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer">
-      <input type="checkbox" id="sat-aberta"> A pesquisa está aberta para respostas
-    </label>
-  </div>
-  <div id="sat-numeros" style="font-family:Didot,'Playfair Display',serif;font-size:26px;color:var(--gold);margin-bottom:14px"></div>
-  <div id="sat-notas"></div>
-  <div id="sat-textos" style="margin-top:18px"></div>
-  <style>
-    .sat-grupo{margin-bottom:22px}
-    .sat-grupo h3{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin:14px 0 8px}
-    .sat-linha{display:grid;grid-template-columns:1fr 64px 190px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
-    .sat-rotulo{font-size:14px}
-    .sat-rotulo small{display:block;color:var(--ink-lt);font-size:11px}
-    .sat-media{font-family:Didot,'Playfair Display',serif;font-size:24px;text-align:center}
-    .sat-media.baixa{color:#8A2A2A;font-weight:700}
-    .sat-media.vazia{font-size:12px;color:var(--ink-lt);font-family:'Montserrat',sans-serif}
-    .sat-barras{display:flex;gap:5px;align-items:flex-end;height:44px}
-    .sat-barra{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
-    .sat-barra i{display:block;width:100%;background:linear-gradient(180deg,var(--gold-lt),var(--gold));min-height:2px}
-    .sat-barra b{font-size:9px;color:var(--ink-lt);font-weight:500;font-family:'Montserrat',sans-serif}
-    .sat-texto{margin-bottom:16px}
-    .sat-texto h3{font-size:14px;margin-bottom:6px}
-    .sat-texto blockquote{border-left:3px solid var(--gold);padding:6px 12px;margin:6px 0;background:var(--white);font-style:italic;font-size:14px;color:var(--ink-lt)}
-  </style>
-
-  <h2>Configuração</h2>
-  <div class="cfg">
-    <div><label>Chave Pix</label><input id="c-chave" placeholder="chave@pix.com"></div>
-    <div><label>Nome do recebedor</label><input id="c-nome" placeholder="Luiz Ignacio"></div>
-    <div><label>Valor do rateio (R$)</label><input id="c-valor" inputmode="decimal" placeholder="ex.: 180"></div>
-    <div><label>RSVP</label><select id="c-aberto"><option value="true">Aberto</option><option value="false">Encerrado</option></select></div>
-    <div><label>Votação</label><select id="c-votacao"><option value="false">Urna fechada</option><option value="true">Urna aberta</option></select></div>
-    <div><label>Resultados</label><select id="c-resultados"><option value="false">Ocultos</option><option value="true">Públicos</option></select></div>
-    <div><label>🏆 Prêmio do vencedor (por categoria)</label><input id="c-premio1" placeholder="ex.: placa + Magnum de Champagne"></div>
-    <div><label>Meta de confrades (termômetro do site; 0 = ocultar)</label><input id="c-meta" inputmode="numeric" placeholder="ex.: 80"></div>
-    <div><button class="btn gold" id="c-save" onclick="saveCfg()">Salvar</button></div>
+  <!-- ══ VISÃO GERAL ══ -->
+  <div class="painel ativa" data-painel="visao">
+    <div class="ed-row">
+      <h2 id="visao-titulo">Visão geral</h2>
+      <label class="ed-sel">Edição <select id="ed-sel" onchange="trocaEdicao(this.value)"></select></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="n" id="k-conf">—</div><div class="k">confirmados</div></div>
+      <div class="kpi" id="kpi-pagos"><div class="n" id="k-pagos">—</div><div class="k">pagos</div></div>
+      <div class="kpi" id="kpi-arrec"><div class="n" id="k-arrec">—</div><div class="k">arrecadado</div></div>
+      <div class="kpi"><div class="n" id="k-gar">—</div><div class="k">garrafas</div></div>
+      <div class="kpi"><div class="n" id="k-lit">—</div><div class="k">litros</div></div>
+    </div>
+    <div class="bi-grid">
+      <div class="bi-card" style="grid-column:1/-1"><h3>Confirmações acumuladas por dia</h3><div id="bi-linha"></div></div>
+      <div class="bi-card" id="bi-rateio-card"><h3>Rateio — funil de pagamento</h3><div id="bi-rateio"></div></div>
+      <div class="bi-card"><h3>Confrades por confraria</h3><div id="bi-confrarias"></div></div>
+      <div class="bi-card"><h3>Vinhos por categoria</h3><div id="bi-tipos"></div></div>
+      <div class="bi-card"><h3>Vinhos por país</h3><div id="bi-paises"></div></div>
+      <div class="bi-card"><h3>Garrafas por formato</h3><div id="bi-formatos"></div></div>
+      <div class="bi-card hidden" id="bi-acessos-card"><h3>Acessos por dia (só você vê)</h3><div id="bi-acessos"></div></div>
+    </div>
   </div>
 
-  <h2>Participantes <span id="p-filtros" style="font-size:11px;font-family:Montserrat;color:var(--ink-lt)"></span></h2>
-  <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap" id="filter-row">
-    <input id="p-busca" placeholder="Buscar nome…" oninput="renderParts()">
-    <select id="p-conf" onchange="renderParts()"><option value="">Todas as confrarias</option></select>
-    <select id="p-pago" onchange="renderParts()"><option value="">Pagos e pendentes</option><option value="sim">Só pagos</option><option value="nao">Só pendentes</option></select>
-    <select id="p-garrafa" onchange="renderParts()"><option value="">Com e sem garrafa</option><option value="sem">Sem garrafa</option><option value="com">Com garrafa</option></select>
-  </div>
-  <div class="tbl-wrap">
-  <table>
-    <thead><tr><th>Nome</th><th>Situação</th><th>WhatsApp</th><th>E-mail</th><th>Confrarias</th><th>Obs</th><th>Comprovante</th><th>Pago</th><th></th></tr></thead>
-    <tbody id="p-body"></tbody>
-  </table>
-  </div>
-
-  <h2>Garrafas</h2>
-  <div class="tbl-wrap">
-  <table>
-    <thead><tr><th>Vinho</th><th>Produtor</th><th>Região</th><th>Safra</th><th>Tipo</th><th>País</th><th>Formato</th><th>Litros</th><th>Confrades</th><th>Vagas</th><th>Foto</th></tr></thead>
-    <tbody id="g-body"></tbody>
-  </table>
+  <!-- ══ PARTICIPANTES ══ -->
+  <div class="painel" data-painel="participantes">
+    <div class="ed-row">
+      <h2>Participantes <span id="p-filtros" style="font-size:11px;font-family:Montserrat;color:var(--ink-lt)"></span></h2>
+      <label class="ed-sel">Edição <select id="ed-sel-p" onchange="trocaEdicao(this.value)"></select></label>
+    </div>
+    <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap" id="filter-row">
+      <input id="p-busca" placeholder="Buscar nome…" oninput="renderParts()">
+      <select id="p-conf" onchange="renderParts()"><option value="">Todas as confrarias</option></select>
+      <select id="p-pago" onchange="renderParts()"><option value="">Pagos e pendentes</option><option value="sim">Só pagos</option><option value="nao">Só pendentes</option></select>
+      <select id="p-garrafa" onchange="renderParts()"><option value="">Com e sem garrafa</option><option value="sem">Sem garrafa</option><option value="com">Com garrafa</option></select>
+    </div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Nome</th><th>Situação</th><th>WhatsApp</th><th>E-mail</th><th>Confrarias</th><th>Obs</th><th>Comprovante</th><th>Pago</th><th></th></tr></thead>
+      <tbody id="p-body"></tbody>
+    </table>
+    </div>
   </div>
 
-  <h2>Censo das confrarias <span id="cs-resumo" style="font-size:11px;font-family:Montserrat;color:var(--ink-lt)"></span></h2>
-  <p style="font-size:11px;color:var(--ink-lt);margin-bottom:12px">Listas oficiais dos presidentes. Quem está em mais de uma confraria aparece destacado — o total de únicos é o número do termômetro.</p>
-  <div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-    <input id="cs-nome" placeholder="Nome do confrade" style="max-width:230px">
-    <select id="cs-conf"></select>
-    <button class="btn gold" onclick="censoAdd()">Adicionar</button>
-  </div>
-  <div id="cs-cols" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px"></div>
-  <div id="cs-multi" style="font-size:12px;line-height:1.8;margin-bottom:26px"></div>
-
-  <div id="ac-sec" class="hidden">
-  <h2>Acessos à página <span id="ac-resumo" style="font-size:11px;font-family:Montserrat;color:var(--ink-lt)"></span></h2>
-  <div class="tbl-wrap">
-  <table>
-    <thead><tr><th>Quem</th><th>Quando</th></tr></thead>
-    <tbody id="ac-body"></tbody>
-  </table>
-  </div>
+  <!-- ══ GARRAFAS ══ -->
+  <div class="painel" data-painel="garrafas">
+    <div class="ed-row">
+      <h2>Garrafas</h2>
+      <label class="ed-sel">Edição <select id="ed-sel-g" onchange="trocaEdicao(this.value)"></select></label>
+    </div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Vinho</th><th>Produtor</th><th>Região</th><th>Safra</th><th>Tipo</th><th>País</th><th>Formato</th><th>Litros</th><th>Confrades</th><th>Vagas</th><th>Foto</th></tr></thead>
+      <tbody id="g-body"></tbody>
+    </table>
+    </div>
   </div>
 
-  <h2>Votação — categorias</h2>
-  <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap">
-    <input id="cat-nome" placeholder="Nova categoria (ex.: Melhor Rosé)">
-    <select id="cat-tipo">
-      <option value="">Todos os vinhos concorrem</option>
-      <option>Tinto</option><option>Branco</option><option>Espumante</option><option>Rosé</option><option>Fortificado / Doce</option>
-    </select>
-    <button class="btn gold" onclick="addCat()">Adicionar</button>
-  </div>
-  <div class="tbl-wrap">
-  <table>
-    <thead><tr><th>Categoria</th><th>Concorrem</th><th></th></tr></thead>
-    <tbody id="cat-body"></tbody>
-  </table>
-  </div>
-
-  <h2>Votação — apuração</h2>
-  <div class="tbl-wrap">
-  <table>
-    <thead><tr><th>Categoria</th><th>Vinho</th><th>Trazido por</th><th>Votos</th></tr></thead>
-    <tbody id="r-body"></tbody>
-  </table>
+  <!-- ══ PESQUISA ══ -->
+  <div class="painel" data-painel="pesquisa">
+    <h2>Pesquisa de satisfação — 1ª edição</h2>
+    <p style="font-size:13px;color:var(--ink-lt);max-width:680px;margin:-4px 0 14px">Notas de 1 a 5 e três campos
+    abertos. <b>É anônima:</b> a tabela não guarda nome, telefone, IP nem o horário — só o dia.
+    Não dá para saber quem respondeu, nem cobrar quem não respondeu.</p>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+      <label style="display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer">
+        <input type="checkbox" id="sat-aberta"> A pesquisa está aberta para respostas
+      </label>
+      <button class="btn ghost" style="padding:7px 14px" onclick="copiaLinkPesquisa()">Copiar o link</button>
+    </div>
+    <div id="sat-numeros" style="font-family:Didot,'Playfair Display',serif;font-size:26px;color:var(--gold);margin-bottom:14px"></div>
+    <div id="sat-notas"></div>
+    <div id="sat-textos" style="margin-top:18px"></div>
   </div>
 
+  <!-- ══ ACESSOS ══ -->
+  <div class="painel" data-painel="acessos">
+    <div id="ac-sec">
+    <h2>Acessos à página <span id="ac-resumo" style="font-size:11px;font-family:Montserrat;color:var(--ink-lt)"></span></h2>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Quem</th><th>Quando</th></tr></thead>
+      <tbody id="ac-body"></tbody>
+    </table>
+    </div>
+    </div>
+  </div>
+
+  <!-- ══ VOTAÇÃO — CATEGORIAS ══ -->
+  <div class="painel" data-painel="categorias">
+    <h2>Votação — categorias</h2>
+    <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <input id="cat-nome" placeholder="Nova categoria (ex.: Melhor Rosé)">
+      <select id="cat-tipo">
+        <option value="">Todos os vinhos concorrem</option>
+        <option>Tinto</option><option>Branco</option><option>Espumante</option><option>Rosé</option><option>Fortificado / Doce</option>
+      </select>
+      <button class="btn gold" onclick="addCat()">Adicionar</button>
+    </div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Categoria</th><th>Concorrem</th><th></th></tr></thead>
+      <tbody id="cat-body"></tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ══ VOTAÇÃO — APURAÇÃO ══ -->
+  <div class="painel" data-painel="apuracao">
+    <h2>Votação — apuração da 1ª edição (2026)</h2>
+    <p style="font-size:12px;color:var(--ink-lt);margin:-4px 0 12px">145 votos de 37 votantes. Em caso de empate, todos os empatados são campeões.</p>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Categoria</th><th>Vinho</th><th>Trazido por</th><th>Votos</th></tr></thead>
+      <tbody id="r-body"></tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- ══ CENSO ══ -->
+  <div class="painel" data-painel="censo">
+    <h2>Censo das confrarias <span id="cs-resumo" style="font-size:11px;font-family:Montserrat;color:var(--ink-lt)"></span></h2>
+    <p style="font-size:11px;color:var(--ink-lt);margin-bottom:12px">Listas oficiais dos presidentes. Quem está em mais de uma confraria aparece destacado — o total de únicos é o número do termômetro.</p>
+    <div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input id="cs-nome" placeholder="Nome do confrade" style="max-width:230px">
+      <select id="cs-conf"></select>
+      <button class="btn gold" onclick="censoAdd()">Adicionar</button>
+    </div>
+    <div id="cs-cols" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px"></div>
+    <div id="cs-multi" style="font-size:12px;line-height:1.8;margin-bottom:26px"></div>
+  </div>
+
+  <!-- ══ CONFIGURAÇÃO ══ -->
+  <div class="painel" data-painel="config">
+    <h2>Configuração</h2>
+    <div class="cfg">
+      <div><label>Chave Pix</label><input id="c-chave" placeholder="chave@pix.com"></div>
+      <div><label>Nome do recebedor</label><input id="c-nome" placeholder="Luiz Ignacio"></div>
+      <div><label>Valor do rateio (R$)</label><input id="c-valor" inputmode="decimal" placeholder="ex.: 180"></div>
+      <div><label>RSVP</label><select id="c-aberto"><option value="true">Aberto</option><option value="false">Encerrado</option></select></div>
+      <div><label>Votação</label><select id="c-votacao"><option value="false">Urna fechada</option><option value="true">Urna aberta</option></select></div>
+      <div><label>Resultados</label><select id="c-resultados"><option value="false">Ocultos</option><option value="true">Públicos</option></select></div>
+      <div><label>🏆 Prêmio do vencedor (por categoria)</label><input id="c-premio1" placeholder="ex.: placa + Magnum de Champagne"></div>
+      <div><label>Meta de confrades (termômetro do site; 0 = ocultar)</label><input id="c-meta" inputmode="numeric" placeholder="ex.: 80"></div>
+      <div><button class="btn gold" id="c-save" onclick="saveCfg()">Salvar</button></div>
+    </div>
+  </div>
+
+  </div><!-- /conteudo -->
+</div><!-- /layout -->
 </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -224,10 +326,11 @@ var SB = 'https://saotncritqxuchsvvnzi.supabase.co';
 var KEY = 'sb_publishable_EwpsjtLlSrPhSJfrJG6Qvw_qUtE0aL5';
 var CONFRARIAS = {
   'commanderie': 'Commanderie', 'porquinho': 'Porquinho', 'wine-lovers': 'Wine Lovers',
-  'confra-wine': 'Confra Wine', 'over20': 'Over 20'
+  'confra-wine': 'Confra Wine', 'over20': 'Over 20', 'wtt': 'WTT'
 };
 var TOKEN = localStorage.getItem('confras_admin_token') || '';
 var parts = [], garrafas = [], cfg = null;
+var ED = null;              // edição exibida; null até a config chegar
 
 function toast(m, err) { var t = document.getElementById('toast'); t.textContent = m; t.className = 'toast on' + (err ? ' err' : ''); clearTimeout(t._h); t._h = setTimeout(function () { t.className = 'toast'; }, 3200); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -236,6 +339,55 @@ function rpc(fn, args) {
     .then(function (r) { return r.text().then(function (tx) { var d = null; try { d = tx ? JSON.parse(tx) : null; } catch (e) { } if (!r.ok) throw new Error((d && d.message) || 'Erro ' + r.status); return d; }); });
 }
 function view(name) { return fetch(SB + '/rest/v1/' + name + '?select=*', { headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY } }).then(function (r) { return r.json(); }); }
+
+/* ── edição exibida ── */
+function partsEd() { return parts.filter(function (p) { return (p.edicao_confirmada || 2026) === ED; }); }
+function garrafasEd() { return garrafas.filter(function (g) { return (g.edicao || 2026) === ED; }); }
+function trocaEdicao(v) {
+  ED = parseInt(v, 10);
+  ['ed-sel', 'ed-sel-p', 'ed-sel-g'].forEach(function (id) { document.getElementById(id).value = String(ED); });
+  renderKPIs(); renderParts(); renderGarrafas(); renderBI();
+}
+function montaEdicoes() {
+  var atual = (cfg && cfg.edicao_atual) || 2027;
+  var eds = {}; eds[atual] = true;
+  parts.forEach(function (p) { eds[p.edicao_confirmada || 2026] = true; });
+  garrafas.forEach(function (g) { eds[g.edicao || 2026] = true; });
+  var lista = Object.keys(eds).map(Number).sort(function (a, b) { return b - a; });
+  ['ed-sel', 'ed-sel-p', 'ed-sel-g'].forEach(function (id) {
+    var sel = document.getElementById(id); sel.innerHTML = '';
+    lista.forEach(function (e) {
+      var o = document.createElement('option'); o.value = e;
+      o.textContent = e + (e === atual ? ' · atual' : ' · memória');
+      sel.appendChild(o);
+    });
+  });
+  if (ED === null || !eds[ED]) ED = atual;
+  ['ed-sel', 'ed-sel-p', 'ed-sel-g'].forEach(function (id) { document.getElementById(id).value = String(ED); });
+  document.getElementById('top-titulo').textContent = 'Confra das Confras ' + atual;
+}
+
+/* ── menu lateral ── */
+function abreAba(nome) {
+  var abas = document.querySelectorAll('.aba'), paineis = document.querySelectorAll('.painel');
+  var alvo = document.querySelector('.painel[data-painel="' + nome + '"]');
+  if (!alvo) { nome = 'visao'; alvo = document.querySelector('.painel[data-painel="visao"]'); }
+  paineis.forEach(function (p) { p.classList.remove('ativa'); });
+  alvo.classList.add('ativa');
+  abas.forEach(function (a) {
+    var ativa = a.getAttribute('data-aba') === nome;
+    a.classList.toggle('ativa', ativa);
+    if (ativa) document.getElementById('menu-atual').textContent = a.querySelector('span').textContent;
+  });
+  if (history.replaceState) history.replaceState(null, '', '#' + nome);
+  document.getElementById('menu').classList.remove('aberto');
+}
+document.querySelectorAll('.aba').forEach(function (a) {
+  a.addEventListener('click', function () { abreAba(a.getAttribute('data-aba')); });
+});
+document.getElementById('menu-abrir').addEventListener('click', function () {
+  document.getElementById('menu').classList.toggle('aberto');
+});
 
 function tryToken() {
   var t = document.getElementById('tok-in').value.trim();
@@ -256,6 +408,8 @@ function boot() {
   Object.keys(CONFRARIAS).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = CONFRARIAS[k]; cs.appendChild(o); });
   refresh();
   carregarPesquisa();
+  var h = (location.hash || '').replace('#', '');
+  if (h) abreAba(h);
 }
 
 // ── censo das confrarias ──────────────────────────────────────────────────
@@ -276,7 +430,7 @@ function renderCenso() {
   var multi = Object.keys(porNome).filter(function (n) { return porNome[n].length > 1; }).sort();
   var confsRecebidas = Object.keys(porConf).length;
   document.getElementById('cs-resumo').textContent =
-    censo.length ? unicos + ' confrades únicos · ' + multi.length + ' em mais de uma confraria · ' + confsRecebidas + ' de 5 listas recebidas' : 'aguardando as listas';
+    censo.length ? unicos + ' confrades únicos · ' + multi.length + ' em mais de uma confraria · ' + confsRecebidas + ' listas recebidas' : 'aguardando as listas';
   var cols = document.getElementById('cs-cols'); cols.innerHTML = '';
   Object.keys(CONFRARIAS).forEach(function (slug) {
     var lista = (porConf[slug] || []).sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt'); });
@@ -311,14 +465,23 @@ function censoDel(nome, conf) {
     .then(function () { toast('Removido.'); return loadCenso(); })
     .catch(function (e) { toast(e.message, true); });
 }
+
+// ── pesquisa de satisfação ────────────────────────────────────────────────
+function copiaLinkPesquisa() {
+  var link = 'https://confradasconfras.com/pesquisa';
+  (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject())
+    .then(function () { toast('Link copiado.'); })
+    .catch(function () { prompt('Copie o link:', link); });
+}
 function carregarPesquisa() {
   rpc('confras_pesquisa_resumo', { p_token: TOKEN }).then(function (r) {
     document.getElementById('sat-aberta').checked = !!r.aberta;
+    document.getElementById('ct-sat').textContent = r.total || '';
     document.getElementById('sat-numeros').textContent =
       r.total + (r.total === 1 ? ' resposta' : ' respostas');
     if (!r.total) {
       document.getElementById('sat-notas').innerHTML =
-        '<p style="font-size:13px;color:var(--ink-lt)">Ninguém respondeu ainda. O link é <code>confradasconfras.com/pesquisa</code> — só funciona com a pesquisa aberta.</p>';
+        '<p style="font-size:13px;color:var(--ink-lt)">Ninguém respondeu ainda. O link é <a href="https://confradasconfras.com/pesquisa" target="_blank">confradasconfras.com/pesquisa</a> — só funciona com a pesquisa aberta.</p>';
       document.getElementById('sat-textos').innerHTML = '';
       return;
     }
@@ -374,6 +537,7 @@ function refresh() {
   ]).then(function (res) {
     parts = res[0] || []; garrafas = res[1] || []; cfg = (res[2] || [])[0] || {};
     cats = res[3] || []; resultados = res[4] || [];
+    montaEdicoes();
     loadCenso();
     document.getElementById('c-chave').value = cfg.chave_pix || '';
     document.getElementById('c-nome').value = cfg.nome_pix || '';
@@ -395,7 +559,7 @@ function carregaAcessos() {
     rpc('confras_admin_acessos_resumo', { p_token: TOKEN })
   ]).then(function (res) {
     var rows = res[0] || [], r = (res[1] || [])[0] || {};
-    document.getElementById('ac-sec').classList.remove('hidden');
+    document.getElementById('aba-acessos').classList.remove('hidden');
     // gráfico de acessos por dia (últimos 7)
     var porDia = {};
     rows.forEach(function (a) {
@@ -415,7 +579,7 @@ function carregaAcessos() {
         '<td>' + d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + '</td>';
       body.appendChild(tr);
     });
-  }).catch(function () { document.getElementById('ac-sec').classList.add('hidden'); });
+  }).catch(function () { document.getElementById('aba-acessos').classList.add('hidden'); });
 }
 var cats = [], resultados = [];
 function renderCats() {
@@ -451,14 +615,21 @@ function renderResultados() {
   });
 }
 function renderKPIs() {
-  var pagos = parts.filter(function (p) { return p.pago; }).length;
-  var litros = 0; garrafas.forEach(function (g) { litros += Number(g.litros); });
+  var pe = partsEd(), ge = garrafasEd();
+  var pagos = pe.filter(function (p) { return p.pago; }).length;
+  var litros = 0; ge.forEach(function (g) { litros += Number(g.litros); });
   var valor = Number(cfg.valor_rateio || 0);
-  document.getElementById('k-conf').textContent = parts.length;
-  document.getElementById('k-pagos').textContent = pagos + '/' + parts.length;
+  var temRateio = !!valor || ED !== ((cfg && cfg.edicao_atual) || 2027);
+  document.getElementById('k-conf').textContent = pe.length;
+  document.getElementById('k-pagos').textContent = pagos + '/' + pe.length;
   document.getElementById('k-arrec').textContent = valor ? (pagos * valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '—';
-  document.getElementById('k-gar').textContent = garrafas.length;
+  document.getElementById('kpi-pagos').classList.toggle('hidden', !temRateio);
+  document.getElementById('kpi-arrec').classList.toggle('hidden', !valor);
+  document.getElementById('k-gar').textContent = ge.length;
   document.getElementById('k-lit').textContent = (Math.round(litros * 100) / 100).toLocaleString('pt-BR');
+  document.getElementById('ct-parts').textContent = pe.length || '';
+  document.getElementById('ct-gar').textContent = ge.length || '';
+  document.getElementById('visao-titulo').textContent = 'Visão geral · ' + ED;
 }
 function biBars(elId, data) {
   var el = document.getElementById(elId);
@@ -478,14 +649,15 @@ function biConta(lista, chave) {
     .sort(function (a, b) { return b.value - a.value; });
 }
 function renderBI() {
+  var pe = partsEd(), ge = garrafasEd();
   // linha acumulada de confirmações
   var porDia = {};
-  parts.forEach(function (p) { var d = String(p.criado_em).slice(0, 10); porDia[d] = (porDia[d] || 0) + 1; });
+  pe.forEach(function (p) { var d = String(p.criado_em).slice(0, 10); porDia[d] = (porDia[d] || 0) + 1; });
   var dias = Object.keys(porDia).sort();
   var acum = [], t = 0;
   dias.forEach(function (d) { t += porDia[d]; acum.push({ dia: d, total: t }); });
   var el = document.getElementById('bi-linha');
-  if (!acum.length) { el.innerHTML = '<div class="bi-empty">Sem dados.</div>'; }
+  if (!acum.length) { el.innerHTML = '<div class="bi-empty">Ninguém confirmou presença nesta edição ainda.</div>'; }
   else {
     var W = 760, H = 160, P = 30;
     var maxY = acum[acum.length - 1].total;
@@ -512,47 +684,52 @@ function renderBI() {
       '</svg>';
   }
   // funil do rateio (cores de status, com rótulo e ícone — nunca só cor)
-  var nPag = parts.filter(function (p) { return p.pago; }).length;
-  var nAna = parts.filter(function (p) { return !p.pago && p.comprovante_url; }).length;
-  var nPen = parts.length - nPag - nAna;
-  var tot = Math.max(1, parts.length);
   var valor = Number(cfg.valor_rateio || 0);
-  document.getElementById('bi-rateio').innerHTML =
-    '<div class="bi-stack">' +
-    (nPag ? '<i style="background:#2E7D4F;flex:' + nPag + '" title="Pagos: ' + nPag + '"></i>' : '') +
-    (nAna ? '<i style="background:#B8922A;flex:' + nAna + '" title="Comprovante em análise: ' + nAna + '"></i>' : '') +
-    (nPen ? '<i style="background:#D9CDBB;flex:' + nPen + '" title="Pendentes: ' + nPen + '"></i>' : '') +
-    '</div>' +
-    '<div class="bi-leg">' +
-    '<span><span class="bi-dot" style="background:#2E7D4F"></span>✓ Pagos <b>' + nPag + '</b></span>' +
-    '<span><span class="bi-dot" style="background:#B8922A"></span>⏳ Em análise <b>' + nAna + '</b></span>' +
-    '<span><span class="bi-dot" style="background:#D9CDBB"></span>— Pendentes <b>' + nPen + '</b></span>' +
-    '</div>' +
-    (valor ? '<div class="bi-leg" style="margin-top:6px"><span>Arrecadado <b>' + (nPag * valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) + '</b> de <b>' + (tot * valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) + '</b> (' + Math.round(nPag / tot * 100) + '%)</span></div>' : '');
+  var mostraRateio = !!valor || pe.some(function (p) { return p.pago || p.comprovante_url; });
+  document.getElementById('bi-rateio-card').classList.toggle('hidden', !mostraRateio);
+  if (mostraRateio) {
+    var nPag = pe.filter(function (p) { return p.pago; }).length;
+    var nAna = pe.filter(function (p) { return !p.pago && p.comprovante_url; }).length;
+    var nPen = pe.length - nPag - nAna;
+    var tot = Math.max(1, pe.length);
+    document.getElementById('bi-rateio').innerHTML =
+      '<div class="bi-stack">' +
+      (nPag ? '<i style="background:#2E7D4F;flex:' + nPag + '" title="Pagos: ' + nPag + '"></i>' : '') +
+      (nAna ? '<i style="background:#B8922A;flex:' + nAna + '" title="Comprovante em análise: ' + nAna + '"></i>' : '') +
+      (nPen ? '<i style="background:#D9CDBB;flex:' + nPen + '" title="Pendentes: ' + nPen + '"></i>' : '') +
+      '</div>' +
+      '<div class="bi-leg">' +
+      '<span><span class="bi-dot" style="background:#2E7D4F"></span>✓ Pagos <b>' + nPag + '</b></span>' +
+      '<span><span class="bi-dot" style="background:#B8922A"></span>⏳ Em análise <b>' + nAna + '</b></span>' +
+      '<span><span class="bi-dot" style="background:#D9CDBB"></span>— Pendentes <b>' + nPen + '</b></span>' +
+      '</div>' +
+      (valor ? '<div class="bi-leg" style="margin-top:6px"><span>Arrecadado <b>' + (nPag * valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) + '</b> de <b>' + (tot * valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) + '</b> (' + Math.round(nPag / tot * 100) + '%)</span></div>' : '');
+  }
   // confrarias (multi-pertencimento conta em cada uma)
   var porConf = {};
-  parts.forEach(function (p) { (p.confrarias || []).forEach(function (s) { porConf[s] = (porConf[s] || 0) + 1; }); });
+  pe.forEach(function (p) { (p.confrarias || []).forEach(function (s) { porConf[s] = (porConf[s] || 0) + 1; }); });
   biBars('bi-confrarias', Object.keys(porConf).map(function (s) {
     return { label: CONFRARIAS[s] || s, value: porConf[s] };
   }).sort(function (a, b) { return b.value - a.value; }));
   // vinhos
-  biBars('bi-tipos', biConta(garrafas, 'tipo'));
+  biBars('bi-tipos', biConta(ge, 'tipo'));
   var FLAGS = { 'França': '🇫🇷', 'Itália': '🇮🇹', 'Espanha': '🇪🇸', 'Portugal': '🇵🇹', 'Chile': '🇨🇱', 'Argentina': '🇦🇷', 'Brasil': '🇧🇷', 'Uruguai': '🇺🇾', 'Estados Unidos': '🇺🇸', 'Alemanha': '🇩🇪' };
-  biBars('bi-paises', biConta(garrafas, 'pais').map(function (d) {
+  biBars('bi-paises', biConta(ge, 'pais').map(function (d) {
     return { label: (FLAGS[d.label] ? FLAGS[d.label] + ' ' : '') + d.label, value: d.value };
   }));
-  biBars('bi-formatos', biConta(garrafas, 'formato'));
+  biBars('bi-formatos', biConta(ge, 'formato'));
 }
 function renderParts() {
   var q = (document.getElementById('p-busca').value || '').toLowerCase();
   var fc = document.getElementById('p-conf').value;
   var fp = document.getElementById('p-pago').value;
   var body = document.getElementById('p-body'); body.innerHTML = '';
+  var pe = partsEd(), ge = garrafasEd();
   var shown = 0;
   var temGarrafa = {};
-  garrafas.forEach(function (g) { (g.membros || []).forEach(function (n) { temGarrafa[n] = true; }); });
+  ge.forEach(function (g) { (g.membros || []).forEach(function (n) { temGarrafa[n] = true; }); });
   var fg = document.getElementById('p-garrafa').value;
-  parts.forEach(function (p) {
+  pe.forEach(function (p) {
     if (q && p.nome.toLowerCase().indexOf(q) < 0) return;
     if (fc && (p.confrarias || []).indexOf(fc) < 0) return;
     if (fp === 'sim' && !p.pago) return;
@@ -566,7 +743,7 @@ function renderParts() {
     var sit = (temGarrafa[p.nome] ? '🍾<span style="color:var(--ok)">✓</span>' : '🍾<span style="color:var(--warn)">✗</span>') + ' &nbsp;' +
       (p.pago ? '💰<span style="color:var(--ok)">✓</span>' : (p.comprovante_url ? '💰<span title="comprovante enviado">⏳</span>' : '💰<span style="color:var(--warn)">✗</span>'));
     tr.innerHTML =
-      '<td><strong>' + esc(p.nome) + '</strong>' +
+      '<td><strong>' + esc(p.nome) + '</strong>' + (p.trofeus ? ' ' + '🏆'.repeat(p.trofeus) : '') +
       (p.aprovado ? '' : ' <span title="aguardando aprovação de um presidente" style="color:var(--warn);cursor:help">🛡️⏳</span>') + '</td>' +
       '<td style="white-space:nowrap;font-size:13px">' + sit + '</td>' +
       '<td>' + (zap ? '<a href="https://wa.me/55' + zap.replace(/^55/, '') + '" target="_blank">' + esc(p.whatsapp) + '</a>' : '') + '</td>' +
@@ -576,16 +753,18 @@ function renderParts() {
       '<td>' + (p.comprovante_url ? '<a href="' + esc(p.comprovante_url) + '" target="_blank">ver</a>' : '—') + '</td>' +
       '<td><button class="pill ' + (p.pago ? 'ok' : 'no') + '"' + (p.comprovante_url && !p.pago ? ' style="background:#B8922A;color:#fff"' : '') + ' onclick="togglePago(\'' + p.id + '\',' + !p.pago + ')">' + (p.pago ? '✓ Pago' : (p.comprovante_url ? 'Confirmar' : 'Pendente')) + '</button></td>' +
       '<td style="white-space:nowrap">' +
-      (!p.pago && zap ? '<a class="zap" target="_blank" href="' + zapCobranca(p) + '">💬 Cobrar</a><br>' : '') +
+      (!p.pago && zap && Number(cfg.valor_rateio || 0) ? '<a class="zap" target="_blank" href="' + zapCobranca(p) + '">💬 Cobrar</a><br>' : '') +
       (!temGarrafa[p.nome] && zap ? '<a class="zap" target="_blank" href="' + zapGarrafa(p) + '">🍾 Vinho</a><br>' : '') +
       '<button class="del" onclick="removeP(\'' + p.id + '\',\'' + esc(p.nome).replace(/'/g, "\\'") + '\')">remover</button></td>';
     body.appendChild(tr);
   });
-  document.getElementById('p-filtros').textContent = '— ' + shown + ' de ' + parts.length;
+  document.getElementById('p-filtros').textContent = '— ' + shown + ' de ' + pe.length + ' · edição ' + ED;
 }
 function renderGarrafas() {
   var body = document.getElementById('g-body'); body.innerHTML = '';
-  garrafas.forEach(function (g) {
+  var ge = garrafasEd();
+  if (!ge.length) { body.innerHTML = '<tr><td colspan="11" style="color:var(--ink-lt)">Nenhuma garrafa nesta edição ainda.</td></tr>'; return; }
+  ge.forEach(function (g) {
     var tr = document.createElement('tr');
     tr.innerHTML = '<td><strong>' + esc(g.vinho) + '</strong></td><td>' + esc(g.produtor || '') + '</td><td>' + esc(g.regiao || '') + '</td><td>' + esc(g.safra || '') + '</td>' +
       '<td>' + esc(g.tipo || '') + '</td><td>' + esc(g.pais || '') + '</td>' +
@@ -600,14 +779,14 @@ function zapCobranca(p) {
   var nome = p.nome.split(' ')[0];
   var valor = cfg && cfg.valor_rateio ? Number(cfg.valor_rateio).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'o valor do rateio';
   var msg = 'Olá, ' + nome + '! 🍷 Tudo pronto para a Confra das Confras — falta só o rateio do churrasco: *' + valor + '*. ' +
-    'Pague por Pix em 30 segundos pelo seu painel (QR code e copia-e-cola prontos):\n\nhttps://lulidias.com/confras/?id=' + p.id + '\n\n' +
-    'O comprovante você envia ali mesmo. Até 18 de novembro! 🥂';
+    'Pague por Pix em 30 segundos pelo seu painel (QR code e copia-e-cola prontos):\n\nhttps://confradasconfras.com/?id=' + p.id + '\n\n' +
+    'O comprovante você envia ali mesmo. 🥂';
   return 'https://wa.me/' + zapNum(p) + '?text=' + encodeURIComponent(msg);
 }
 function zapGarrafa(p) {
   var nome = p.nome.split(' ')[0];
   var msg = 'Olá, ' + nome + '! 🍷 Sua presença na Confra das Confras está confirmada, mas ainda não vi sua garrafa na mesa! ' +
-    'Registre o vinho que você vai levar (mínimo 1,5 L — uma Magnum) pelo seu painel:\n\nhttps://lulidias.com/confras/?id=' + p.id + '\n\n' +
+    'Registre o vinho que você vai levar (mínimo 1,5 L — uma Magnum) pelo seu painel:\n\nhttps://confradasconfras.com/?id=' + p.id + '\n\n' +
     'A carta da festa está crescendo — vem ver o que os confrades já colocaram. 🥂';
   return 'https://wa.me/' + zapNum(p) + '?text=' + encodeURIComponent(msg);
 }
@@ -649,14 +828,14 @@ function setFoto(id) {
     .catch(function (e) { toast(e.message, true); });
 }
 function exportCSV() {
-  var rows = [['Nome', 'WhatsApp', 'Email', 'Confrarias', 'Pago', 'Obs']];
-  parts.forEach(function (p) {
-    rows.push([p.nome, p.whatsapp, p.email || '', (p.confrarias || []).map(function (c) { return CONFRARIAS[c] || c; }).join(' / '), p.pago ? 'sim' : 'não', p.obs || '']);
+  var rows = [['Nome', 'WhatsApp', 'Email', 'Confrarias', 'Edição', 'Pago', 'Obs']];
+  partsEd().forEach(function (p) {
+    rows.push([p.nome, p.whatsapp, p.email || '', (p.confrarias || []).map(function (c) { return CONFRARIAS[c] || c; }).join(' / '), p.edicao_confirmada || 2026, p.pago ? 'sim' : 'não', p.obs || '']);
   });
   var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\n');
   var a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = 'confra-das-confras-participantes.csv'; a.click();
+  a.download = 'confra-das-confras-' + ED + '-participantes.csv'; a.click();
 }
 
 if (TOKEN) {
