@@ -276,6 +276,13 @@ async function processaFila() {
     .order("criado_em").limit(25);
   let ok = 0, err = 0;
   for (const row of fila ?? []) {
+    // 06/12/2026, ordem do Luli: NENHUM e-mail automático para confrades até segunda ordem.
+    // Só passa o aviso de aprovação ao presidente da confraria (fluxo de entrada da WTT).
+    const PERMITIDOS = new Set(["aprovacao"]);
+    if (!PERMITIDOS.has(row.tipo)) {
+      await sb.from("confras_emails").update({ status: "suprimido" }).eq("id", row.id).eq("status", "pendente");
+      continue;
+    }
     // reserva a linha ANTES de enviar: se outra execução já reservou, pula.
     // (fecha a janela que permitia reenvio do mesmo e-mail)
     const { data: claim } = await sb.from("confras_emails")
