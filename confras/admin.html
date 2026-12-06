@@ -236,7 +236,11 @@ a{color:var(--wine-md)}
       </label>
       <button class="btn ghost" style="padding:7px 14px" onclick="copiaLinkPesquisa()">Copiar o link</button>
     </div>
-    <div id="sat-numeros" style="font-family:Didot,'Playfair Display',serif;font-size:26px;color:var(--gold);margin-bottom:14px"></div>
+    <div style="display:flex;gap:14px;align-items:stretch;flex-wrap:wrap;margin-bottom:18px">
+      <div class="kpi" style="min-width:170px"><div class="n" id="sat-final">—</div><div class="k">nota final</div></div>
+      <div class="kpi" style="min-width:170px"><div class="n" id="sat-total">—</div><div class="k">respostas</div></div>
+    </div>
+    <div id="sat-numeros" class="hidden"></div>
     <div id="sat-notas"></div>
     <div id="sat-textos" style="margin-top:18px"></div>
   </div>
@@ -477,8 +481,14 @@ function carregarPesquisa() {
   rpc('confras_pesquisa_resumo', { p_token: TOKEN }).then(function (r) {
     document.getElementById('sat-aberta').checked = !!r.aberta;
     document.getElementById('ct-sat').textContent = r.total || '';
-    document.getElementById('sat-numeros').textContent =
-      r.total + (r.total === 1 ? ' resposta' : ' respostas');
+    document.getElementById('sat-total').textContent = r.total;
+    // nota final = média de todas as notas de satisfação (a pergunta de 2027 mede intenção, fica fora)
+    var somaN = 0, somaV = 0;
+    (r.notas || []).forEach(function (n) {
+      if (n.bloco === '2027' || n.media == null || !n.n) return;
+      somaN += n.n; somaV += (+n.media) * n.n;
+    });
+    document.getElementById('sat-final').textContent = somaN ? (somaV / somaN).toFixed(1).replace('.', ',') : '—';
     if (!r.total) {
       document.getElementById('sat-notas').innerHTML =
         '<p style="font-size:13px;color:var(--ink-lt)">Ninguém respondeu ainda. O link é <a href="https://confradasconfras.com/pesquisa" target="_blank">confradasconfras.com/pesquisa</a> — só funciona com a pesquisa aberta.</p>';
