@@ -1,7 +1,7 @@
 {
   "totals": {
     "restaurants": 1127,
-    "hotels": 197,
+    "hotels": 198,
     "markets": 29,
     "cities": 223,
     "lojaVinho": 2,
@@ -19,7 +19,7 @@
     "countries": 42,
     "totalStars": 73,
     "totalKeys": 71,
-    "total": 1368,
+    "total": 1369,
     "michelin": 92,
     "keysEntries": 46
   },
@@ -136,7 +136,7 @@
     },
     "chile": {
       "restaurants": 16,
-      "hotels": 4,
+      "hotels": 5,
       "markets": 0,
       "cities": 1,
       "lojaVinho": 0,
