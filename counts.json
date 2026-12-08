@@ -1,7 +1,7 @@
 {
   "totals": {
-    "restaurants": 1126,
-    "hotels": 196,
+    "restaurants": 1127,
+    "hotels": 197,
     "markets": 29,
     "cities": 223,
     "lojaVinho": 2,
@@ -19,7 +19,7 @@
     "countries": 42,
     "totalStars": 73,
     "totalKeys": 71,
-    "total": 1366,
+    "total": 1368,
     "michelin": 92,
     "keysEntries": 46
   },
@@ -136,7 +136,7 @@
     },
     "chile": {
       "restaurants": 16,
-      "hotels": 3,
+      "hotels": 4,
       "markets": 0,
       "cities": 1,
       "lojaVinho": 0,
@@ -927,7 +927,7 @@
       "keysEntries": 1
     },
     "brasil": {
-      "restaurants": 551,
+      "restaurants": 552,
       "hotels": 76,
       "markets": 4,
       "cities": 61,
@@ -993,7 +993,7 @@
       "keysEntries": 3
     },
     "brasil-sudeste": {
-      "restaurants": 333,
+      "restaurants": 334,
       "hotels": 39,
       "markets": 0,
       "cities": 26,
@@ -1099,7 +1099,7 @@
       "cities": 6
     },
     "São Paulo": {
-      "restaurants": 538,
+      "restaurants": 540,
       "hotels": 46,
       "cities": 38
     },
