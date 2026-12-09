@@ -1,6 +1,6 @@
 {
   "totals": {
-    "restaurants": 1127,
+    "restaurants": 1131,
     "hotels": 198,
     "markets": 29,
     "cities": 223,
@@ -19,7 +19,7 @@
     "countries": 42,
     "totalStars": 73,
     "totalKeys": 71,
-    "total": 1369,
+    "total": 1373,
     "michelin": 92,
     "keysEntries": 46
   },
@@ -135,7 +135,7 @@
       "keysEntries": 0
     },
     "chile": {
-      "restaurants": 16,
+      "restaurants": 20,
       "hotels": 5,
       "markets": 0,
       "cities": 1,
