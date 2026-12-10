@@ -151,8 +151,8 @@ function telaReveal(i, gs) {
 }
 function telaRanking(rk) {
   if (!rk || !rk.length) return '<div class="k">Melhor Vinho · Magnum Fest 2026</div><div class="marca" style="font-size:clamp(34px,4.4vw,66px)">O RANKING</div><div class="cat-sub">Nenhum voto registrado.</div>';
-  var lista = rk.slice(0, 12), niv = 0, ult = null;
-  lista.forEach(function (g) { if (g.votos !== ult) { niv++; ult = g.votos; } g.pos = niv; });   // empatados dividem a posição, como no pódio
+  var lista = rk.slice(0, 12);
+  lista.forEach(function (g, i) { g.pos = i + 1; });   // empate em pontos já vem resolvido pela safra mais antiga
   return '<div class="k">Melhor Vinho · Magnum Fest 2026</div>' +
     '<div class="marca" style="font-size:clamp(34px,4.4vw,66px)">O RANKING</div>' +
     '<div class="rk">' + lista.map(function (g, i) {
@@ -161,14 +161,13 @@ function telaRanking(rk) {
     }).join('') + '</div>';
 }
 // agrupa o ranking (ordenado por votos) nas 3 primeiras posições; empatados dividem a posição
+function anoSafra(s) { var m = String(s || '').match(/\d{4}/) || String(s || '').match(/\d{2}/); return m ? (m[0].length === 2 ? 2000 + Number(m[0]) : Number(m[0])) : 9999; }
+// empate em pontos: ganha a safra mais antiga (Luli, 10/12/2026)
+function ordemPodio(a, b) { return (Number(b.votos) - Number(a.votos)) || (anoSafra(a.safra) - anoSafra(b.safra)); }
+// pódio: os 3 primeiros pela soma dos pontos; sem posição dividida
 function podio(rk) {
-  var pos = [[], [], []], nivel = -1, ult = null;
-  (rk || []).forEach(function (g) {
-    if (!g.votos) return;
-    if (g.votos !== ult) { nivel++; ult = g.votos; }
-    if (nivel < 3) pos[nivel].push(g);
-  });
-  return pos;
+  var c = (rk || []).filter(function (g) { return g.votos > 0; });
+  return [c[0] ? [c[0]] : [], c[1] ? [c[1]] : [], c[2] ? [c[2]] : []];
 }
 function telaFim() {
   return EMBLEMA + '<div class="k">Obrigado, confrades</div>' +
@@ -228,7 +227,7 @@ function carregar(rows) {
     var rk = (rows || []).filter(function (r) { return r.categoria === 'Melhor Vinho'; }).map(function (r) {
       var extra = fotos[r.garrafa_id] || {};
       return { vinho: r.vinho, safra: r.safra, formato: r.formato, membros: r.membros, votos: Number(r.votos), foto_url: extra.foto_url, pais: extra.pais };
-    }).sort(function (a, b) { return b.votos - a.votos; });
+    }).sort(ordemPodio);
     document.getElementById('gate').classList.add('hidden');
     document.getElementById('dica').classList.remove('hidden');
     montar(rk);
@@ -243,7 +242,7 @@ function demo() {
     vinhosAll = v || [];
     var rk = vinhosAll.map(function (g) {
       return { vinho: g.vinho, safra: g.safra, formato: g.formato, membros: g.membros || [], votos: Math.floor(Math.random() * 40), pais: g.pais, foto_url: g.foto_url || '' };
-    }).sort(function (a, b) { return b.votos - a.votos; });
+    }).sort(ordemPodio);
     montar(rk);
   });
 }

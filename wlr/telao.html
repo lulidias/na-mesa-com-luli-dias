@@ -111,6 +111,7 @@ function entrar() {
   }).catch(function () { alert('Token inválido'); });
 }
 
+function anoSafra(s) { var m = String(s || '').match(/\d{4}/) || String(s || '').match(/\d{2}/); return m ? (m[0].length === 2 ? 2000 + Number(m[0]) : Number(m[0])) : 9999; }
 function tick() {
   Promise.all([
     rpc('wlr_admin_resultados', { p_token: TOKEN }),
@@ -124,12 +125,11 @@ function tick() {
     document.getElementById('s-garrafas').textContent = (res[3] || []).length || '–';
 
     var itens = rows.filter(function (r) { return r.categoria === 'Melhor Vinho'; })
-      .sort(function (a, b) { return Number(b.votos) - Number(a.votos); });
+      .sort(function (a, b) { return (Number(b.votos) - Number(a.votos)) || (anoSafra(a.safra) - anoSafra(b.safra)); });
     var grid = document.getElementById('grid');
     document.getElementById('empty').classList.toggle('hidden', itens.length > 0);
     var max = itens.length ? Number(itens[0].votos) : 0;
-    var niv = 0, ult = null;
-    itens.forEach(function (r) { if (Number(r.votos) !== ult) { niv++; ult = Number(r.votos); } r.pos = niv; });
+    itens.forEach(function (r, i) { r.pos = i + 1; });   // empate em pontos: safra mais antiga na frente
     grid.innerHTML = itens.slice(0, 8).map(function (r, i) {
       var v = Number(r.votos), pct = max ? Math.round(v / max * 100) : 0;
       return '<div class="row' + (r.pos <= 3 ? ' pod' : '') + '"><span class="p">' + r.pos + 'º</span>' +

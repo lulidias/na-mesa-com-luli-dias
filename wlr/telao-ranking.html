@@ -64,12 +64,13 @@ function rpc(fn, args) {
     .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error((d && d.message) || 'erro'); return d; }); });
 }
 function aviso(t){ var a=document.getElementById('aviso'); a.textContent=t; a.classList.toggle('hidden', !t); }
+function anoSafra(s) { var m = String(s || '').match(/\d{4}/) || String(s || '').match(/\d{2}/); return m ? (m[0].length === 2 ? 2000 + Number(m[0]) : Number(m[0])) : 9999; }
 function monta(rows){
-  var lista=(rows||[]).filter(function(r){return r.categoria==='Melhor Vinho';}).sort(function(a,b){return Number(b.votos)-Number(a.votos);});
+  var lista=(rows||[]).filter(function(r){return r.categoria==='Melhor Vinho';}).sort(function(a,b){return (Number(b.votos)-Number(a.votos))||(anoSafra(a.safra)-anoSafra(b.safra));});
   if(!lista.length){ document.getElementById('palco').innerHTML=''; aviso('A urna ainda não recebeu votos.'); return; }
   aviso('');
   var max=Number(lista[0].votos)||1;
-  var niv=0, ult=null; lista.forEach(function(r){ if(Number(r.votos)!==ult){niv++;ult=Number(r.votos);} r.pos=niv; });
+  lista.forEach(function(r,i){ r.pos=i+1; });   // empate em pontos: safra mais antiga na frente
   var topo=lista.slice(0,3), resto=lista.slice(3,10);
   document.getElementById('palco').innerHTML='<div class="cat"><h2>Melhor Vinho · os mais votados</h2>'+
     topo.map(function(c,i){
