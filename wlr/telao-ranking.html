@@ -44,7 +44,7 @@ body{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wi
   <img class="mf-logo" src="img/magnumfest-logo-branca.png" alt="Magnum Fest Licínio Dias">
   <div class="mf-filete"></div>
   <div class="mf-cena">O veredicto dos confrades</div>
-  <div class="exemplo hidden" id="exemplo">Exemplo · votos fictícios</div>
+  <div class="exemplo hidden" id="exemplo">Exemplo · pontos fictícios</div>
 </div>
 <div class="palco" id="palco"></div>
 <div class="aviso hidden" id="aviso"></div>
@@ -75,7 +75,7 @@ function monta(rows){
     topo.map(function(c,i){
       var v=Number(c.votos);
       return '<div class="camp"><span class="vn"><span class="pos">'+c.pos+'º</span>'+esc(c.vinho)+(c.safra?' <small>'+esc(c.safra)+'</small>':'')+'</span>'+
-        '<span class="vt">'+v+' voto'+(v===1?'':'s')+'</span>'+
+        '<span class="vt">'+v+' ponto'+(v===1?'':'s')+'</span>'+
         '<span class="quem">'+esc((c.membros||[]).join(' · '))+'</span></div>';
     }).join('')+
     '<div class="resto">'+resto.map(function(r,i){

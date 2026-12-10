@@ -37,7 +37,7 @@ input{width:100%;padding:15px;border:1px solid rgba(255,255,255,.6);background:r
   <img src="../img/magnumfest-logo-branca.png" alt="Magnum Fest Licínio Dias" style="width:220px;height:auto;display:block;margin:0 auto 14px">
   <div class="k">Magnum Fest Licínio Dias · 2026</div>
   <h1>A URNA</h1>
-  <div class="sub" id="sub">Escolha o melhor vinho da noite — você pode mudar enquanto a urna estiver aberta.</div>
+  <div class="sub" id="sub">Escolha os seus 3 melhores vinhos, em ordem — você pode mudar enquanto a urna estiver aberta.</div>
 </div>
 
 <div class="box">
@@ -134,7 +134,7 @@ function carrega() {
       return;
     }
     meuNome = eu.nome;
-    document.getElementById('sub').textContent = T('Olá, {n}! Escolha o melhor vinho da noite — pode mudar enquanto a urna estiver aberta.', { n: meuNome.split(' ')[0] });
+    document.getElementById('sub').textContent = T('Olá, {n}! Escolha os seus 3 melhores vinhos, em ordem — pode mudar enquanto a urna estiver aberta.', { n: meuNome.split(' ')[0] });
     document.getElementById('ident').classList.add('hidden');
     rpc('wlr_meus_votos', { p_participante: meuId }).then(function (votos) {
       var meus = {};
@@ -153,21 +153,25 @@ function mostraUrna(cats, vinhos, meus) {
             esc(g.vinho) + (g.safra ? ' ' + esc(g.safra) : '') + ' — ' + esc(g.membros.join(', ')) + '</option>';
         }).join('');
         return '<div class="card"><h2>' + esc(c.nome) + '</h2>' +
-          (c.tipo_filtro ? '<div class="ct">' + esc(T('só {t} concorrem', { t: T(c.tipo_filtro + 's').toLowerCase() })) + '</div>' : '<div class="ct">' + T('todos os vinhos concorrem') + '</div>') +
-          '<select data-cat="' + c.id + '" onchange="votar(this)">' + opts + '</select>' +
+          '<div class="ct">' + esc(T('todos os vinhos concorrem · {p}', { p: T(['3 pontos', '2 pontos', '1 ponto'][c.ordem - 1] || '') })) + '</div>' +
+          '<select data-cat="' + c.id + '" data-atual="' + (meus[c.id] || '') + '" onchange="votar(this)">' + opts + '</select>' +
           '<div class="voted" id="v-' + c.id + '">' + (meus[c.id] ? '✓ Voto registrado' : '') + '</div></div>';
       }).join('');
 }
 
 function votar(sel) {
   if (!sel.value) return;
+  // o mesmo vinho não pode ocupar duas posições
+  var repetido = [].some.call(document.querySelectorAll('#urna select'), function (o) { return o !== sel && o.value === sel.value; });
+  if (repetido) { toast(T('Você já escolheu este vinho em outra posição'), true); sel.value = sel.dataset.atual || ''; return; }
   if (DEMO) { document.getElementById('v-' + sel.dataset.cat).textContent = '✓ Voto registrado'; toast(T('Demonstração — nenhum voto foi registrado.')); return; }
   rpc('wlr_votar', { p_participante: meuId, p_categoria: sel.dataset.cat, p_garrafa: sel.value })
     .then(function () {
+      sel.dataset.atual = sel.value;
       document.getElementById('v-' + sel.dataset.cat).textContent = '✓ Voto registrado';
       toast('Voto registrado! 🗳️');
     })
-    .catch(function (e) { toast(e.message, true); });
+    .catch(function (e) { toast(T(e.message), true); sel.value = sel.dataset.atual || ''; });
 }
 
 carrega();

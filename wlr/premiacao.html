@@ -121,7 +121,7 @@ function telaCapa() {
     '<div class="cat-sub">Os melhores vinhos da festa, eleitos pelos confrades.</div>';
 }
 var POS = ['1º LUGAR', '2º LUGAR', '3º LUGAR'];
-function votosTxt(n) { return n + ' voto' + (n == 1 ? '' : 's'); }
+function votosTxt(n) { return n + ' ponto' + (n == 1 ? '' : 's'); }   // votos em 3 posições: 3, 2 e 1 ponto
 function telaSuspense(i) {
   var sub = i === 0 ? 'O melhor vinho da Magnum Fest 2026' : (vinhosAll.length + ' garrafas na disputa');
   return '<div class="taca">' + TROFEU + '</div><div class="k">Melhor Vinho · Magnum Fest 2026</div>' +
@@ -242,7 +242,7 @@ function demo() {
   rpc('wlr_revelacao_vinhos', { p_token: TOKEN }).then(function (v) {
     vinhosAll = v || [];
     var rk = vinhosAll.map(function (g) {
-      return { vinho: g.vinho, safra: g.safra, formato: g.formato, membros: g.membros || [], votos: Math.floor(Math.random() * 14), pais: g.pais, foto_url: g.foto_url || '' };
+      return { vinho: g.vinho, safra: g.safra, formato: g.formato, membros: g.membros || [], votos: Math.floor(Math.random() * 40), pais: g.pais, foto_url: g.foto_url || '' };
     }).sort(function (a, b) { return b.votos - a.votos; });
     montar(rk);
   });

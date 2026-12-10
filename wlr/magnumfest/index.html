@@ -562,7 +562,7 @@ body.fechado .confraria-btn{display:none}
   <div style="max-width:1000px;margin:0 auto;text-align:center">
     <div class="sec-kicker" style="color:var(--gold-lt)">No dia da festa</div>
     <h2 class="sec-title" style="color:var(--cream)">A grande votação</h2>
-    <p class="sec-sub" style="color:rgba(255,255,255,.85)">Durante a festa, cada confrade vota pelo celular no melhor vinho da noite. O resultado sai no telão.</p>
+    <p class="sec-sub" style="color:rgba(255,255,255,.85)">Durante a festa, cada confrade vota pelo celular nos seus 3 melhores vinhos: o 1º vale 3 pontos, o 2º vale 2 e o 3º vale 1. O resultado sai no telão.</p>
     <div id="teaser-cats" style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px"></div>
     <div class="orn" style="margin-top:34px"><span class="l"></span><span class="d"></span><span class="r"></span></div>
     <p class="it" style="font-size:18px;color:var(--gold-lt);margin-top:6px">Melhor Vinho: 1º, 2º e 3º lugar levam a sua placa.</p>
@@ -745,7 +745,7 @@ function modoFesta() {
     html = '<div class="fh-t">É hoje! 🥂</div><div class="fh-sub">' + esc(eventoHora()) + ' · ' + esc(localTxt()) + '</div>' +
       '<a class="cta" href="#rsvp">Abrir meu painel</a>';
   } else if (fase === 'urna') {
-    html = '<div class="fh-t">🗳️ A urna está aberta</div><div class="fh-sub">Escolha o melhor vinho da noite — você pode mudar enquanto a urna estiver aberta.</div>' +
+    html = '<div class="fh-t">🗳️ A urna está aberta</div><div class="fh-sub">Escolha os seus 3 melhores vinhos, em ordem — você pode mudar enquanto a urna estiver aberta.</div>' +
       '<a class="cta" href="../votar/" style="font-size:14px;padding:18px 46px">Votar agora</a>';
   } else if (fase === 'apuracao') {
     html = '<div class="fh-t">🏆 A urna está fechada</div><div class="fh-sub">Os votos estão sendo apurados — olhos no telão. 👀</div>';
@@ -1547,7 +1547,7 @@ function renderResultados() {
     d.innerHTML = '<div class="cn">Melhor Vinho</div>' + pod.map(function (r) {
       return '<div class="row"><div><span class="med">' + r.pos + 'º</span><span class="w">' + esc(r.vinho) +
         (r.safra ? ' <span style="color:var(--gold)">' + esc(r.safra) + '</span>' : '') + '</span></div>' +
-        '<span class="v">' + (r.votos > 1 ? T('{n} votos', { n: r.votos }) : T('1 voto')) + '</span>' +
+        '<span class="v">' + (r.votos > 1 ? T('{n} pontos', { n: r.votos }) : T('1 ponto')) + '</span>' +
         '<div class="mm">' + esc(T('Trazido por {n}', { n: (r.membros || []).join(', ') })) + '</div></div>';
     }).join('');
     box.appendChild(d);
@@ -1580,9 +1580,7 @@ function renderTeaser() {
   if (cfg && (cfg.votacao_aberta || cfg.resultados_publicos)) { sec.classList.add('hidden'); return; }
   sec.classList.remove('hidden');
   var box = document.getElementById('teaser-cats'); box.innerHTML = '';
-  catsCache.slice().sort(function (a, b) { return (a.tipo_filtro ? 1 : 0) - (b.tipo_filtro ? 1 : 0); }).forEach(function (c) {
-    var el = document.createElement('div'); el.innerHTML = placaSVG(c.nome, c.tipo_filtro); box.appendChild(el);
-  });
+  var el = document.createElement('div'); el.innerHTML = placaSVG('Melhor Vinho', null); box.appendChild(el);   // uma placa: Melhor Vinho (1º, 2º e 3º)
 }
 function renderCardapio() {
   if (!cfg) return;

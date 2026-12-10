@@ -58,7 +58,7 @@ body{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wi
   <div class="clock" id="clock"></div>
   <div class="top">
     <img src="img/magnumfest-logo-branca.png" alt="Magnum Fest Licínio Dias">
-    <div><h1>Apuração<br>ao vivo</h1><div class="sub">O melhor vinho da festa, eleito pelos confrades</div></div>
+    <div><h1>Apuração<br>ao vivo</h1><div class="sub">Cada confrade vota em 3 vinhos: 1º vale 3 pontos, 2º vale 2, 3º vale 1</div></div>
   </div>
   <div id="qr-votar" class="hidden" style="position:fixed;right:26px;top:70px;background:#fff;padding:14px 14px 8px;text-align:center;border:2px solid #FFFFFF;z-index:50">
     <canvas id="qr-canvas" width="190" height="190"></canvas>
@@ -135,7 +135,7 @@ function tick() {
       return '<div class="row' + (r.pos <= 3 ? ' pod' : '') + '"><span class="p">' + r.pos + 'º</span>' +
         '<span><div class="w">' + esc(r.vinho) + (r.safra ? ' <small>' + esc(r.safra) + '</small>' : '') + '</div>' +
         '<div class="who">' + esc((r.membros || []).join(' · ')) + '</div></span>' +
-        '<span class="v">' + v + ' voto' + (v === 1 ? '' : 's') + '</span>' +
+        '<span class="v">' + v + ' ponto' + (v === 1 ? '' : 's') + '</span>' +
         '<span></span><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
     }).join('');
   }).catch(function () { });

@@ -199,7 +199,7 @@
     // ── votação / resultados
     'No dia da festa': ['El día de la fiesta', 'On the day'],
     'A grande votação': ['La gran votación', 'The big vote'],
-    'Durante a festa, cada confrade vota pelo celular no melhor vinho da noite. O resultado sai no telão.': ['Durante la fiesta, cada cofrade vota desde el móvil por el mejor vino de la noche. El resultado sale en la pantalla.', 'During the party, every member votes by phone for the best wine of the night. Results go up on the big screen.'],
+    'Durante a festa, cada confrade vota pelo celular nos seus 3 melhores vinhos: o 1º vale 3 pontos, o 2º vale 2 e o 3º vale 1. O resultado sai no telão.': ['Durante la fiesta, cada cofrade vota desde el móvil por sus 3 mejores vinos: el 1.º vale 3 puntos, el 2.º 2 y el 3.º 1. El resultado sale en la pantalla.', 'During the party, every member votes by phone for their top 3 wines: 1st is worth 3 points, 2nd 2 and 3rd 1. Results go up on the big screen.'],
     'Melhor Vinho: 1º, 2º e 3º lugar levam a sua placa.': ['Mejor Vino: 1.º, 2.º y 3.º puesto se llevan su placa.', 'Best Wine: 1st, 2nd and 3rd place each take home a plaque.'],
     'A disputa': ['La competición', 'The contest'],
     'O prêmio de cada vencedor': ['El premio de cada ganador', "Each winner's prize"],
@@ -212,11 +212,15 @@
     'BRANCO': ['BLANCO', 'WHITE'], 'ESPUMANTE': ['ESPUMOSO', 'SPARKLING'], 'ROSÉ': ['ROSADO', 'ROSÉ'],
     'FORTIFICADO': ['GENEROSO', 'FORTIFIED'],
     '{n} votos': ['{n} votos', '{n} votes'], '1 voto': ['1 voto', '1 vote'],
+    'todos os vinhos concorrem · {p}': ['todos los vinos compiten · {p}', 'all wines compete · {p}'],
+    '3 pontos': ['3 puntos', '3 points'], '2 pontos': ['2 puntos', '2 points'],
+    'Você já escolheu este vinho em outra posição': ['Ya elegiste este vino en otra posición', 'You already picked this wine in another position'],
+    '{n} pontos': ['{n} puntos', '{n} points'], '1 ponto': ['1 punto', '1 point'],
     'Trazido por {n}': ['Traído por {n}', 'Brought by {n}'],
     'É hoje! 🥂': ['¡Es hoy! 🥂', "It's today! 🥂"],
     'Abrir meu painel': ['Abrir mi panel', 'Open my panel'],
     '🗳️ A urna está aberta': ['🗳️ La urna está abierta', '🗳️ Voting is open'],
-    'Escolha o melhor vinho da noite — você pode mudar enquanto a urna estiver aberta.': ['Elige el mejor vino de la noche: puedes cambiarlo mientras la urna esté abierta.', 'Pick the best wine of the night — you can change it while voting is open.'],
+    'Escolha os seus 3 melhores vinhos, em ordem — você pode mudar enquanto a urna estiver aberta.': ['Elige tus 3 mejores vinos, en orden: puedes cambiarlo mientras la urna esté abierta.', 'Pick your top 3 wines, in order — you can change them while voting is open.'],
     'Votar agora': ['Votar ahora', 'Vote now'],
     '🏆 A urna está fechada': ['🏆 La urna está cerrada', '🏆 Voting is closed'],
     'Os votos estão sendo apurados — olhos no telão. 👀': ['Se están contando los votos: atentos a la pantalla. 👀', 'Votes are being counted — watch the big screen. 👀'],
@@ -644,7 +648,7 @@
     'Parabéns, campeão! Poste nos grupos — troféu é para ser exibido. 🏆': ['¡Felicidades, campeón! Publícalo en los grupos: los trofeos se lucen. 🏆', 'Congratulations, champion! Post it in the groups — trophies are meant to be shown off. 🏆'],
     'Abra pelo botão "Cartão do meu prêmio" no seu painel. 🏆': ['Ábrelo con el botón "Tarjeta de mi premio" en tu panel. 🏆', 'Open it from the "My award card" button in your panel. 🏆'],
     'Nenhum prêmio no seu nome desta vez — fica para a próxima Magnum Fest. 🥂': ['Ningún premio a tu nombre esta vez: queda para la próxima Magnum Fest. 🥂', 'No award for you this time — maybe at the next Magnum Fest. 🥂'],
-    'Olá, {n}! Escolha o melhor vinho da noite — pode mudar enquanto a urna estiver aberta.': ['¡Hola, {n}! Elige el mejor vino de la noche: puedes cambiarlo mientras la urna esté abierta.', 'Hi, {n}! Pick the best wine of the night — you can change it while voting is open.'],
+    'Olá, {n}! Escolha os seus 3 melhores vinhos, em ordem — pode mudar enquanto a urna estiver aberta.': ['¡Hola, {n}! Elige tus 3 mejores vinos, en orden: puedes cambiarlo mientras la urna esté abierta.', 'Hi, {n}! Pick your top 3 wines, in order — you can change them while voting is open.'],
     '✓ Imagem copiada! Agora é só Cmd+V (colar) na conversa do WhatsApp.': ['✓ ¡Imagen copiada! Ahora solo pega (Cmd+V) en la conversación de WhatsApp.', '✓ Image copied! Now just paste (Cmd+V) into the WhatsApp chat.']
   };
 
