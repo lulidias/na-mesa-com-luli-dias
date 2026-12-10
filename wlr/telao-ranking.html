@@ -19,7 +19,8 @@ body{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wi
 .mf-filete{width:120px;height:1.5px;background:var(--rosa);margin:12px auto 10px}
 .mf-cena{font-weight:600;font-size:clamp(15px,1.3vw,22px);letter-spacing:7px;text-transform:uppercase;color:var(--cream)}
 .exemplo{display:inline-block;margin-top:8px;padding:4px 14px;border:1px solid var(--rosa);color:var(--rosa);font-size:12px;letter-spacing:.3em;text-transform:uppercase}
-.palco{position:absolute;inset:215px 3vw 30px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(14px,1.6vw,26px)}
+.palco{position:absolute;inset:clamp(230px,31vh,330px) clamp(200px,calc(14vw + 70px),320px) 30px clamp(200px,calc(14vw + 70px),320px);display:grid;grid-template-columns:1fr;gap:clamp(14px,1.6vw,26px)}
+.pos{font-weight:300;color:var(--rosa);margin-right:10px}
 .cat{border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.18);padding:clamp(14px,1.6vh,24px) clamp(16px,1.6vw,26px);display:flex;flex-direction:column;min-height:0}
 .cat h2{font-size:clamp(13px,1.15vw,19px);letter-spacing:5px;text-transform:uppercase;color:var(--rosa);font-weight:700;margin-bottom:10px}
 .camp{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
@@ -56,7 +57,7 @@ var KEY = 'sb_publishable_EwpsjtLlSrPhSJfrJG6Qvw_qUtE0aL5';
 var P = new URLSearchParams(location.search);
 var TOKEN = P.get('t') || localStorage.getItem('wlr_admin_token') || '';
 var DEMO = P.get('demo') === '1';
-var ORDEM = ['Melhor Vinho', 'Melhor Tinto', 'Melhor Branco', 'Melhor Espumante'];
+// Luli, 10/12/2026: só Melhor Vinho — 1º, 2º e 3º lugar pelos votos.
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function rpc(fn, args) {
   return fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}) })
@@ -64,38 +65,25 @@ function rpc(fn, args) {
 }
 function aviso(t){ var a=document.getElementById('aviso'); a.textContent=t; a.classList.toggle('hidden', !t); }
 function monta(rows){
-  var cats={}, ordem=[];
-  (rows||[]).forEach(function(r){
-    if(!cats[r.categoria]){cats[r.categoria]=[];ordem.push(r.categoria);}
-    cats[r.categoria].push(r);
-  });
-  ordem.sort(function(a,b){
-    var ia=ORDEM.indexOf(a), ib=ORDEM.indexOf(b);
-    return (ia<0?99:ia)-(ib<0?99:ib);
-  });
-  if(!ordem.length){ document.getElementById('palco').innerHTML=''; aviso('A urna ainda não recebeu votos.'); return; }
+  var lista=(rows||[]).filter(function(r){return r.categoria==='Melhor Vinho';}).sort(function(a,b){return Number(b.votos)-Number(a.votos);});
+  if(!lista.length){ document.getElementById('palco').innerHTML=''; aviso('A urna ainda não recebeu votos.'); return; }
   aviso('');
-  var palco=document.getElementById('palco');
-  palco.innerHTML=ordem.slice(0,4).map(function(cat){
-    var lista=cats[cat].slice().sort(function(a,b){return Number(b.votos)-Number(a.votos);});
-    var max=Number(lista[0].votos)||1;
-    var campeoes=lista.filter(function(r){return Number(r.votos)===max;});
-    var resto=lista.filter(function(r){return Number(r.votos)<max;}).slice(0,5);
-    var empate=campeoes.length>1;
-    return '<div class="cat"><h2>'+esc(cat)+(empate?' · Empate':'')+'</h2>'+
-      campeoes.map(function(c){
-        var v=Number(c.votos);
-        return '<div class="camp"><span class="vn">'+esc(c.vinho)+(c.safra?' <small>'+esc(c.safra)+'</small>':'')+'</span>'+
-          '<span class="vt">'+v+' voto'+(v===1?'':'s')+'</span>'+
-          '<span class="quem">'+esc((c.membros||[]).join(' · '))+'</span></div>';
-      }).join('')+
-      '<div class="resto">'+resto.map(function(r){
-        var pct=Math.max(6,Math.round(Number(r.votos)/max*100));
-        return '<div class="row"><span class="lb">'+esc(r.vinho)+(r.safra?' '+esc(r.safra):'')+'</span>'+
-          '<span class="trilho"><span class="barra" data-w="'+pct+'"></span></span>'+
-          '<span class="vl">'+r.votos+'</span></div>';
-      }).join('')+'</div></div>';
-  }).join('');
+  var max=Number(lista[0].votos)||1;
+  var niv=0, ult=null; lista.forEach(function(r){ if(Number(r.votos)!==ult){niv++;ult=Number(r.votos);} r.pos=niv; });
+  var topo=lista.slice(0,3), resto=lista.slice(3,10);
+  document.getElementById('palco').innerHTML='<div class="cat"><h2>Melhor Vinho · os mais votados</h2>'+
+    topo.map(function(c,i){
+      var v=Number(c.votos);
+      return '<div class="camp"><span class="vn"><span class="pos">'+c.pos+'º</span>'+esc(c.vinho)+(c.safra?' <small>'+esc(c.safra)+'</small>':'')+'</span>'+
+        '<span class="vt">'+v+' voto'+(v===1?'':'s')+'</span>'+
+        '<span class="quem">'+esc((c.membros||[]).join(' · '))+'</span></div>';
+    }).join('')+
+    '<div class="resto">'+resto.map(function(r,i){
+      var pct=Math.max(6,Math.round(Number(r.votos)/max*100));
+      return '<div class="row"><span class="lb">'+r.pos+'º '+esc(r.vinho)+(r.safra?' '+esc(r.safra):'')+'</span>'+
+        '<span class="trilho"><span class="barra" data-w="'+pct+'"></span></span>'+
+        '<span class="vl">'+r.votos+'</span></div>';
+    }).join('')+'</div></div>';
   requestAnimationFrame(function(){requestAnimationFrame(function(){
     [].forEach.call(document.querySelectorAll('.barra'),function(b){b.style.width=b.getAttribute('data-w')+'%';});
   });});
@@ -110,11 +98,8 @@ function carrega(){
 function demo(){
   document.getElementById('exemplo').classList.remove('hidden');
   rpc('wlr_revelacao_vinhos', { p_token: TOKEN }).then(function(vinhos){
-    var rows=[];
-    ORDEM.forEach(function(cat){
-      var tipo={'Melhor Tinto':'Tinto','Melhor Branco':'Branco','Melhor Espumante':'Espumante'}[cat];
-      var cands=(vinhos||[]).filter(function(g){return !tipo||g.tipo===tipo;}).slice().sort(function(){return Math.random()-.5;}).slice(0,6);
-      cands.forEach(function(g,i){ rows.push({categoria:cat, vinho:g.vinho, safra:g.safra, membros:g.membros, votos:Math.max(1,14-i*2-Math.floor(Math.random()*2))}); });
+    var rows=(vinhos||[]).slice().sort(function(){return Math.random()-.5;}).map(function(g,i){
+      return {categoria:'Melhor Vinho', vinho:g.vinho, safra:g.safra, membros:g.membros, votos:Math.max(1,16-i*2+Math.floor(Math.random()*2))};
     });
     monta(rows);
   }).catch(function(){ aviso('Abra pelo telão giratório (telao-giro.html) com o token do organizador.'); });

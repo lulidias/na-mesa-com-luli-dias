@@ -37,7 +37,7 @@ input{width:100%;padding:15px;border:1px solid rgba(255,255,255,.6);background:r
   <img src="../img/magnumfest-logo-branca.png" alt="Magnum Fest Licínio Dias" style="width:220px;height:auto;display:block;margin:0 auto 14px">
   <div class="k">Magnum Fest Licínio Dias · 2026</div>
   <h1>A URNA</h1>
-  <div class="sub" id="sub">Um voto por categoria — você pode mudar enquanto a urna estiver aberta.</div>
+  <div class="sub" id="sub">Escolha o melhor vinho da noite — você pode mudar enquanto a urna estiver aberta.</div>
 </div>
 
 <div class="box">
@@ -134,7 +134,7 @@ function carrega() {
       return;
     }
     meuNome = eu.nome;
-    document.getElementById('sub').textContent = T('Olá, {n}! Um voto por categoria — pode mudar enquanto a urna estiver aberta.', { n: meuNome.split(' ')[0] });
+    document.getElementById('sub').textContent = T('Olá, {n}! Escolha o melhor vinho da noite — pode mudar enquanto a urna estiver aberta.', { n: meuNome.split(' ')[0] });
     document.getElementById('ident').classList.add('hidden');
     rpc('wlr_meus_votos', { p_participante: meuId }).then(function (votos) {
       var meus = {};

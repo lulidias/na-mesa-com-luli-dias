@@ -199,8 +199,8 @@
     // ── votação / resultados
     'No dia da festa': ['El día de la fiesta', 'On the day'],
     'A grande votação': ['La gran votación', 'The big vote'],
-    'Durante a festa, cada confrade vota pelo celular nos melhores vinhos da mesa — um voto por categoria. O resultado sai no telão.': ['Durante la fiesta, cada cofrade vota desde el móvil por los mejores vinos de la mesa, un voto por categoría. El resultado sale en la pantalla.', 'During the party, every member votes by phone for the best wines on the table — one vote per category. Results go up on the big screen.'],
-    'Um vencedor por categoria — cada um leva a sua placa. 🏆': ['Un ganador por categoría: cada uno se lleva su placa. 🏆', 'One winner per category — each takes home a plaque. 🏆'],
+    'Durante a festa, cada confrade vota pelo celular no melhor vinho da noite. O resultado sai no telão.': ['Durante la fiesta, cada cofrade vota desde el móvil por el mejor vino de la noche. El resultado sale en la pantalla.', 'During the party, every member votes by phone for the best wine of the night. Results go up on the big screen.'],
+    'Melhor Vinho: 1º, 2º e 3º lugar levam a sua placa.': ['Mejor Vino: 1.º, 2.º y 3.º puesto se llevan su placa.', 'Best Wine: 1st, 2nd and 3rd place each take home a plaque.'],
     'A disputa': ['La competición', 'The contest'],
     'O prêmio de cada vencedor': ['El premio de cada ganador', "Each winner's prize"],
     'O veredicto': ['El veredicto', 'The verdict'],
@@ -216,7 +216,7 @@
     'É hoje! 🥂': ['¡Es hoy! 🥂', "It's today! 🥂"],
     'Abrir meu painel': ['Abrir mi panel', 'Open my panel'],
     '🗳️ A urna está aberta': ['🗳️ La urna está abierta', '🗳️ Voting is open'],
-    'Um voto por categoria — você pode mudar enquanto a urna estiver aberta.': ['Un voto por categoría: puedes cambiarlo mientras la urna esté abierta.', 'One vote per category — you can change it while voting is open.'],
+    'Escolha o melhor vinho da noite — você pode mudar enquanto a urna estiver aberta.': ['Elige el mejor vino de la noche: puedes cambiarlo mientras la urna esté abierta.', 'Pick the best wine of the night — you can change it while voting is open.'],
     'Votar agora': ['Votar ahora', 'Vote now'],
     '🏆 A urna está fechada': ['🏆 La urna está cerrada', '🏆 Voting is closed'],
     'Os votos estão sendo apurados — olhos no telão. 👀': ['Se están contando los votos: atentos a la pantalla. 👀', 'Votes are being counted — watch the big screen. 👀'],
@@ -644,7 +644,7 @@
     'Parabéns, campeão! Poste nos grupos — troféu é para ser exibido. 🏆': ['¡Felicidades, campeón! Publícalo en los grupos: los trofeos se lucen. 🏆', 'Congratulations, champion! Post it in the groups — trophies are meant to be shown off. 🏆'],
     'Abra pelo botão "Cartão do meu prêmio" no seu painel. 🏆': ['Ábrelo con el botón "Tarjeta de mi premio" en tu panel. 🏆', 'Open it from the "My award card" button in your panel. 🏆'],
     'Nenhum prêmio no seu nome desta vez — fica para a próxima Magnum Fest. 🥂': ['Ningún premio a tu nombre esta vez: queda para la próxima Magnum Fest. 🥂', 'No award for you this time — maybe at the next Magnum Fest. 🥂'],
-    'Olá, {n}! Um voto por categoria — pode mudar enquanto a urna estiver aberta.': ['¡Hola, {n}! Un voto por categoría: puedes cambiarlo mientras la urna esté abierta.', 'Hi, {n}! One vote per category — you can change it while voting is open.'],
+    'Olá, {n}! Escolha o melhor vinho da noite — pode mudar enquanto a urna estiver aberta.': ['¡Hola, {n}! Elige el mejor vino de la noche: puedes cambiarlo mientras la urna esté abierta.', 'Hi, {n}! Pick the best wine of the night — you can change it while voting is open.'],
     '✓ Imagem copiada! Agora é só Cmd+V (colar) na conversa do WhatsApp.': ['✓ ¡Imagen copiada! Ahora solo pega (Cmd+V) en la conversación de WhatsApp.', '✓ Image copied! Now just paste (Cmd+V) into the WhatsApp chat.']
   };
 

@@ -562,10 +562,10 @@ body.fechado .confraria-btn{display:none}
   <div style="max-width:1000px;margin:0 auto;text-align:center">
     <div class="sec-kicker" style="color:var(--gold-lt)">No dia da festa</div>
     <h2 class="sec-title" style="color:var(--cream)">A grande votação</h2>
-    <p class="sec-sub" style="color:rgba(255,255,255,.85)">Durante a festa, cada confrade vota pelo celular nos melhores vinhos da mesa — um voto por categoria. O resultado sai no telão.</p>
+    <p class="sec-sub" style="color:rgba(255,255,255,.85)">Durante a festa, cada confrade vota pelo celular no melhor vinho da noite. O resultado sai no telão.</p>
     <div id="teaser-cats" style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px"></div>
     <div class="orn" style="margin-top:34px"><span class="l"></span><span class="d"></span><span class="r"></span></div>
-    <p class="it" style="font-size:18px;color:var(--gold-lt);margin-top:6px">Um vencedor por categoria — cada um leva a sua placa. 🏆</p>
+    <p class="it" style="font-size:18px;color:var(--gold-lt);margin-top:6px">Melhor Vinho: 1º, 2º e 3º lugar levam a sua placa.</p>
   </div>
 </section>
 
@@ -745,7 +745,7 @@ function modoFesta() {
     html = '<div class="fh-t">É hoje! 🥂</div><div class="fh-sub">' + esc(eventoHora()) + ' · ' + esc(localTxt()) + '</div>' +
       '<a class="cta" href="#rsvp">Abrir meu painel</a>';
   } else if (fase === 'urna') {
-    html = '<div class="fh-t">🗳️ A urna está aberta</div><div class="fh-sub">Um voto por categoria — você pode mudar enquanto a urna estiver aberta.</div>' +
+    html = '<div class="fh-t">🗳️ A urna está aberta</div><div class="fh-sub">Escolha o melhor vinho da noite — você pode mudar enquanto a urna estiver aberta.</div>' +
       '<a class="cta" href="../votar/" style="font-size:14px;padding:18px 46px">Votar agora</a>';
   } else if (fase === 'apuracao') {
     html = '<div class="fh-t">🏆 A urna está fechada</div><div class="fh-sub">Os votos estão sendo apurados — olhos no telão. 👀</div>';
@@ -1418,19 +1418,26 @@ function setFiltro(tipo, valor) {
   if (tipo === 'ordem') fOrdem = valor;
   renderConfirmados();
 }
+// pódio do Melhor Vinho: as 3 primeiras faixas de votos (empatados dividem a posição) — Luli, 10/12/2026
+function podioMV(rows) {
+  var out = [], nivel = -1, ult = null;
+  (rows || []).filter(function (r) { return r.categoria === 'Melhor Vinho' && Number(r.votos) > 0; })
+    .sort(function (a, b) { return Number(b.votos) - Number(a.votos); })
+    .forEach(function (r) {
+      var v = Number(r.votos);
+      if (v !== ult) { nivel++; ult = v; }
+      if (nivel < 3) out.push(Object.assign({}, r, { pos: nivel + 1, categoria: 'Melhor Vinho · ' + (nivel + 1) + 'º lugar' }));
+    });
+  return out;
+}
 var vencedoresPorNome = {}, vencedoresCarregados = false, catsCache = [];
 function loadVencedores() {
   if (!cfg || !cfg.resultados_publicos || vencedoresCarregados) return;
   vencedoresCarregados = true;
   rpc('wlr_resultados').then(function (rows) {
-    var vistos = {};
-    (rows || []).forEach(function (r) {
-      if (vistos[r.categoria_id]) return;
-      vistos[r.categoria_id] = true;
-      var cat = null;
-      catsCache.forEach(function (c) { if (c.id === r.categoria_id) cat = c; });
+    podioMV(rows).forEach(function (r) {
       (r.membros || []).forEach(function (n) {
-        (vencedoresPorNome[n] = vencedoresPorNome[n] || []).push({ categoria: r.categoria, tf: cat ? cat.tipo_filtro : null });
+        (vencedoresPorNome[n] = vencedoresPorNome[n] || []).push({ categoria: r.categoria, tf: null, pos: r.pos });
       });
     });
     renderConfirmados(); atualizaPremioBtn();
@@ -1534,20 +1541,16 @@ function renderResultados() {
     if (!rows || !rows.length) { sec.classList.add('hidden'); return; }
     sec.classList.remove('hidden');
     var box = document.getElementById('podios'); box.innerHTML = '';
-    var porCat = {}, ordem = [];
-    rows.forEach(function (r) {
-      if (!porCat[r.categoria_id]) { porCat[r.categoria_id] = { nome: r.categoria, itens: [] }; ordem.push(r.categoria_id); }
-      porCat[r.categoria_id].itens.push(r);
-    });
-    ordem.forEach(function (cid) {
-      var c = porCat[cid], r = c.itens[0];
-      var d = document.createElement('div'); d.className = 'podium';
-      d.innerHTML = '<div class="cn">' + esc(c.nome) + '</div><div class="row"><div><span class="med">🏆</span><span class="w">' + esc(r.vinho) +
+    var pod = podioMV(rows);
+    if (!pod.length) { sec.classList.add('hidden'); return; }
+    var d = document.createElement('div'); d.className = 'podium';
+    d.innerHTML = '<div class="cn">Melhor Vinho</div>' + pod.map(function (r) {
+      return '<div class="row"><div><span class="med">' + r.pos + 'º</span><span class="w">' + esc(r.vinho) +
         (r.safra ? ' <span style="color:var(--gold)">' + esc(r.safra) + '</span>' : '') + '</span></div>' +
         '<span class="v">' + (r.votos > 1 ? T('{n} votos', { n: r.votos }) : T('1 voto')) + '</span>' +
         '<div class="mm">' + esc(T('Trazido por {n}', { n: (r.membros || []).join(', ') })) + '</div></div>';
-      box.appendChild(d);
-    });
+    }).join('');
+    box.appendChild(d);
   }).catch(function () { sec.classList.add('hidden'); });
 }
 

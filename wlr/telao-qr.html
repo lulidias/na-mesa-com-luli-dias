@@ -34,7 +34,7 @@ body{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wi
 </div>
 <div class="qrbox"><canvas id="qr"></canvas></div>
 <div class="aponte">Aponte a câmera e vote</div>
-<div class="prazo" id="prazo">Um voto por categoria · Vinho, Tinto, Branco e Espumante</div>
+<div class="prazo" id="prazo">Escolha o melhor vinho da noite</div>
 <canvas id="poeira"></canvas>
 <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
 <script>
@@ -49,7 +49,7 @@ fetch(SB + '/rest/v1/wlr_config_publica?select=urna_fecha_em', { headers: { 'api
     var f = rows && rows[0] && rows[0].urna_fecha_em;
     if (!f) return;
     var h = new Date(f).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Recife' }).replace(':', 'h');
-    document.getElementById('prazo').textContent = 'Um voto por categoria — a urna fecha às ' + h;
+    document.getElementById('prazo').textContent = 'Escolha o melhor vinho da noite — a urna fecha às ' + h;
   }).catch(function () {});
 (function(){
   var c=document.getElementById('poeira'),x=c.getContext('2d'),pts=[];

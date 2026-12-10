@@ -15,7 +15,7 @@ if (/(^|\.)lulidias\.com$/.test(location.hostname)) location.replace('https://wi
 html,body{height:100%;overflow:hidden}
 body{background:#fff;font-family:'Montserrat',sans-serif}
 .palco{position:absolute;inset:0;background:#fff;padding:14px 16px;border-bottom:8px solid var(--wine-lt)}
-.pagina{position:absolute;inset:10px 12px 18px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:1fr 1fr;gap:4px 8px;visibility:hidden}
+.pagina{position:absolute;inset:10px clamp(200px,calc(14vw + 64px),310px) 18px 12px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:1fr 1fr;gap:4px 8px;visibility:hidden}
 .pagina.on{visibility:visible}
 .pagina.on .card{opacity:0;animation:pop .65s cubic-bezier(.2,.7,.3,1) both}
 .pagina.on .card:nth-child(1){animation-delay:0.05s}

@@ -39,6 +39,19 @@ canvas{max-width:min(92vw,460px);height:auto}
 <script src="i18n.js"></script>
 <script>
 'use strict';
+// pódio do Melhor Vinho: as 3 primeiras faixas de votos (empatados dividem a posição) — Luli, 10/12/2026
+function podioMV(rows) {
+  var out = [], nivel = -1, ult = null;
+  (rows || []).filter(function (r) { return r.categoria === 'Melhor Vinho' && Number(r.votos) > 0; })
+    .sort(function (a, b) { return Number(b.votos) - Number(a.votos); })
+    .forEach(function (r) {
+      var v = Number(r.votos);
+      if (v !== ult) { nivel++; ult = v; }
+      if (nivel < 3) out.push(Object.assign({}, r, { pos: nivel + 1, categoria: 'Melhor Vinho · ' + (nivel + 1) + 'º lugar' }));
+    });
+  return out;
+}
+
 var SB = 'https://saotncritqxuchsvvnzi.supabase.co';
 var KEY = 'sb_publishable_EwpsjtLlSrPhSJfrJG6Qvw_qUtE0aL5';
 var params = new URLSearchParams(location.search);
@@ -82,12 +95,12 @@ function desenha(p) {
   x.fillText('2026', CX + 5, 410);
   try { x.letterSpacing = '0px'; } catch (e) { }
   // troféu + categoria
-  x.font = '400 74px serif'; x.fillText('🏆', CX, 468);
+  x.font = '400 70px serif'; x.fillText('🏆', CX, 486);
   x.fillStyle = '#6C214C';
   try { x.letterSpacing = '6px'; } catch (e) { }
   var cat = T(p.categoria).toUpperCase();
-  var linhas = cat.length > 18 ? [cat.replace(' DA FESTA', ''), 'DA FESTA'] : [cat];
-  var cy = linhas.length === 2 ? 552 : 576;
+  var linhas = cat.indexOf(' · ') > 0 ? cat.split(' · ') : (cat.length > 18 ? [cat.replace(' DA FESTA', ''), 'DA FESTA'] : [cat]);
+  var cy = linhas.length === 2 ? 566 : 590;
   linhas.forEach(function (l, i) {
     var tam = 56;
     x.font = '800 ' + tam + 'px Montserrat';
@@ -180,8 +193,8 @@ Promise.all([
   document.fonts.load('500 27px Montserrat')
 ]).then(function () {
   if (params.get('demo')) {
-    premios = [{ categoria: 'Melhor Vinho', vinho: 'Château Cos d\'Estournel', safra: '1991', formato: 'Magnum', membros: ['Marco Filho'] },
-               { categoria: 'Melhor Tinto', vinho: 'Insignia', safra: '2006', formato: 'Magnum', membros: ['João Loyo'] }];
+    premios = [{ categoria: 'Melhor Vinho · 1º lugar', vinho: 'Château Cos d\'Estournel', safra: '1991', formato: 'Magnum', membros: ['Marco Filho'] },
+               { categoria: 'Melhor Vinho · 2º lugar', vinho: 'Insignia', safra: '2006', formato: 'Magnum', membros: ['João Loyo'] }];
     mostra(0); document.title = 'pronto'; return;
   }
   if (!meuId) { falha('Abra pelo botão "Cartão do meu prêmio" no seu painel. 🏆'); return; }
@@ -189,10 +202,7 @@ Promise.all([
     var eu = res[0] && res[0][0];
     var rows = res[1] || [];
     if (!eu) { falha('Não encontramos o seu cadastro — abra pelo seu painel.'); return; }
-    var vistos = {};
-    rows.forEach(function (r) {
-      if (vistos[r.categoria_id]) return;
-      vistos[r.categoria_id] = true;
+    podioMV(rows).forEach(function (r) {
       if ((r.membros || []).indexOf(eu.nome) >= 0) {
         premios.push({ categoria: r.categoria, vinho: r.vinho, safra: r.safra, formato: r.formato, membros: r.membros });
       }

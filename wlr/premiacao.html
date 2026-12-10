@@ -50,7 +50,14 @@ body{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wi
 .info .fmt{display:inline-block;border:2px solid rgba(255,255,255,.85);color:var(--gold-lt);font-size:clamp(16px,1.6vw,21px);letter-spacing:3px;text-transform:uppercase;padding:12px 26px;margin-top:22px}
 .info .quem{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(30px,3.2vw,46px);color:var(--gold-lt);margin-top:28px}
 /* ranking final com os votos */
-.rk{width:min(1500px,92vw);display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px;margin-top:26px;text-align:left}
+.emp{display:flex;gap:clamp(24px,3vw,56px);justify-content:center;align-items:flex-end;flex-wrap:wrap;margin-top:28px;padding:0 40px}
+.emp .e{text-align:center;max-width:30vw}
+.emp .e .foto{height:min(40vh,380px);padding:22px 28px}
+.emp .e .foto img{max-width:190px}
+.emp .e .nome{font-weight:800;font-size:clamp(26px,2.6vw,44px);line-height:1.1;margin-top:18px}
+.emp .e .safra{font-weight:300;font-size:clamp(20px,2vw,30px)}
+.emp .e .quem{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,2.2vw,32px);margin-top:8px}
+.rk{width:min(1100px,86vw);display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:26px;text-align:left;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);padding:14px 26px}
 .rk .c{border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);padding:18px 22px}
 .rk h3{font-weight:700;font-size:clamp(16px,1.5vw,21px);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;text-align:center}
 .rk .l{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:clamp(14px,1.3vw,18px)}
@@ -83,8 +90,9 @@ body{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wi
 var SB = 'https://saotncritqxuchsvvnzi.supabase.co';
 var KEY = 'sb_publishable_EwpsjtLlSrPhSJfrJG6Qvw_qUtE0aL5';
 var TOKEN = new URLSearchParams(location.search).get('t') || localStorage.getItem('wlr_admin_token') || '';
-var ORDEM = ['Melhor Espumante', 'Melhor Branco', 'Melhor Tinto', 'Melhor Vinho'];
-var TIPO_CAT = { 'Melhor Espumante': 'Espumante', 'Melhor Branco': 'Branco', 'Melhor Tinto': 'Tinto', 'Melhor Vinho': null };
+// Luli, 10/12/2026: só existe "Melhor Vinho" — o pódio é 3º, 2º e 1º lugar pelos votos.
+// São sempre 9 telas (o controle remoto conta com isso): capa, 3º suspense, 3º, 2º suspense, 2º, 1º suspense, 1º, ranking, fim.
+// Empate numa posição: os vinhos empatados aparecem juntos na mesma tela.
 var vinhosAll = [];
 var FLAGS = {};   // sem bandeiras/emojis (Luli, 24/11/2026)
 var telas = [], passo = -1;
@@ -112,39 +120,55 @@ function telaCapa() {
   return EMBLEMA + '<div class="k">A Premiação · 2026</div>' +
     '<div class="cat-sub">Os melhores vinhos da festa, eleitos pelos confrades.</div>';
 }
-function telaSuspense(cat) {
-  var tipo = TIPO_CAT[cat];
-  var conc = vinhosAll.filter(function (g) { return !tipo || g.tipo === tipo; });
-  var legenda = tipo
-    ? (conc.length === 1 ? 'garrafa concorre a esta placa' : 'garrafas concorrem a esta placa')
-    : 'garrafas concorrem ao grande prêmio';
-  return '<div class="taca">' + TROFEU + '</div><div class="k">A Premiação · Magnum Fest 2026</div>' +
-    '<div class="marca" style="font-size:clamp(38px,5vw,76px)">' + esc(cat.toUpperCase()) + '</div>' +
-    '<div class="conc-big">' + conc.length + '</div>' +
-    '<div class="conc-n">' + legenda + '</div>';
+var POS = ['1º LUGAR', '2º LUGAR', '3º LUGAR'];
+function votosTxt(n) { return n + ' voto' + (n == 1 ? '' : 's'); }
+function telaSuspense(i) {
+  var sub = i === 0 ? 'O melhor vinho da Magnum Fest 2026' : (vinhosAll.length + ' garrafas na disputa');
+  return '<div class="taca">' + TROFEU + '</div><div class="k">Melhor Vinho · Magnum Fest 2026</div>' +
+    '<div class="marca" style="font-size:clamp(60px,8vw,130px)">' + POS[i] + '</div>' +
+    '<div class="cat-sub">' + sub + '<span class="pontos"></span></div>';
 }
-function telaReveal(cat, g, empate) {
-  return '<div class="rev">' +
-    (g.foto_url ? '<div class="foto"><img src="' + esc(g.foto_url) + '"></div>' : '') +
-    '<div class="info">' +
-      '<div class="venceu">' + TROFEU_MINI + '<span>' + esc(cat.toUpperCase()) + (empate ? ' · EMPATE — DOIS CAMPEÕES' : '') + ' · ' + (FLAGS[g.pais] || '') + ' ' + esc(g.pais || '') + '</span></div>' +
-      '<div class="nome">' + esc(g.vinho) + '</div>' +
-      (g.safra ? '<div class="safra">' + esc(g.safra) + '</div>' : '') +
-      '<div class="fmt">' + esc(g.formato) + (g.votos ? ' · ' + g.votos + ' voto' + (g.votos > 1 ? 's' : '') : '') + '</div>' +
-      '<div class="quem">' + esc((g.membros || []).join(' · ')) + '</div>' +
-    '</div></div>';
+function telaReveal(i, gs) {
+  if (!gs || !gs.length) return '<div class="k">Melhor Vinho · ' + POS[i] + '</div><div class="cat-sub">Sem votos suficientes para esta posição.</div>';
+  if (gs.length === 1) {
+    var g = gs[0];
+    return '<div class="rev">' +
+      (g.foto_url ? '<div class="foto"><img src="' + esc(g.foto_url) + '"></div>' : '') +
+      '<div class="info">' +
+        '<div class="venceu">' + TROFEU_MINI + '<span>MELHOR VINHO · ' + POS[i] + '</span></div>' +
+        '<div class="nome">' + esc(g.vinho) + '</div>' +
+        (g.safra ? '<div class="safra">' + esc(g.safra) + '</div>' : '') +
+        '<div class="fmt">' + esc(g.formato || 'Magnum') + (g.votos ? ' · ' + votosTxt(g.votos) : '') + '</div>' +
+        '<div class="quem">' + esc((g.membros || []).join(' · ')) + '</div>' +
+      '</div></div>';
+  }
+  return '<div class="venceu k" style="display:flex;gap:12px;align-items:center;justify-content:center">' + TROFEU_MINI + '<span>MELHOR VINHO · ' + POS[i] + ' · EMPATE</span></div>' +
+    '<div class="emp">' + gs.map(function (g) {
+      return '<div class="e">' + (g.foto_url ? '<div class="foto"><img src="' + esc(g.foto_url) + '"></div>' : '') +
+        '<div class="nome">' + esc(g.vinho) + '</div><div class="safra">' + esc(g.safra || '') + ' · ' + votosTxt(g.votos) + '</div>' +
+        '<div class="quem">' + esc((g.membros || []).join(' · ')) + '</div></div>';
+    }).join('') + '</div>';
 }
 function telaRanking(rk) {
-  var cats = ORDEM.filter(function (c) { return rk[c] && rk[c].length; }).reverse();
-  if (!cats.length) return '';
-  return '<div class="k">A Premiação · Magnum Fest 2026</div>' +
+  if (!rk || !rk.length) return '<div class="k">Melhor Vinho · Magnum Fest 2026</div><div class="marca" style="font-size:clamp(34px,4.4vw,66px)">O RANKING</div><div class="cat-sub">Nenhum voto registrado.</div>';
+  var lista = rk.slice(0, 12), niv = 0, ult = null;
+  lista.forEach(function (g) { if (g.votos !== ult) { niv++; ult = g.votos; } g.pos = niv; });   // empatados dividem a posição, como no pódio
+  return '<div class="k">Melhor Vinho · Magnum Fest 2026</div>' +
     '<div class="marca" style="font-size:clamp(34px,4.4vw,66px)">O RANKING</div>' +
-    '<div class="rk">' + cats.map(function (c) {
-      return '<div class="c"><h3>' + esc(c) + '</h3>' + rk[c].slice(0, 6).map(function (g, i) {
-        return '<div class="l"><span>' + (i + 1) + 'º <b>' + esc(g.vinho) + '</b> ' + esc(g.safra || '') +
-          '<br><span class="q">' + esc((g.membros || []).join(' · ')) + '</span></span><span class="v">' + g.votos + ' voto' + (g.votos == 1 ? '' : 's') + '</span></div>';
-      }).join('') + '</div>';
+    '<div class="rk">' + lista.map(function (g, i) {
+      return '<div class="l"><span>' + g.pos + 'º <b>' + esc(g.vinho) + '</b> ' + esc(g.safra || '') +
+        '<br><span class="q">' + esc((g.membros || []).join(' · ')) + '</span></span><span class="v">' + votosTxt(g.votos) + '</span></div>';
     }).join('') + '</div>';
+}
+// agrupa o ranking (ordenado por votos) nas 3 primeiras posições; empatados dividem a posição
+function podio(rk) {
+  var pos = [[], [], []], nivel = -1, ult = null;
+  (rk || []).forEach(function (g) {
+    if (!g.votos) return;
+    if (g.votos !== ult) { nivel++; ult = g.votos; }
+    if (nivel < 3) pos[nivel].push(g);
+  });
+  return pos;
 }
 function telaFim() {
   return EMBLEMA + '<div class="k">Obrigado, confrades</div>' +
@@ -152,18 +176,15 @@ function telaFim() {
     '<div class="cat-sub">Bordeaux, Borgonha, Barolo… e muitas magnums pela frente.</div>';
 }
 
-function montar(vencedores, ranking) {
+function montar(rk) {
   var palco = document.getElementById('palco');
+  var p = podio(rk);
   telas = [{ html: telaCapa() }];
-  ORDEM.forEach(function (cat) {
-    var gs = vencedores[cat];
-    if (!gs) return;
-    if (!Array.isArray(gs)) gs = [gs];
-    telas.push({ html: telaSuspense(cat) });
-    gs.forEach(function (g) { telas.push({ html: telaReveal(cat, g, gs.length > 1), burst: true }); });
+  [2, 1, 0].forEach(function (i) {
+    telas.push({ html: telaSuspense(i) });
+    telas.push({ html: telaReveal(i, p[i]), burst: !!(p[i] && p[i].length) });
   });
-  var htmlRk = ranking ? telaRanking(ranking) : '';
-  if (htmlRk) telas.push({ html: htmlRk });
+  telas.push({ html: telaRanking(rk) });
   telas.push({ html: telaFim() });
   palco.innerHTML = telas.map(function (t, i) { return '<div class="tela" id="t' + i + '">' + t.html + '</div>'; }).join('');
   passo = -1; avanca(1);
@@ -203,48 +224,27 @@ function carregar(rows) {
   rpc('wlr_revelacao_vinhos', { p_token: TOKEN }).then(function (vinhos) {
     vinhosAll = vinhos || [];
     var fotos = {};
-    (vinhos || []).forEach(function (v) { fotos[v.id] = v; });
-    var vencedores = {}, topo = {}, ranking = {};
-    (rows || []).forEach(function (r) { (ranking[r.categoria] = ranking[r.categoria] || []).push({ vinho: r.vinho, safra: r.safra, membros: r.membros, votos: Number(r.votos) }); });
-    (rows || []).forEach(function (r) {
-      var v = Number(r.votos);
-      if (topo[r.categoria_id] == null) topo[r.categoria_id] = v;   // 1ª linha = máximo (ordem votos desc)
-      if (v < topo[r.categoria_id]) return;                          // empate: TODOS os do topo são campeões
+    vinhosAll.forEach(function (v) { fotos[v.id] = v; });
+    var rk = (rows || []).filter(function (r) { return r.categoria === 'Melhor Vinho'; }).map(function (r) {
       var extra = fotos[r.garrafa_id] || {};
-      (vencedores[r.categoria] = vencedores[r.categoria] || []).push({ vinho: r.vinho, safra: r.safra, formato: r.formato, membros: r.membros, votos: v, foto_url: extra.foto_url, pais: extra.pais });
-    });
+      return { vinho: r.vinho, safra: r.safra, formato: r.formato, membros: r.membros, votos: Number(r.votos), foto_url: extra.foto_url, pais: extra.pais };
+    }).sort(function (a, b) { return b.votos - a.votos; });
     document.getElementById('gate').classList.add('hidden');
     document.getElementById('dica').classList.remove('hidden');
-    montar(vencedores, ranking);
+    montar(rk);
   });
 }
 
-// demonstração sem urna: ?demo=1
+// demonstração sem urna: ?demo=1 — votos sorteados nos vinhos REAIS da carta
 function demo() {
   document.getElementById('gate').classList.add('hidden');
   document.getElementById('dica').classList.remove('hidden');
   rpc('wlr_revelacao_vinhos', { p_token: TOKEN }).then(function (v) {
     vinhosAll = v || [];
-    // demo com vinhos REAIS da carta de agora: um sorteado por tipo
-    function sorteia(tipo) {
-      var cands = vinhosAll.filter(function (g) { return !tipo || g.tipo === tipo; });
-      if (!cands.length) return null;
-      var g = cands[Math.floor(Math.random() * cands.length)];
-      return { vinho: g.vinho, safra: g.safra, formato: g.formato, membros: g.membros || [], votos: 10 + Math.floor(Math.random() * 15), pais: g.pais, foto_url: g.foto_url || '' };
-    }
-    var demo = {
-      'Melhor Espumante': sorteia('Espumante'),
-      'Melhor Branco': sorteia('Branco'),
-      'Melhor Tinto': sorteia('Tinto'),
-      'Melhor Vinho': sorteia(null)
-    };
-    var rkDemo = {};
-    ORDEM.forEach(function (c) {
-      var t = TIPO_CAT[c];
-      rkDemo[c] = vinhosAll.filter(function (g) { return !t || g.tipo === t; }).map(function (g) { return { vinho: g.vinho, safra: g.safra, membros: g.membros || [], votos: Math.floor(Math.random() * 12) }; })
-        .sort(function (a, b) { return b.votos - a.votos; });
-    });
-    montar(demo, rkDemo);
+    var rk = vinhosAll.map(function (g) {
+      return { vinho: g.vinho, safra: g.safra, formato: g.formato, membros: g.membros || [], votos: Math.floor(Math.random() * 14), pais: g.pais, foto_url: g.foto_url || '' };
+    }).sort(function (a, b) { return b.votos - a.votos; });
+    montar(rk);
   });
 }
 if (DEMO && TOKEN) demo();
