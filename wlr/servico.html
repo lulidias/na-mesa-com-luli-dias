@@ -28,10 +28,13 @@ body{background:#fff;color:var(--wine);font-family:'Montserrat',sans-serif}
 .cena.on .info>*:nth-child(5){animation-delay:1.35s}
 .cena.on .info>*:nth-child(6){animation-delay:1.6s}
 @keyframes entraItem{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
-.foto{display:flex;align-items:center;justify-content:center;height:min(64vh,580px)}
+.foto{display:flex;align-items:center;justify-content:center;height:min(60vh,580px);flex:none}
 .foto img{max-height:100%;max-width:340px;display:block}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
-.info{max-width:46vw;text-align:left;height:min(62vh,560px);display:flex;flex-direction:column;justify-content:center}
+.info{max-width:min(46vw,900px);text-align:left;display:flex;flex-direction:column;justify-content:center}
+.info .nome.longo{font-size:clamp(34px,3.3vw,56px)}
+.cena{transform-origin:center center}
+.palco.vinho{padding:0 clamp(210px,15vw,290px)}
 .info .tipo{font-weight:600;font-size:17px;letter-spacing:5px;text-transform:uppercase;color:var(--wine-lt)}
 .info .nome{font-weight:800;font-size:clamp(40px,4.4vw,72px);line-height:1.08;margin-top:14px;color:var(--wine)}
 .info .prod{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,2vw,32px);color:var(--wine-lt);margin-top:6px}
@@ -52,11 +55,6 @@ body{background:#fff;color:var(--wine);font-family:'Montserrat',sans-serif}
 .capa{flex-direction:column;text-align:center;gap:0}
 .capa .t{font-weight:800;font-size:clamp(54px,6vw,104px);letter-spacing:6px;text-transform:uppercase;color:var(--wine)}
 .capa .s{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(26px,2.6vw,42px);color:var(--wine-lt);margin-top:14px}
-.capa .vs{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:26px 64px;margin-top:56px}
-.capa .vs > span{display:flex;white-space:nowrap;align-items:baseline;gap:14px;font-weight:700;font-size:clamp(24px,2.3vw,42px);letter-spacing:3px;text-transform:uppercase;color:var(--wine);text-align:left}
-.capa .vs b{font-weight:300;font-size:1.5em;color:var(--wine-lt)}
-.capa .vs i{display:block;font-style:normal;text-align:left}
-.capa .vs small{display:block;font-weight:500;font-size:.45em;letter-spacing:3px;color:var(--wine-lt);margin-top:4px}
 .fim{flex-direction:column;text-align:center;gap:0}
 .fim canvas{height:min(40vh,400px);width:auto;image-rendering:pixelated;border:3px solid var(--wine-lt);padding:16px;background:#fff}
 .fim .t{font-weight:800;font-size:clamp(40px,4.4vw,76px);letter-spacing:5px;text-transform:uppercase;margin-top:28px}
@@ -113,7 +111,7 @@ function telaVinho(it) {
   return '<div class="foto">' + (g.foto_url ? '<img src="' + esc(g.foto_url) + '">' : GARRAFA_SVG) + '</div>' +
     '<div class="info">' +
       '<div class="tipo">' + esc(origem) + '</div>' +
-      '<div class="nome">' + esc(g.vinho) + '</div>' +
+      '<div class="nome' + (String(g.vinho).length > 28 ? ' longo' : '') + '">' + esc(g.vinho) + '</div>' +
       (prod ? '<div class="prod">' + esc(prod) + '</div>' : '') +
       (g.safra ? '<div class="safra">' + esc(g.safra) + '</div>' : '') +
       '<div class="fmt">' + esc(g.formato || 'Magnum') + (g.litros && !/litro/i.test(g.formato || '') ? ' · ' + litros(g.litros) + ' L' : '') + '</div>' +
@@ -122,8 +120,7 @@ function telaVinho(it) {
     '</div>';
 }
 function telaCapa() {
-  return '<div class="t">O Serviço</div><div class="s">' + seq.length + ' magnums, na ordem em que chegam à mesa</div>' +
-    '<div class="vs">' + SERVICO_VOOS.map(function (v, i) { var n = seq.filter(function (x) { return x.nVoo === i + 1; }).length; return '<span><b>' + (i + 1) + '</b><i>' + esc(v.voo) + '<small>' + n + ' vinho' + (n === 1 ? '' : 's') + '</small></i></span>'; }).join('') + '</div>';
+  return '<div class="t">O Serviço</div><div class="s">' + seq.length + ' magnums, na ordem em que chegam à mesa</div>';
 }
 var REGRAS = ['Cada confrade dá uma nota a cada vinho, de 80 a 100 — só números inteiros.',
   'Pode mudar a nota enquanto a urna estiver aberta.',
@@ -158,11 +155,28 @@ function mostra(n) {
   document.getElementById('qrc').classList.toggle('hidden', !t.it);   // QR no canto em toda tela de vinho
   if (t.it) {
     et.classList.remove('hidden');
-    document.getElementById('e-voo').textContent = t.it.nVoo + 'º voo · ' + t.it.voo;
+    document.getElementById('e-voo').textContent = 'Vinho';
     document.getElementById('e-n').innerHTML = (t.i + 1) + '<small> / ' + seq.length + '</small>';
   } else et.classList.add('hidden');
+  document.getElementById('palco').classList.toggle('vinho', !!t.it);
+  ajusta();
   document.getElementById('prog').style.width = Math.round(passo / (telas.length - 1) * 100) + '%';
 }
+// cada lâmina cabe inteira entre o cabeçalho e o rodapé, em qualquer tamanho de tela: nada se sobrepõe
+function ajusta() {
+  var palco = document.getElementById('palco'), topo = document.querySelector('.top');
+  palco.style.top = (topo.offsetTop + topo.offsetHeight + 24) + 'px';
+  var el = document.getElementById('t' + passo); if (!el) return;
+  el.style.transform = 'none';
+  var cs = getComputedStyle(palco), aw = palco.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ah = palco.clientHeight;
+  var gap = parseFloat(getComputedStyle(el).columnGap) || 0, kids = [].slice.call(el.children), w = 0, h = 0;
+  var linha = getComputedStyle(el).flexDirection === 'row';
+  kids.forEach(function (c) { var r = c.getBoundingClientRect(); if (linha) { w += r.width; h = Math.max(h, c.scrollHeight, r.height); } else { w = Math.max(w, r.width); h += r.height; } });
+  if (linha) w += gap * Math.max(0, kids.length - 1);
+  var k = Math.min(1, aw / w, ah / h) * 0.97;
+  if (k < 0.995) el.style.transform = 'scale(' + k.toFixed(3) + ')';
+}
+window.addEventListener('resize', ajusta);
 function avanca(dir) {
   var novo = Math.max(0, Math.min(telas.length - 1, passo + dir));
   if (novo === passo) return;

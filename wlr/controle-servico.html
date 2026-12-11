@@ -105,7 +105,7 @@ function entrar() {
   var t = document.getElementById('tok').value.trim();
   rpc('wlr_telao_vinhos', { p_token: t }).then(function (rows) {
     ETAPAS = ['Abertura — O Serviço', 'As regras + QR da urna'].concat(servicoSequencia(rows || []).map(function (it, i) {
-      return (i + 1) + '. ' + it.g.vinho + (it.g.safra ? ' ' + it.g.safra : '') + ' · ' + it.voo;
+      return (i + 1) + '. ' + it.g.vinho + (it.g.safra ? ' ' + it.g.safra : '');
     })).concat(['Fim — Agora é votar']);
     return rpc('wlr_servico_get', { p_token: t });
   }).then(function (r) {

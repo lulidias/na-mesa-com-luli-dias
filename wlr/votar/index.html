@@ -183,7 +183,7 @@ function mostraUrna(cats, vinhos, meus) {
       var g = it.g, n = meus[g.id];
       return '<div class="card vn' + (n ? ' ok' : '') + '" id="c-' + g.id + '">' +
         '<div class="vn-n">' + (i + 1) + '</div>' +
-        '<div class="vn-i"><div class="ct">' + esc(it.voo) + '</div><h3>' + esc(g.vinho) + (g.safra ? ' <span>' + esc(g.safra) + '</span>' : '') + '</h3>' +
+        '<div class="vn-i"><h3>' + esc(g.vinho) + (g.safra ? ' <span>' + esc(g.safra) + '</span>' : '') + '</h3>' +
         '<div class="q">' + esc((g.membros || []).join(' · ')) + '</div></div>' +
         '<select data-g="' + g.id + '" data-atual="' + (n || '') + '" onchange="darNota(this)">' + opts(n) + '</select></div>';
     }).join('');
