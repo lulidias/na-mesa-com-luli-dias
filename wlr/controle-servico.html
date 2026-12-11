@@ -79,22 +79,30 @@ function pinta() {
   }).join('');
 }
 
-function mover(dir) {
-  if (ocupado) return;
-  var novo = Math.max(0, Math.min(ETAPAS.length - 1, passo + dir));
-  if (novo === passo) return;
-  ocupado = true;
-  passo = novo; pinta();
-  if (navigator.vibrate) navigator.vibrate(30);
-  rpc('wlr_servico_set', { p_token: TOKEN, p_passo: passo })
+// toque manda: grava um de cada vez, sempre o último passo; a leitura não desfaz um toque recente
+var ultimoToque = 0, enviando = false;
+function grava() {
+  if (enviando) return;
+  enviando = true; var p = passo;
+  rpc('wlr_servico_set', { p_token: TOKEN, p_passo: p })
     .then(function () { document.getElementById('status').textContent = 'tv sincronizada'; })
     .catch(function () { document.getElementById('status').textContent = 'sem conexão — tente de novo'; })
-    .then(function () { ocupado = false; });
+    .then(function () { enviando = false; if (passo !== p) grava(); });
+}
+function podeLer(t0) { return !enviando && Date.now() - ultimoToque > 3000 && ultimoToque < t0; }
+function mover(dir) {
+  var novo = Math.max(0, Math.min(ETAPAS.length - 1, passo + dir));
+  if (novo === passo) return;
+  passo = novo; pinta();
+  if (navigator.vibrate) navigator.vibrate(30);
+  ultimoToque = Date.now(); grava();
 }
 
 function puxa() {
   if (!TOKEN) return;
+  var t0 = Date.now(); if (!podeLer(t0 + 1)) return;
   rpc('wlr_servico_get', { p_token: TOKEN }).then(function (r) {
+    if (!podeLer(t0)) return;
     var alvo = Math.max(0, Math.min(ETAPAS.length - 1, Number(r) || 0));
     if (alvo !== passo) { passo = alvo; pinta(); }
     document.getElementById('status').textContent = 'conectado · etapa ' + (passo + 1) + ' de ' + ETAPAS.length;

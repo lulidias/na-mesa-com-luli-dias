@@ -240,12 +240,23 @@ function avanca(dir) {
   var novo = Math.max(0, Math.min(telas.length - 1, passo + dir));
   if (novo === passo) return;
   mostra(novo, dir > 0);
-  if (TOKEN && FIXO == null) rpc('wlr_revelacao_set', { p_token: TOKEN, p_passo: passo }).catch(function () { });
+  ultimoToque = Date.now(); grava();
 }
+// passo local manda: grava um de cada vez, sempre o último; a leitura do servidor não desfaz um toque recente
+var ultimoToque = 0, enviando = false;
+function grava() {
+  if (enviando || !(TOKEN && FIXO == null)) return;
+  enviando = true; var p = passo;
+  rpc('wlr_revelacao_set', { p_token: TOKEN, p_passo: p }).catch(function () { })
+    .then(function () { enviando = false; if (passo !== p) grava(); });
+}
+function podeLer(t0) { return !enviando && Date.now() - ultimoToque > 3000 && ultimoToque < t0; }
 // sincronização com o controle remoto (celular)
 function sincroniza() {
   if (!TOKEN || !telas.length || FIXO != null) return;
+  var t0 = Date.now(); if (!podeLer(t0 + 1)) return;
   rpc('wlr_revelacao_get', { p_token: TOKEN }).then(function (r) {
+    if (!podeLer(t0)) return;
     var alvo = Math.max(0, Math.min(telas.length - 1, Number(r) || 0));
     if (alvo === passo) return;
     mostra(alvo, alvo > passo);

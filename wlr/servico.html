@@ -177,11 +177,20 @@ function ajusta() {
   if (k < 0.995) el.style.transform = 'scale(' + k.toFixed(3) + ')';
 }
 window.addEventListener('resize', ajusta);
+// passo local manda: grava um de cada vez, sempre o último; a leitura do servidor não desfaz um toque recente
+var ultimoToque = 0, enviando = false;
+function grava() {
+  if (enviando || !(true)) return;
+  enviando = true; var p = passo;
+  rpc('wlr_servico_set', { p_token: TOKEN, p_passo: p }).catch(function () { })
+    .then(function () { enviando = false; if (passo !== p) grava(); });
+}
+function podeLer(t0) { return !enviando && Date.now() - ultimoToque > 3000 && ultimoToque < t0; }
 function avanca(dir) {
   var novo = Math.max(0, Math.min(telas.length - 1, passo + dir));
   if (novo === passo) return;
   mostra(novo);
-  rpc('wlr_servico_set', { p_token: TOKEN, p_passo: passo }).catch(function () { });
+  ultimoToque = Date.now(); grava();
 }
 // quantos confrades já deram nota a cada vinho (só a contagem; a nota fica secreta até a premiação)
 function contagem() {
@@ -197,7 +206,8 @@ function contagem() {
 }
 function sincroniza() {
   if (!telas.length) return;
-  rpc('wlr_servico_get', { p_token: TOKEN }).then(function (r) { mostra(Number(r) || 0); }).catch(function () { });
+  var t0 = Date.now(); if (!podeLer(t0 + 1)) return;
+  rpc('wlr_servico_get', { p_token: TOKEN }).then(function (r) { if (podeLer(t0)) mostra(Number(r) || 0); }).catch(function () { });
 }
 document.addEventListener('keydown', function (e) {
   if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') avanca(1);
