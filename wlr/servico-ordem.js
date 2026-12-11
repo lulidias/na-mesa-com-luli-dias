@@ -9,8 +9,7 @@ var SERVICO_VOOS = [
   { voo: 'Rioja', vinhos: [['Viña Arana Gran Reserva', '2015'], ['Prado Enea Gran Reserva', '2009'], ['Gran Reserva 890', '2010']] },
   { voo: 'Itália', vinhos: [['Il Caberlot', '2008'], ['Brunello di Montalcino', '2015'], ['Barolo Cannubi', '2015']] },
   { voo: 'Douro e Rhône', vinhos: [['Tinta Roriz', '2016'], ['Vinha da Ponte', '2014'], ['Honore', '2015'], ['Hermitage Les Bessards', '2009']] },
-  { voo: 'Napa', vinhos: [['Insignia', '2006'], ['Opus One', '2016']] },
-  { voo: 'Porto', vinhos: [['Fonseca Vintage Port', '1994']] }
+  { voo: 'Napa', vinhos: [['Insignia', '2006'], ['Opus One', '2016']] }
 ];
 // devolve [{voo, nVoo, g}] na ordem de serviço
 function servicoSequencia(carta) {
