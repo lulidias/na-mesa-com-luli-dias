@@ -3,7 +3,7 @@
    Para mudar a ordem, mexa só aqui: vinho + safra exatamente como estão na carta.
    Vinho da carta que não estiver nesta lista entra no fim, para nunca sumir da apresentação. */
 var SERVICO_VOOS = [   // ordem oficial do folheto impresso da MFLD 2026 (rodadas 01 a 06), Luli 11/12/2026
-  { voo: 'Cristal e Krug', vinhos: [['Cristal', '2012'], ['Cristal Rosé', '2014'], ['Krug Vintage', '1998']] },
+  { voo: 'Cristal e Krug', vinhos: [['Cristal', '2008'], ['Cristal', '2012'], ['Cristal Rosé', '2014'], ['Krug Vintage', '1998']] },
   { voo: 'Borgonha e Bordeaux 1991', vinhos: [['Meursault-Porusots 1er Cru Cuvée Jehan Humblot', '2015'], ['Château Palmer', '1991'], ['Chateau Cos D’Estournel', '1991']] },
   { voo: 'Saint-Émilion, Piemonte e Toscana', vinhos: [['Château Canon', '2005'], ['Barolo Cannubi', '2015'], ['Brunello di Montalcino', '2015'], ['Il Caberlot', '2008']] },
   { voo: 'Dom Pérignon, Hermitage e Napa', vinhos: [['Dom Pérignon', '2012'], ['Dom Pérignon Rosé', '2000'], ['Hermitage Les Bessards', '2009'], ['Insignia', '2006'], ['Opus One', '2016']] },
