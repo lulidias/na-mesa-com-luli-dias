@@ -72,6 +72,11 @@ body{background:#fff;color:var(--wine);font-family:'Montserrat',sans-serif}
 .qrc{position:fixed;top:26px;right:30px;text-align:center;background:#fff;z-index:5}
 .qrc canvas{width:clamp(150px,12vw,220px);height:auto;image-rendering:pixelated;border:3px solid var(--wine-lt);padding:10px;display:block}
 .qrc div{font-weight:700;font-size:clamp(11px,.85vw,15px);letter-spacing:3px;text-transform:uppercase;color:var(--wine);margin-top:8px}
+.marca{flex-direction:column;gap:0}
+.marca img{width:min(62vw,1100px);height:auto;max-height:62vh;object-fit:contain}
+.marca .mf{font-weight:700;font-size:clamp(20px,2vw,36px);letter-spacing:10px;text-transform:uppercase;color:#6C214C;margin-top:4vh}
+body.na-marca .top,body.na-marca .dica,body.na-marca .progresso{visibility:hidden}
+body.na-marca .palco{top:0!important;bottom:0}
 .dica{position:fixed;bottom:18px;left:24px;font-size:11px;letter-spacing:2px;color:rgba(65,26,57,.35)}
 </style>
 </head>
@@ -119,6 +124,10 @@ function telaVinho(it) {
       '<div class="contador"><b id="n-' + g.id + '">0</b><span id="l-' + g.id + '">confrades já deram<br>nota a este vinho</span></div>' +
     '</div>';
 }
+// tela fixa da marca, para deixar na TV antes de começar (Luli, 11/12/2026)
+function telaMarca() {
+  return '<img src="img/logo.png" alt="Wine Lovers Recife"><div class="mf">Magnum Fest · Licínio Dias</div>';
+}
 function telaCapa() {
   return '<div class="t">O Serviço</div><div class="s">' + seq.length + ' magnums, na ordem em que chegam à mesa</div>';
 }
@@ -136,7 +145,7 @@ function telaFim() {
     '<div class="s">Aponte a câmera e dê a sua nota de 80 a 100 a cada vinho</div>';
 }
 function montar() {
-  telas = [{ cls: 'capa', html: telaCapa() }, { cls: 'regras', html: telaRegras() }]
+  telas = [{ cls: 'marca', html: telaMarca() }, { cls: 'capa', html: telaCapa() }, { cls: 'regras', html: telaRegras() }]
     .concat(seq.map(function (it, i) { return { html: telaVinho(it), it: it, i: i }; }))
     .concat([{ cls: 'fim', html: telaFim() }]);
   document.getElementById('palco').innerHTML = telas.map(function (t, i) {
@@ -152,7 +161,8 @@ function mostra(n) {
   passo = n;
   for (var i = 0; i < telas.length; i++) document.getElementById('t' + i).classList.toggle('on', i === passo);
   var t = telas[passo], et = document.getElementById('etapa');
-  document.getElementById('qrc').classList.toggle('hidden', !t.it);   // QR no canto em toda tela de vinho
+  document.getElementById('qrc').classList.toggle('hidden', !t.it);
+  document.body.classList.toggle('na-marca', t.cls === 'marca');   // QR no canto em toda tela de vinho
   if (t.it) {
     et.classList.remove('hidden');
     document.getElementById('e-voo').textContent = 'Vinho';

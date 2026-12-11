@@ -64,7 +64,7 @@ body{background:linear-gradient(180deg,#6C214C 0%,#411A39 100%);min-height:100vh
 var SB = 'https://saotncritqxuchsvvnzi.supabase.co';
 var KEY = 'sb_publishable_EwpsjtLlSrPhSJfrJG6Qvw_qUtE0aL5';
 var TOKEN = new URLSearchParams(location.search).get('t') || localStorage.getItem('wlr_admin_token') || '';
-var ETAPAS = ['Abertura — O Serviço'];   // completada com a carta na ordem de serviço (servico-ordem.js)
+var ETAPAS = ['Marca Wine Lovers (tela fixa)'];   // completada com a carta na ordem de serviço (servico-ordem.js)
 var passo = 0, ocupado = false;
 
 function rpc(fn, args) {
@@ -112,7 +112,7 @@ function puxa() {
 function entrar() {
   var t = document.getElementById('tok').value.trim();
   rpc('wlr_telao_vinhos', { p_token: t }).then(function (rows) {
-    ETAPAS = ['Abertura — O Serviço', 'As regras + QR da urna'].concat(servicoSequencia(rows || []).map(function (it, i) {
+    ETAPAS = ['Marca Wine Lovers (tela fixa)', 'Abertura — O Serviço', 'As regras + QR da urna'].concat(servicoSequencia(rows || []).map(function (it, i) {
       return (i + 1) + '. ' + it.g.vinho + (it.g.safra ? ' ' + it.g.safra : '');
     })).concat(['Fim — Agora é votar']);
     return rpc('wlr_servico_get', { p_token: t });
