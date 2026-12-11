@@ -8,7 +8,8 @@ var SERVICO_VOOS = [   // ordem oficial do folheto impresso da MFLD 2026 (rodada
   { voo: 'Saint-Émilion, Piemonte e Toscana', vinhos: [['Château Canon', '2005'], ['Barolo Cannubi', '2015'], ['Brunello di Montalcino', '2015'], ['Il Caberlot', '2008']] },
   { voo: 'Dom Pérignon, Hermitage e Napa', vinhos: [['Dom Pérignon', '2012'], ['Dom Pérignon Rosé', '2000'], ['Hermitage Les Bessards', '2009'], ['Insignia', '2006'], ['Opus One', '2016']] },
   { voo: 'Pausa de Champagne e Rioja', vinhos: [['Henri Giraud Fût de Chêne Aÿ Grand Cru Brut', 'MV19'], ['Viña Arana Gran Reserva', '2015'], ['Prado Enea Gran Reserva', '2009'], ['Gran Reserva 890', '2010']] },
-  { voo: 'Quinta do Crasto, Douro', vinhos: [['Honore', '2015'], ['Tinta Roriz', '2016'], ['Vinha da Ponte', '2014']] }
+  { voo: 'Quinta do Crasto, Douro', vinhos: [['Honore', '2015'], ['Tinta Roriz', '2016'], ['Vinha da Ponte', '2014']] },
+  { voo: 'Porto', vinhos: [['Fonseca Vintage Port', '1994']] }   // Hugo trouxe no dia (11/12)
 ];
 // devolve [{voo, nVoo, g}] na ordem de serviço
 function servicoSequencia(carta) {
