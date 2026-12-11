@@ -767,7 +767,7 @@ function delCat(id, nome) {
 }
 function renderResultados() {
   var body = document.getElementById('r-body');
-  if (!resultados.length) { body.innerHTML = '<tr><td colspan="4" style="color:var(--ink-lt)">Nenhum voto ainda.</td></tr>'; return; }
+  if (!resultados.length) { body.innerHTML = '<tr><td colspan="4" style="color:var(--ink-lt)">Nenhuma nota ainda.</td></tr>'; return; }
   body.innerHTML = resultados.map(function (r) {
     return '<tr><td>' + esc(r.categoria) + '</td><td><strong>' + esc(r.vinho) + '</strong>' + (r.safra ? ' ' + esc(r.safra) : '') + '</td><td style="font-size:11px">' + esc((r.membros || []).join(', ')) + '</td><td><strong>' + r.votos + '</strong></td></tr>';
   }).join('');

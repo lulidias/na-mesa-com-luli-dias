@@ -28,6 +28,20 @@ input{width:100%;padding:15px;border:1px solid rgba(255,255,255,.6);background:r
 .btn{width:100%;padding:16px;background:var(--gold);color:#fff;border:none;font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;margin-top:12px}
 .aviso{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:rgba(255,255,255,.75);margin-top:18px;line-height:1.6}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:13px 26px;font-size:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:99;max-width:90vw;text-align:center}
+.regras ol{padding-left:20px;font-size:13px;line-height:1.55;color:#333}
+.regras li{margin:4px 0}
+.regras li:last-child{font-weight:700;color:var(--gold)}
+.conta{text-align:center;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.8);margin:18px 0 12px}
+.vn{display:flex;align-items:center;gap:12px;padding:14px 14px;margin-bottom:8px;border-left:5px solid transparent}
+.vn.ok{border-left-color:var(--ok)}
+.vn-n{font-weight:300;font-size:22px;color:var(--gold);width:26px;text-align:center;flex:none}
+.vn-i{flex:1;min-width:0}
+.vn .ct{margin-bottom:3px;font-size:8px}
+.vn h3{font-size:14px;font-weight:700;color:var(--wine);line-height:1.25}
+.vn h3 span{font-weight:400;color:var(--gold)}
+.vn .q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:#5A5A5A;margin-top:2px}
+.vn select{width:84px;flex:none;text-align:center;font-size:18px;font-weight:700;padding:12px 6px;color:var(--wine);text-align-last:center}
+.vn.ok select{border-color:var(--ok);background:#EEF7F1}
 .hidden{display:none!important}
 .fechada{text-align:center;padding:60px 20px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px}
 </style>
@@ -37,7 +51,7 @@ input{width:100%;padding:15px;border:1px solid rgba(255,255,255,.6);background:r
   <img src="../img/magnumfest-logo-branca.png" alt="Magnum Fest Licínio Dias" style="width:220px;height:auto;display:block;margin:0 auto 14px">
   <div class="k">Magnum Fest Licínio Dias · 2026</div>
   <h1>A URNA</h1>
-  <div class="sub" id="sub">Escolha os seus 3 melhores vinhos, em ordem — você pode mudar enquanto a urna estiver aberta.</div>
+  <div class="sub" id="sub">Dê a sua nota a cada vinho, de 80 a 100 — você pode mudar enquanto a urna estiver aberta.</div>
 </div>
 
 <div class="box">
@@ -55,6 +69,7 @@ input{width:100%;padding:15px;border:1px solid rgba(255,255,255,.6);background:r
 <div class="toast" id="toast"></div>
 
 <script src="../i18n.js"></script>
+<script src="../servico-ordem.js"></script>
 <script>
 'use strict';
 var SB = 'https://saotncritqxuchsvvnzi.supabase.co';
@@ -111,7 +126,11 @@ function entrar() {
 
 function carrega() {
   Promise.all([
-    view('wlr_config_publica'), view('wlr_categorias_publicas'), rpc('wlr_p_vinhos', { p_id: meuId || null }).catch(function () { return []; }),
+    view('wlr_config_publica'), view('wlr_categorias_publicas'), rpc('wlr_p_vinhos', { p_id: meuId || null }).catch(function () {
+      // demonstração sem cadastro: usa a carta do telão (precisa do token do organizador neste aparelho)
+      var tk = new URLSearchParams(location.search).get('t') || localStorage.getItem('wlr_admin_token');
+      return DEMO && tk ? rpc('wlr_telao_vinhos', { p_token: tk }).then(function (v) { return (v || []).map(function (g) { g.situacao = 'aprovado'; return g; }); }) : [];
+    }),
     meuId ? rpc('wlr_meu', { p_id: meuId }) : Promise.resolve(null)
   ]).then(function (res) {
     var cfg = (res[0] || [])[0] || {};
@@ -134,44 +153,52 @@ function carrega() {
       return;
     }
     meuNome = eu.nome;
-    document.getElementById('sub').textContent = T('Olá, {n}! Escolha os seus 3 melhores vinhos, em ordem — pode mudar enquanto a urna estiver aberta.', { n: meuNome.split(' ')[0] });
+    document.getElementById('sub').textContent = T('Olá, {n}! Dê a sua nota a cada vinho, de 80 a 100 — pode mudar enquanto a urna estiver aberta.', { n: meuNome.split(' ')[0] });
     document.getElementById('ident').classList.add('hidden');
-    rpc('wlr_meus_votos', { p_participante: meuId }).then(function (votos) {
+    rpc('wlr_minhas_notas', { p_participante: meuId }).then(function (notas) {
       var meus = {};
-      (votos || []).forEach(function (v) { meus[v.categoria_id] = v.garrafa_id; });
+      (notas || []).forEach(function (v) { meus[v.garrafa_id] = v.nota; });
       mostraUrna(cats, vinhos, meus);
     });
   }).catch(function (e) { toast(e.message, true); });
 }
+// Luli, 10/12/2026: nota inteira de 80 a 100 para cada vinho, na ordem em que são servidos
+var REGRAS = ['Dê uma nota a cada vinho, de 80 a 100 — só números inteiros.',
+  'Pode mudar a nota enquanto a urna estiver aberta.',
+  'O ranking é a média das notas de cada vinho.',
+  'As 3 maiores médias são o 1º, o 2º e o 3º Melhor Vinho.',
+  'Empate na média: vence a safra mais antiga.'];
 function mostraUrna(cats, vinhos, meus) {
-      var urna = document.getElementById('urna');
-      urna.classList.remove('hidden');
-      urna.innerHTML = cats.map(function (c) {
-        var eleg = vinhos.filter(function (g) { return !c.tipo_filtro || g.tipo === c.tipo_filtro; });
-        var opts = '<option value="">— escolha o seu voto —</option>' + eleg.map(function (g) {
-          return '<option value="' + g.id + '"' + (meus[c.id] === g.id ? ' selected' : '') + '>' +
-            esc(g.vinho) + (g.safra ? ' ' + esc(g.safra) : '') + ' — ' + esc(g.membros.join(', ')) + '</option>';
-        }).join('');
-        return '<div class="card"><h2>' + esc(c.nome) + '</h2>' +
-          '<div class="ct">' + esc(T('todos os vinhos concorrem · {p}', { p: T(['3 pontos', '2 pontos', '1 ponto'][c.ordem - 1] || '') })) + '</div>' +
-          '<select data-cat="' + c.id + '" data-atual="' + (meus[c.id] || '') + '" onchange="votar(this)">' + opts + '</select>' +
-          '<div class="voted" id="v-' + c.id + '">' + (meus[c.id] ? '✓ Voto registrado' : '') + '</div></div>';
-      }).join('');
+  var urna = document.getElementById('urna'), seq = servicoSequencia(vinhos);
+  urna.classList.remove('hidden');
+  var opts = function (atual) {
+    var o = '<option value="">' + T('nota') + '</option>';
+    for (var n = 100; n >= 80; n--) o += '<option value="' + n + '"' + (atual === n ? ' selected' : '') + '>' + n + '</option>';
+    return o;
+  };
+  urna.innerHTML = '<div class="card regras"><h2>' + T('As regras') + '</h2><ol>' +
+      REGRAS.map(function (x) { return '<li>' + esc(T(x)) + '</li>'; }).join('') + '</ol></div>' +
+    '<div class="conta" id="conta"></div>' +
+    seq.map(function (it, i) {
+      var g = it.g, n = meus[g.id];
+      return '<div class="card vn' + (n ? ' ok' : '') + '" id="c-' + g.id + '">' +
+        '<div class="vn-n">' + (i + 1) + '</div>' +
+        '<div class="vn-i"><div class="ct">' + esc(it.voo) + '</div><h3>' + esc(g.vinho) + (g.safra ? ' <span>' + esc(g.safra) + '</span>' : '') + '</h3>' +
+        '<div class="q">' + esc((g.membros || []).join(' · ')) + '</div></div>' +
+        '<select data-g="' + g.id + '" data-atual="' + (n || '') + '" onchange="darNota(this)">' + opts(n) + '</select></div>';
+    }).join('');
+  conta();
 }
-
-function votar(sel) {
-  if (!sel.value) return;
-  // o mesmo vinho não pode ocupar duas posições
-  var repetido = [].some.call(document.querySelectorAll('#urna select'), function (o) { return o !== sel && o.value === sel.value; });
-  if (repetido) { toast(T('Você já escolheu este vinho em outra posição'), true); sel.value = sel.dataset.atual || ''; return; }
-  if (DEMO) { document.getElementById('v-' + sel.dataset.cat).textContent = '✓ Voto registrado'; toast(T('Demonstração — nenhum voto foi registrado.')); return; }
-  rpc('wlr_votar', { p_participante: meuId, p_categoria: sel.dataset.cat, p_garrafa: sel.value })
-    .then(function () {
-      sel.dataset.atual = sel.value;
-      document.getElementById('v-' + sel.dataset.cat).textContent = '✓ Voto registrado';
-      toast('Voto registrado! 🗳️');
-    })
-    .catch(function (e) { toast(T(e.message), true); sel.value = sel.dataset.atual || ''; });
+function conta() {
+  var sels = document.querySelectorAll('#urna select'), feitos = [].filter.call(sels, function (x) { return x.value; }).length;
+  document.getElementById('conta').textContent = T('Você já deu nota a {a} de {b} vinhos', { a: feitos, b: sels.length });
+}
+function darNota(sel) {
+  var nota = sel.value ? Number(sel.value) : null, card = document.getElementById('c-' + sel.dataset.g);
+  if (DEMO) { card.classList.toggle('ok', !!nota); conta(); toast(T('Demonstração — nenhum voto foi registrado.')); return; }
+  rpc('wlr_dar_nota', { p_participante: meuId, p_garrafa: sel.dataset.g, p_nota: nota })
+    .then(function () { sel.dataset.atual = sel.value; card.classList.toggle('ok', !!nota); conta(); toast(nota ? T('Nota {n} registrada', { n: nota }) : T('Nota apagada')); })
+    .catch(function (e) { toast(T(e.message), true); sel.value = sel.dataset.atual || ''; conta(); });
 }
 
 carrega();

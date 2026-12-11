@@ -44,7 +44,7 @@ body{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wi
   <img class="mf-logo" src="img/magnumfest-logo-branca.png" alt="Magnum Fest Licínio Dias">
   <div class="mf-filete"></div>
   <div class="mf-cena">O veredicto dos confrades</div>
-  <div class="exemplo hidden" id="exemplo">Exemplo · pontos fictícios</div>
+  <div class="exemplo hidden" id="exemplo">Exemplo · notas fictícias</div>
 </div>
 <div class="palco" id="palco"></div>
 <div class="aviso hidden" id="aviso"></div>
@@ -64,26 +64,27 @@ function rpc(fn, args) {
     .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error((d && d.message) || 'erro'); return d; }); });
 }
 function aviso(t){ var a=document.getElementById('aviso'); a.textContent=t; a.classList.toggle('hidden', !t); }
+function fm(x) { return (Number(x) || 0).toFixed(2).replace('.', ','); }   // média das notas 80–100
 function anoSafra(s) { var m = String(s || '').match(/\d{4}/) || String(s || '').match(/\d{2}/); return m ? (m[0].length === 2 ? 2000 + Number(m[0]) : Number(m[0])) : 9999; }
 function monta(rows){
-  var lista=(rows||[]).filter(function(r){return r.categoria==='Melhor Vinho';}).sort(function(a,b){return (Number(b.votos)-Number(a.votos))||(anoSafra(a.safra)-anoSafra(b.safra));});
-  if(!lista.length){ document.getElementById('palco').innerHTML=''; aviso('A urna ainda não recebeu votos.'); return; }
+  var lista=(rows||[]).filter(function(r){return r.categoria==='Melhor Vinho';}).sort(function(a,b){return (Number(b.media)-Number(a.media))||(anoSafra(a.safra)-anoSafra(b.safra));});
+  if(!lista.length){ document.getElementById('palco').innerHTML=''; aviso('A urna ainda não recebeu notas.'); return; }
   aviso('');
-  var max=Number(lista[0].votos)||1;
-  lista.forEach(function(r,i){ r.pos=i+1; });   // empate em pontos: safra mais antiga na frente
+  var max=Number(lista[0].media)||100, min=80;
+  lista.forEach(function(r,i){ r.pos=i+1; });   // empate na média: safra mais antiga na frente
   var topo=lista.slice(0,3), resto=lista.slice(3,10);
-  document.getElementById('palco').innerHTML='<div class="cat"><h2>Melhor Vinho · os mais votados</h2>'+
+  document.getElementById('palco').innerHTML='<div class="cat"><h2>Melhor Vinho · as maiores médias</h2>'+
     topo.map(function(c,i){
-      var v=Number(c.votos);
+      var v=Number(c.media);
       return '<div class="camp"><span class="vn"><span class="pos">'+c.pos+'º</span>'+esc(c.vinho)+(c.safra?' <small>'+esc(c.safra)+'</small>':'')+'</span>'+
-        '<span class="vt">'+v+' ponto'+(v===1?'':'s')+'</span>'+
+        '<span class="vt">média '+fm(v)+'</span>'+
         '<span class="quem">'+esc((c.membros||[]).join(' · '))+'</span></div>';
     }).join('')+
     '<div class="resto">'+resto.map(function(r,i){
-      var pct=Math.max(6,Math.round(Number(r.votos)/max*100));
+      var pct=max>min?Math.max(6,Math.round((Number(r.media)-min)/(max-min)*100)):100;
       return '<div class="row"><span class="lb">'+r.pos+'º '+esc(r.vinho)+(r.safra?' '+esc(r.safra):'')+'</span>'+
         '<span class="trilho"><span class="barra" data-w="'+pct+'"></span></span>'+
-        '<span class="vl">'+r.votos+'</span></div>';
+        '<span class="vl">'+fm(r.media)+'</span></div>';
     }).join('')+'</div></div>';
   requestAnimationFrame(function(){requestAnimationFrame(function(){
     [].forEach.call(document.querySelectorAll('.barra'),function(b){b.style.width=b.getAttribute('data-w')+'%';});
@@ -100,7 +101,7 @@ function demo(){
   document.getElementById('exemplo').classList.remove('hidden');
   rpc('wlr_revelacao_vinhos', { p_token: TOKEN }).then(function(vinhos){
     var rows=(vinhos||[]).slice().sort(function(){return Math.random()-.5;}).map(function(g,i){
-      return {categoria:'Melhor Vinho', vinho:g.vinho, safra:g.safra, membros:g.membros, votos:Math.max(1,16-i*2+Math.floor(Math.random()*2))};
+      return {categoria:'Melhor Vinho', vinho:g.vinho, safra:g.safra, membros:g.membros, votos:20, media:Math.max(80,97-i*.7-Math.random()*.6)};
     });
     monta(rows);
   }).catch(function(){ aviso('Abra pelo telão giratório (telao-giro.html) com o token do organizador.'); });

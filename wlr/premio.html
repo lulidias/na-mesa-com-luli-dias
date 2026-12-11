@@ -39,11 +39,11 @@ canvas{max-width:min(92vw,460px);height:auto}
 <script src="i18n.js"></script>
 <script>
 'use strict';
-// pódio do Melhor Vinho: os 3 primeiros pela soma dos pontos; empate → safra mais antiga (Luli, 10/12/2026)
+// pódio do Melhor Vinho: as 3 maiores médias das notas (80–100); empate → safra mais antiga (Luli, 10/12/2026)
 function podioMV(rows) {
   function ano(s) { var m = String(s || '').match(/\d{4}/) || String(s || '').match(/\d{2}/); return m ? (m[0].length === 2 ? 2000 + Number(m[0]) : Number(m[0])) : 9999; }
   return (rows || []).filter(function (r) { return r.categoria === 'Melhor Vinho' && Number(r.votos) > 0; })
-    .sort(function (a, b) { return (Number(b.votos) - Number(a.votos)) || (ano(a.safra) - ano(b.safra)); })
+    .sort(function (a, b) { return (Number(b.media) - Number(a.media)) || (ano(a.safra) - ano(b.safra)); })
     .slice(0, 3).map(function (r, i) { return Object.assign({}, r, { pos: i + 1, categoria: 'Melhor Vinho · ' + (i + 1) + 'º lugar' }); });
 }
 

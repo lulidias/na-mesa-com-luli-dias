@@ -58,7 +58,7 @@ body{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wi
   <div class="clock" id="clock"></div>
   <div class="top">
     <img src="img/magnumfest-logo-branca.png" alt="Magnum Fest Licínio Dias">
-    <div><h1>Apuração<br>ao vivo</h1><div class="sub">Cada confrade vota em 3 vinhos: 1º vale 3 pontos, 2º vale 2, 3º vale 1</div></div>
+    <div><h1>Apuração<br>ao vivo</h1><div class="sub">Cada confrade dá nota de 80 a 100 a cada vinho · vale a média · empate: safra mais antiga</div></div>
   </div>
   <div id="qr-votar" class="hidden" style="position:fixed;right:26px;top:70px;background:#fff;padding:14px 14px 8px;text-align:center;border:2px solid #FFFFFF;z-index:50">
     <canvas id="qr-canvas" width="190" height="190"></canvas>
@@ -70,7 +70,7 @@ body{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wi
       <div class="st"><div class="n" id="s-garrafas">–</div><div class="l">magnums na disputa</div></div>
     </div>
     <div class="lista"><h2>Melhor Vinho · parcial</h2><div id="grid" style="display:flex;flex-direction:column;min-height:0"></div>
-      <p class="empty hidden" id="empty">A urna está aberta — os primeiros votos aparecem aqui.</p></div>
+      <p class="empty hidden" id="empty">A urna está aberta — as primeiras notas aparecem aqui.</p></div>
   </div>
 </div>
 
@@ -111,6 +111,7 @@ function entrar() {
   }).catch(function () { alert('Token inválido'); });
 }
 
+function fm(x) { return (Number(x) || 0).toFixed(2).replace('.', ','); }   // média das notas 80–100
 function anoSafra(s) { var m = String(s || '').match(/\d{4}/) || String(s || '').match(/\d{2}/); return m ? (m[0].length === 2 ? 2000 + Number(m[0]) : Number(m[0])) : 9999; }
 function tick() {
   Promise.all([
@@ -125,17 +126,17 @@ function tick() {
     document.getElementById('s-garrafas').textContent = (res[3] || []).length || '–';
 
     var itens = rows.filter(function (r) { return r.categoria === 'Melhor Vinho'; })
-      .sort(function (a, b) { return (Number(b.votos) - Number(a.votos)) || (anoSafra(a.safra) - anoSafra(b.safra)); });
+      .sort(function (a, b) { return (Number(b.media) - Number(a.media)) || (anoSafra(a.safra) - anoSafra(b.safra)); });
     var grid = document.getElementById('grid');
     document.getElementById('empty').classList.toggle('hidden', itens.length > 0);
-    var max = itens.length ? Number(itens[0].votos) : 0;
-    itens.forEach(function (r, i) { r.pos = i + 1; });   // empate em pontos: safra mais antiga na frente
+    var max = itens.length ? Number(itens[0].media) : 0, min = 80;
+    itens.forEach(function (r, i) { r.pos = i + 1; });   // empate na média: safra mais antiga na frente
     grid.innerHTML = itens.slice(0, 8).map(function (r, i) {
-      var v = Number(r.votos), pct = max ? Math.round(v / max * 100) : 0;
+      var v = Number(r.media), pct = max > min ? Math.max(4, Math.round((v - min) / (max - min) * 100)) : 100;
       return '<div class="row' + (r.pos <= 3 ? ' pod' : '') + '"><span class="p">' + r.pos + 'º</span>' +
         '<span><div class="w">' + esc(r.vinho) + (r.safra ? ' <small>' + esc(r.safra) + '</small>' : '') + '</div>' +
         '<div class="who">' + esc((r.membros || []).join(' · ')) + '</div></span>' +
-        '<span class="v">' + v + ' ponto' + (v === 1 ? '' : 's') + '</span>' +
+        '<span class="v">' + fm(v) + '<small style="font-size:.5em;opacity:.7"> · ' + r.votos + ' nota' + (r.votos == 1 ? '' : 's') + '</small></span>' +
         '<span></span><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
     }).join('');
   }).catch(function () { });

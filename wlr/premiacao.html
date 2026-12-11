@@ -121,7 +121,7 @@ function telaCapa() {
     '<div class="cat-sub">Os melhores vinhos da festa, eleitos pelos confrades.</div>';
 }
 var POS = ['1º LUGAR', '2º LUGAR', '3º LUGAR'];
-function votosTxt(n) { return n + ' ponto' + (n == 1 ? '' : 's'); }   // votos em 3 posições: 3, 2 e 1 ponto
+function votosTxt(n) { return 'média ' + (Number(n) || 0).toFixed(2).replace('.', ','); }   // média das notas de 80 a 100
 function telaSuspense(i) {
   var sub = i === 0 ? 'O melhor vinho da Magnum Fest 2026' : (vinhosAll.length + ' garrafas na disputa');
   return '<div class="taca">' + TROFEU + '</div><div class="k">Melhor Vinho · Magnum Fest 2026</div>' +
@@ -129,7 +129,7 @@ function telaSuspense(i) {
     '<div class="cat-sub">' + sub + '<span class="pontos"></span></div>';
 }
 function telaReveal(i, gs) {
-  if (!gs || !gs.length) return '<div class="k">Melhor Vinho · ' + POS[i] + '</div><div class="cat-sub">Sem votos suficientes para esta posição.</div>';
+  if (!gs || !gs.length) return '<div class="k">Melhor Vinho · ' + POS[i] + '</div><div class="cat-sub">Sem notas suficientes para esta posição.</div>';
   if (gs.length === 1) {
     var g = gs[0];
     return '<div class="rev">' +
@@ -138,33 +138,33 @@ function telaReveal(i, gs) {
         '<div class="venceu">' + TROFEU_MINI + '<span>MELHOR VINHO · ' + POS[i] + '</span></div>' +
         '<div class="nome">' + esc(g.vinho) + '</div>' +
         (g.safra ? '<div class="safra">' + esc(g.safra) + '</div>' : '') +
-        '<div class="fmt">' + esc(g.formato || 'Magnum') + (g.votos ? ' · ' + votosTxt(g.votos) : '') + '</div>' +
+        '<div class="fmt">' + esc(g.formato || 'Magnum') + (g.media ? ' · ' + votosTxt(g.media) : '') + '</div>' +
         '<div class="quem">' + esc((g.membros || []).join(' · ')) + '</div>' +
       '</div></div>';
   }
   return '<div class="venceu k" style="display:flex;gap:12px;align-items:center;justify-content:center">' + TROFEU_MINI + '<span>MELHOR VINHO · ' + POS[i] + ' · EMPATE</span></div>' +
     '<div class="emp">' + gs.map(function (g) {
       return '<div class="e">' + (g.foto_url ? '<div class="foto"><img src="' + esc(g.foto_url) + '"></div>' : '') +
-        '<div class="nome">' + esc(g.vinho) + '</div><div class="safra">' + esc(g.safra || '') + ' · ' + votosTxt(g.votos) + '</div>' +
+        '<div class="nome">' + esc(g.vinho) + '</div><div class="safra">' + esc(g.safra || '') + ' · ' + votosTxt(g.media) + '</div>' +
         '<div class="quem">' + esc((g.membros || []).join(' · ')) + '</div></div>';
     }).join('') + '</div>';
 }
 function telaRanking(rk) {
-  if (!rk || !rk.length) return '<div class="k">Melhor Vinho · Magnum Fest 2026</div><div class="marca" style="font-size:clamp(34px,4.4vw,66px)">O RANKING</div><div class="cat-sub">Nenhum voto registrado.</div>';
+  if (!rk || !rk.length) return '<div class="k">Melhor Vinho · Magnum Fest 2026</div><div class="marca" style="font-size:clamp(34px,4.4vw,66px)">O RANKING</div><div class="cat-sub">Nenhuma nota registrada.</div>';
   var lista = rk.slice(0, 12);
-  lista.forEach(function (g, i) { g.pos = i + 1; });   // empate em pontos já vem resolvido pela safra mais antiga
+  lista.forEach(function (g, i) { g.pos = i + 1; });   // empate na média já vem resolvido pela safra mais antiga
   return '<div class="k">Melhor Vinho · Magnum Fest 2026</div>' +
     '<div class="marca" style="font-size:clamp(34px,4.4vw,66px)">O RANKING</div>' +
     '<div class="rk">' + lista.map(function (g, i) {
       return '<div class="l"><span>' + g.pos + 'º <b>' + esc(g.vinho) + '</b> ' + esc(g.safra || '') +
-        '<br><span class="q">' + esc((g.membros || []).join(' · ')) + '</span></span><span class="v">' + votosTxt(g.votos) + '</span></div>';
+        '<br><span class="q">' + esc((g.membros || []).join(' · ')) + '</span></span><span class="v">' + votosTxt(g.media) + '</span></div>';
     }).join('') + '</div>';
 }
 // agrupa o ranking (ordenado por votos) nas 3 primeiras posições; empatados dividem a posição
 function anoSafra(s) { var m = String(s || '').match(/\d{4}/) || String(s || '').match(/\d{2}/); return m ? (m[0].length === 2 ? 2000 + Number(m[0]) : Number(m[0])) : 9999; }
-// empate em pontos: ganha a safra mais antiga (Luli, 10/12/2026)
-function ordemPodio(a, b) { return (Number(b.votos) - Number(a.votos)) || (anoSafra(a.safra) - anoSafra(b.safra)); }
-// pódio: os 3 primeiros pela soma dos pontos; sem posição dividida
+// empate na média: ganha a safra mais antiga (Luli, 10/12/2026)
+function ordemPodio(a, b) { return (Number(b.media) - Number(a.media)) || (anoSafra(a.safra) - anoSafra(b.safra)); }
+// pódio: as 3 maiores médias; sem posição dividida
 function podio(rk) {
   var c = (rk || []).filter(function (g) { return g.votos > 0; });
   return [c[0] ? [c[0]] : [], c[1] ? [c[1]] : [], c[2] ? [c[2]] : []];
@@ -226,7 +226,7 @@ function carregar(rows) {
     vinhosAll.forEach(function (v) { fotos[v.id] = v; });
     var rk = (rows || []).filter(function (r) { return r.categoria === 'Melhor Vinho'; }).map(function (r) {
       var extra = fotos[r.garrafa_id] || {};
-      return { vinho: r.vinho, safra: r.safra, formato: r.formato, membros: r.membros, votos: Number(r.votos), foto_url: extra.foto_url, pais: extra.pais };
+      return { vinho: r.vinho, safra: r.safra, formato: r.formato, membros: r.membros, votos: Number(r.votos), media: Number(r.media), foto_url: extra.foto_url, pais: extra.pais };
     }).sort(ordemPodio);
     document.getElementById('gate').classList.add('hidden');
     document.getElementById('dica').classList.remove('hidden');
@@ -241,7 +241,7 @@ function demo() {
   rpc('wlr_revelacao_vinhos', { p_token: TOKEN }).then(function (v) {
     vinhosAll = v || [];
     var rk = vinhosAll.map(function (g) {
-      return { vinho: g.vinho, safra: g.safra, formato: g.formato, membros: g.membros || [], votos: Math.floor(Math.random() * 40), pais: g.pais, foto_url: g.foto_url || '' };
+      return { vinho: g.vinho, safra: g.safra, formato: g.formato, membros: g.membros || [], votos: 20, media: 86 + Math.random() * 11, pais: g.pais, foto_url: g.foto_url || '' };
     }).sort(ordemPodio);
     montar(rk);
   });
