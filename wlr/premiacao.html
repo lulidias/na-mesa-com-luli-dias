@@ -78,7 +78,8 @@ body{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wi
 .branca .foto{background:none;border:none;box-shadow:none;padding:0}
 .branca .foto img{max-width:340px}
 .branca .info .venceu,.branca .info .safra,.branca .info .quem,.branca .emp .e .safra,.branca .emp .e .quem,.branca .k{color:#6C214C}
-.branca .info .nome,.branca .emp .e .nome{color:var(--wine)}
+.branca .info .nome,.branca .emp .e .nome,.branca .marca{color:var(--wine)}
+.branca .cat-sub{color:#6C214C}
 .branca .info .fmt{border-color:#6C214C;color:var(--wine);background:#FBF3F7}
 .branca svg path{stroke:#6C214C}
 .branca svg path[fill]{fill:#6C214C}
@@ -140,6 +141,7 @@ var TROFEU = '<svg width="110" height="110" viewBox="0 0 72 72" fill="none" xmln
   '<path d="M36 20l3.4 3.4-3.4 3.4-3.4-3.4z" fill="#FFFFFF"/></svg>';
 var TROFEU_MINI = TROFEU.replace('width="110" height="110"', 'width="30" height="30"');
 var EMBLEMA = '<img class="emblema" src="img/magnumfest-logo-branca.png" alt="Magnum Fest Licínio Dias">';
+var EMBLEMA_COR = '<img class="emblema" src="img/magnumfest-logo.png" alt="Magnum Fest Licínio Dias">';   // nas lâminas brancas
 
 function telaCapa() {
   return EMBLEMA + '<div class="k">A Premiação · 2026</div>' +
@@ -174,8 +176,8 @@ function telaReveal(i, gs) {
         '<div class="quem">' + esc((g.membros || []).join(' · ')) + '</div></div>';
     }).join('') + '</div>';
 }
-// ranking completo em 3 lâminas brancas (Luli, 11/12/2026): todos os vinhos com nota, da 1ª à última posição
-var RK_PAGINAS = 3;
+// ranking completo em 4 lâminas brancas (Luli, 11/12/2026): todos os vinhos com nota, da 1ª à última posição
+var RK_PAGINAS = 4;
 function telaRanking(rk, pg) {
   var tit = '<div class="k">Melhor Vinho · Magnum Fest 2026</div><div class="rk-t">O Ranking <small>' + (pg + 1) + ' de ' + RK_PAGINAS + '</small></div>';
   if (!rk || !rk.length) return tit + '<div class="cat-sub">Nenhuma nota registrada.</div>';
@@ -205,13 +207,13 @@ function telaFim() {
 function montar(rk) {
   var palco = document.getElementById('palco');
   var p = podio(rk);
-  telas = [{ html: telaCapa() }];
+  telas = [{ html: telaCapa().replace(EMBLEMA, EMBLEMA_COR), cls: 'branca' }];
   [2, 1, 0].forEach(function (i) {
     telas.push({ html: telaSuspense(i) });
     telas.push({ html: telaReveal(i, p[i]), burst: !!(p[i] && p[i].length), cls: p[i] && p[i].length ? 'branca' : '' });
   });
   for (var pg = 0; pg < RK_PAGINAS; pg++) telas.push({ html: telaRanking(rk, pg), cls: 'branca' });
-  telas.push({ html: telaFim() });
+  telas.push({ html: telaFim().replace(EMBLEMA, EMBLEMA_COR), cls: 'branca' });
   palco.innerHTML = telas.map(function (t, i) { return '<div class="tela ' + (t.cls || '') + '" id="t' + i + '"><div class="miolo">' + t.html + '</div></div>'; }).join('');
   passo = -1;
   if (FIXO != null) mostra(Math.min(telas.length - 1, Number(FIXO)), false); else avanca(1);
