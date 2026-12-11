@@ -17,13 +17,13 @@ body{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wi
 #poeira{position:fixed;inset:0;pointer-events:none;z-index:5}
 .tela{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .8s ease}
 .tela.on{opacity:1}
-.k{font-size:clamp(15px,1.6vw,22px);letter-spacing:7px;text-transform:uppercase;color:var(--gold-lt)}
-.marca{font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:8px;text-transform:uppercase;font-size:clamp(44px,6vw,98px);line-height:1.15;margin-top:16px}
+.k{font-size:clamp(22px,2.4vw,40px);letter-spacing:7px;font-weight:600;text-transform:uppercase;color:var(--gold-lt)}
+.marca{font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:8px;text-transform:uppercase;font-size:clamp(60px,8vw,140px);line-height:1.15;margin-top:16px}
 .emblema{width:min(660px,52vw);height:auto;margin-bottom:26px;animation:pulsa 5s ease-in-out infinite}
 @keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.dica{position:fixed;bottom:22px;right:30px;font-size:11px;letter-spacing:2px;color:rgba(247,243,238,.4);z-index:9}
+.dica{position:fixed;bottom:22px;right:30px;font-size:13px;letter-spacing:2px;color:rgba(247,243,238,.4);z-index:9}
 /* suspense */
-.cat-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(24px,2.8vw,40px);color:rgba(247,243,238,.9);margin-top:36px}
+.cat-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(34px,3.8vw,62px);color:rgba(247,243,238,.9);margin-top:36px}
 .pontos::after{content:'';animation:pts 1.8s steps(4,end) infinite}
 @keyframes pts{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
 .taca{margin-bottom:14px;animation:pulsa 2.6s ease-in-out infinite;display:flex;justify-content:center}
@@ -43,12 +43,13 @@ body{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wi
 @keyframes entraItem{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .foto{background:#fff;padding:34px 44px;border:2px solid var(--gold-lt);display:flex;align-items:center;justify-content:center;height:min(60vh,540px);box-shadow:0 0 110px rgba(255,255,255,.25)}
 .foto img{max-height:100%;max-width:300px;display:block}
-.info{max-width:46vw;text-align:left}
-.info .venceu{font-size:clamp(17px,1.8vw,24px);letter-spacing:5px;text-transform:uppercase;color:var(--gold-lt);display:flex;align-items:center;gap:12px}
-.info .nome{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(54px,6.6vw,106px);line-height:1.1;margin-top:12px}
-.info .safra{font-family:'Montserrat',sans-serif;font-weight:300;font-size:clamp(26px,3vw,44px);color:var(--gold-lt);margin-top:4px}
-.info .fmt{display:inline-block;border:2px solid rgba(255,255,255,.85);color:var(--gold-lt);font-size:clamp(16px,1.6vw,21px);letter-spacing:3px;text-transform:uppercase;padding:12px 26px;margin-top:22px}
-.info .quem{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(30px,3.2vw,46px);color:var(--gold-lt);margin-top:28px}
+.info{max-width:52vw;text-align:left}
+.tela{transform-origin:center center}
+.info .venceu{font-size:clamp(22px,2.3vw,36px);font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--gold-lt);display:flex;align-items:center;gap:12px}
+.info .nome{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(60px,7vw,120px);line-height:1.1;margin-top:12px}
+.info .safra{font-family:'Montserrat',sans-serif;font-weight:300;font-size:clamp(40px,4.4vw,72px);color:var(--gold-lt);margin-top:4px}
+.info .fmt{display:inline-block;border:2px solid rgba(255,255,255,.85);color:var(--gold-lt);font-size:clamp(22px,2.2vw,34px);font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:12px 26px;margin-top:22px}
+.info .quem{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(44px,4.6vw,76px);color:var(--gold-lt);margin-top:28px}
 /* ranking final com os votos */
 .emp{display:flex;gap:clamp(24px,3vw,56px);justify-content:center;align-items:flex-end;flex-wrap:wrap;margin-top:28px;padding:0 40px}
 .emp .e{text-align:center;max-width:30vw}
@@ -57,10 +58,10 @@ body{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wi
 .emp .e .nome{font-weight:800;font-size:clamp(26px,2.6vw,44px);line-height:1.1;margin-top:18px}
 .emp .e .safra{font-weight:300;font-size:clamp(20px,2vw,30px)}
 .emp .e .quem{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,2.2vw,32px);margin-top:8px}
-.rk{width:min(1100px,86vw);display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:26px;text-align:left;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);padding:14px 26px}
+.rk{width:min(1700px,94vw);display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:26px;text-align:left;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);padding:14px 26px}
 .rk .c{border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);padding:18px 22px}
 .rk h3{font-weight:700;font-size:clamp(16px,1.5vw,21px);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;text-align:center}
-.rk .l{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:clamp(14px,1.3vw,18px)}
+.rk .l{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:clamp(22px,2vw,34px)}
 .rk .l:last-child{border-bottom:none}
 .rk .l b{font-weight:700}
 .rk .l .q{font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(255,255,255,.7);font-size:.95em}
@@ -69,6 +70,7 @@ body{background:radial-gradient(130% 130% at 50% -20%,var(--wine-lt) 0%,var(--wi
 .gate{max-width:380px;margin:20vh auto;text-align:center;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.4);padding:48px 40px;position:relative;z-index:20;cursor:default}
 .gate input{width:100%;padding:13px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.06);color:var(--cream);font-family:'Montserrat',sans-serif;text-align:center;margin:18px 0;outline:none}
 .gate button{padding:13px 34px;background:var(--gold);border:none;color:#fff;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer}
+.fixo .tela.on .info>*,.fixo .tela.on .foto{opacity:1!important;animation:none!important;transform:none!important}
 .hidden{display:none!important}
 </style>
 </head>
@@ -97,6 +99,8 @@ var vinhosAll = [];
 var FLAGS = {};   // sem bandeiras/emojis (Luli, 24/11/2026)
 var telas = [], passo = -1;
 var DEMO = !!new URLSearchParams(location.search).get('demo');
+var FIXO = new URLSearchParams(location.search).get('fixo');   // ?fixo=N: só para conferir uma tela
+if (FIXO != null) document.documentElement.classList.add('fixo');
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function rpc(fn, args) {
@@ -151,7 +155,7 @@ function telaReveal(i, gs) {
 }
 function telaRanking(rk) {
   if (!rk || !rk.length) return '<div class="k">Melhor Vinho · Magnum Fest 2026</div><div class="marca" style="font-size:clamp(34px,4.4vw,66px)">O RANKING</div><div class="cat-sub">Nenhuma nota registrada.</div>';
-  var lista = rk.slice(0, 12);
+  var lista = rk.slice(0, 10);
   lista.forEach(function (g, i) { g.pos = i + 1; });   // empate na média já vem resolvido pela safra mais antiga
   return '<div class="k">Melhor Vinho · Magnum Fest 2026</div>' +
     '<div class="marca" style="font-size:clamp(34px,4.4vw,66px)">O RANKING</div>' +
@@ -186,23 +190,35 @@ function montar(rk) {
   telas.push({ html: telaRanking(rk) });
   telas.push({ html: telaFim() });
   palco.innerHTML = telas.map(function (t, i) { return '<div class="tela" id="t' + i + '">' + t.html + '</div>'; }).join('');
-  passo = -1; avanca(1);
+  passo = -1;
+  if (FIXO != null) mostra(Math.min(telas.length - 1, Number(FIXO)), false); else avanca(1);
 }
 
 function mostra(novo, comBurst) {
   passo = novo;
   for (var i = 0; i < telas.length; i++) document.getElementById('t' + i).classList.toggle('on', i === passo);
   if (comBurst && telas[passo].burst) burst();
+  ajusta();
 }
+// cada tela cabe inteira na TV, em qualquer resolução: nada sai da tela nem se sobrepõe
+function ajusta() {
+  var el = document.getElementById('t' + passo); if (!el) return;
+  el.style.transform = 'none';
+  var h = 0, w = 0;
+  [].forEach.call(el.children, function (c) { var r = c.getBoundingClientRect(), cs = getComputedStyle(c); h += r.height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom); w = Math.max(w, r.width); });
+  var k = Math.min(1, (innerHeight * 0.92) / h, (innerWidth * 0.96) / w);
+  if (k < 0.995) el.style.transform = 'scale(' + k.toFixed(3) + ')';
+}
+window.addEventListener('resize', ajusta);
 function avanca(dir) {
   var novo = Math.max(0, Math.min(telas.length - 1, passo + dir));
   if (novo === passo) return;
   mostra(novo, dir > 0);
-  if (TOKEN) rpc('wlr_revelacao_set', { p_token: TOKEN, p_passo: passo }).catch(function () { });
+  if (TOKEN && FIXO == null) rpc('wlr_revelacao_set', { p_token: TOKEN, p_passo: passo }).catch(function () { });
 }
 // sincronização com o controle remoto (celular)
 function sincroniza() {
-  if (!TOKEN || !telas.length) return;
+  if (!TOKEN || !telas.length || FIXO != null) return;
   rpc('wlr_revelacao_get', { p_token: TOKEN }).then(function (r) {
     var alvo = Math.max(0, Math.min(telas.length - 1, Number(r) || 0));
     if (alvo === passo) return;
@@ -234,6 +250,7 @@ function carregar(rows) {
   });
 }
 
+var semente = 11; function rnd() { semente = (semente * 16807) % 2147483647; return semente / 2147483647; }   // sorteio igual a cada carga
 // demonstração sem urna: ?demo=1 — votos sorteados nos vinhos REAIS da carta
 function demo() {
   document.getElementById('gate').classList.add('hidden');
@@ -241,7 +258,7 @@ function demo() {
   rpc('wlr_revelacao_vinhos', { p_token: TOKEN }).then(function (v) {
     vinhosAll = v || [];
     var rk = vinhosAll.map(function (g) {
-      return { vinho: g.vinho, safra: g.safra, formato: g.formato, membros: g.membros || [], votos: 20, media: 86 + Math.random() * 11, pais: g.pais, foto_url: g.foto_url || '' };
+      return { vinho: g.vinho, safra: g.safra, formato: g.formato, membros: g.membros || [], votos: 20, media: 86 + rnd() * 11, pais: g.pais, foto_url: g.foto_url || '' };
     }).sort(ordemPodio);
     montar(rk);
   });
