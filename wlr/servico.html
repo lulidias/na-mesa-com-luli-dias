@@ -52,9 +52,11 @@ body{background:#fff;color:var(--wine);font-family:'Montserrat',sans-serif}
 .capa{flex-direction:column;text-align:center;gap:0}
 .capa .t{font-weight:800;font-size:clamp(54px,6vw,104px);letter-spacing:6px;text-transform:uppercase;color:var(--wine)}
 .capa .s{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(26px,2.6vw,42px);color:var(--wine-lt);margin-top:14px}
-.capa .vs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px;margin-top:44px;max-width:1300px}
-.capa .vs span{font-weight:600;font-size:clamp(14px,1.2vw,20px);letter-spacing:4px;text-transform:uppercase;color:var(--wine)}
-.capa .vs b{font-weight:300;color:var(--wine-lt);margin-right:8px}
+.capa .vs{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:26px 64px;margin-top:56px}
+.capa .vs > span{display:flex;white-space:nowrap;align-items:baseline;gap:14px;font-weight:700;font-size:clamp(24px,2.3vw,42px);letter-spacing:3px;text-transform:uppercase;color:var(--wine);text-align:left}
+.capa .vs b{font-weight:300;font-size:1.5em;color:var(--wine-lt)}
+.capa .vs i{display:block;font-style:normal;text-align:left}
+.capa .vs small{display:block;font-weight:500;font-size:.45em;letter-spacing:3px;color:var(--wine-lt);margin-top:4px}
 .fim{flex-direction:column;text-align:center;gap:0}
 .fim canvas{height:min(40vh,400px);width:auto;image-rendering:pixelated;border:3px solid var(--wine-lt);padding:16px;background:#fff}
 .fim .t{font-weight:800;font-size:clamp(40px,4.4vw,76px);letter-spacing:5px;text-transform:uppercase;margin-top:28px}
@@ -121,7 +123,7 @@ function telaVinho(it) {
 }
 function telaCapa() {
   return '<div class="t">O Serviço</div><div class="s">' + seq.length + ' magnums, na ordem em que chegam à mesa</div>' +
-    '<div class="vs">' + SERVICO_VOOS.map(function (v, i) { return '<span><b>' + (i + 1) + '</b>' + esc(v.voo) + '</span>'; }).join('') + '</div>';
+    '<div class="vs">' + SERVICO_VOOS.map(function (v, i) { var n = seq.filter(function (x) { return x.nVoo === i + 1; }).length; return '<span><b>' + (i + 1) + '</b><i>' + esc(v.voo) + '<small>' + n + ' vinho' + (n === 1 ? '' : 's') + '</small></i></span>'; }).join('') + '</div>';
 }
 var REGRAS = ['Cada confrade dá uma nota a cada vinho, de 80 a 100 — só números inteiros.',
   'Pode mudar a nota enquanto a urna estiver aberta.',
@@ -194,6 +196,7 @@ else rpc('wlr_telao_vinhos', { p_token: TOKEN }).then(function (rows) {
   localStorage.setItem('wlr_admin_token', TOKEN);
   seq = servicoSequencia(rows || []);
   montar();
+  if (P.get('fixo') != null) { mostra(Number(P.get('fixo'))); return; }   // ?fixo=N: confere uma tela sem seguir o controle
   rpc('wlr_servico_get', { p_token: TOKEN }).then(function (r) { mostra(Number(r) || 0); }).catch(function () { mostra(0); });
   setInterval(sincroniza, 1200);
   contagem(); setInterval(contagem, 4000);
