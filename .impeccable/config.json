@@ -7,7 +7,7 @@
         "rule": "overused-font",
         "value": "montserrat",
         "createdAt": "2026-12-06T17:49:47.970Z",
-        "reason": "Luli escolheu Montserrat como fonte de apoio da marca Confra das Confras (manual /confras/marca)"
+        "reason": "Montserrat é a fonte da identidade Confra das Confras (manual da marca)"
       },
       {
         "rule": "wide-tracking",
@@ -34,7 +34,7 @@
           "confras/pesquisa/index.html"
         ],
         "createdAt": "2026-12-06T19:09:52.809Z",
-        "reason": "Creme #F7F3EE é a terceira cor da paleta CDC (azul/dourado/creme) escolhida pelo Luli em 08/2026; mesma base de todas as páginas do Confras"
+        "reason": "Creme #F7F3EE é cor canônica da identidade CDC (navy/dourado/creme)"
       },
       {
         "rule": "low-contrast",
