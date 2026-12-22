@@ -1,6 +1,6 @@
 {
   "totals": {
-    "restaurants": 1140,
+    "restaurants": 1142,
     "hotels": 198,
     "markets": 29,
     "cities": 223,
@@ -19,7 +19,7 @@
     "countries": 42,
     "totalStars": 73,
     "totalKeys": 71,
-    "total": 1382,
+    "total": 1384,
     "michelin": 92,
     "keysEntries": 46
   },
@@ -927,7 +927,7 @@
       "keysEntries": 1
     },
     "brasil": {
-      "restaurants": 559,
+      "restaurants": 561,
       "hotels": 76,
       "markets": 4,
       "cities": 61,
@@ -949,7 +949,7 @@
       "keysEntries": 13
     },
     "brasil-centroeste": {
-      "restaurants": 39,
+      "restaurants": 41,
       "hotels": 6,
       "markets": 0,
       "cities": 4,
@@ -1049,7 +1049,7 @@
       "cities": 4
     },
     "Goiás": {
-      "restaurants": 24,
+      "restaurants": 28,
       "hotels": 4,
       "cities": 2
     },
